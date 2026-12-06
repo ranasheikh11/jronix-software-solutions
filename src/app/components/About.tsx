@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
-import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket } from "lucide-react";
+import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem } from "lucide-react";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
 
@@ -523,15 +523,57 @@ export function About() {
 
         {/* ── Timeline ── */}
         <div className="mb-12 md:mb-16">
-          <motion.h3
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-8 md:mb-12"
-            style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 3.5vw, 2.5rem)", color: "#ffffff" }}
-          >
-            Our <span style={{ color: "#3b82f6" }}>Journey</span>
-          </motion.h3>
+          <div className="text-center mb-10 md:mb-14">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs mb-4"
+              style={{
+                background: "rgba(6, 20, 51, 0.85)",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
+                color: "#7dd3fc",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <Rocket size={13} style={{ color: "#38bdf8" }} />
+              <span>Our Milestones</span>
+            </motion.div>
+
+            <motion.h3
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-center"
+              style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2.1rem, 4vw, 3rem)", color: "#ffffff", lineHeight: 1.1 }}
+            >
+              Our{" "}
+              <span
+                style={{
+                  background: "linear-gradient(90deg, #3b82f6 0%, #38bdf8 100%)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Journey
+              </span>
+            </motion.h3>
+
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.1 }}
+              className="mt-3 text-sm max-w-xl mx-auto"
+              style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}
+            >
+              A timeline of our growth, achievements, and commitment to excellence.
+            </motion.p>
+            <div
+              className="mx-auto mt-4 h-[2px] w-14 rounded-full"
+              style={{ background: "linear-gradient(90deg, transparent, #38bdf8, transparent)", boxShadow: "0 0 12px rgba(56, 189, 248, 0.7)" }}
+            />
+          </div>
 
           {/* Desktop & Tablet Timeline */}
           <div className="relative max-w-6xl mx-auto px-4 hidden md:block">
@@ -540,63 +582,106 @@ export function About() {
               initial={{ scaleX: 0 }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-[32px] left-0 right-0 h-[2px] bg-blue-500/20"
-              style={{ boxShadow: "0 0 15px 2px rgba(59, 130, 246, 0.3)", transformOrigin: "left" }}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-400/80 to-transparent opacity-70" />
-            </motion.div>
+              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
+              className="absolute top-[32px] left-4 right-4 h-[2px]"
+              style={{
+                background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.75) 15%, rgba(56, 189, 248, 0.85) 50%, rgba(56, 189, 248, 0.75) 85%, transparent)",
+                boxShadow: "0 0 16px 2px rgba(56, 189, 248, 0.4)",
+                transformOrigin: "left",
+              }}
+            />
 
-            <div className="grid grid-cols-4 gap-6 relative z-10">
+            <div className="grid grid-cols-4 gap-5 relative z-10">
               {journeyData.slice(0, 4).map((m, i) => {
-                const icons = [Lightbulb, Users, Cpu, Globe2];
+                const icons = [Rocket, Users, Award, Gem];
                 const Icon = icons[i % icons.length];
+                const palettes = [
+                  { accent: "#38bdf8", border: "rgba(56, 189, 248, 0.55)", bg: "linear-gradient(145deg, rgba(14, 165, 233, 0.22) 0%, rgba(7, 20, 52, 0.88) 55%, rgba(4, 13, 36, 0.94) 100%)", glow: "rgba(56, 189, 248, 0.22)" },
+                  { accent: "#a855f7", border: "rgba(168, 85, 247, 0.55)", bg: "linear-gradient(145deg, rgba(139, 92, 246, 0.24) 0%, rgba(16, 18, 54, 0.88) 55%, rgba(8, 12, 38, 0.94) 100%)", glow: "rgba(168, 85, 247, 0.22)" },
+                  { accent: "#60a5fa", border: "rgba(96, 165, 250, 0.55)", bg: "linear-gradient(145deg, rgba(59, 130, 246, 0.22) 0%, rgba(9, 22, 56, 0.88) 55%, rgba(4, 13, 36, 0.94) 100%)", glow: "rgba(59, 130, 246, 0.22)" },
+                  { accent: "#2dd4bf", border: "rgba(45, 212, 191, 0.55)", bg: "linear-gradient(145deg, rgba(20, 184, 166, 0.22) 0%, rgba(6, 30, 46, 0.88) 55%, rgba(4, 16, 32, 0.94) 100%)", glow: "rgba(45, 212, 191, 0.22)" },
+                ];
+                const theme = palettes[i % palettes.length];
+
                 return (
                   <motion.div
                     key={m.year}
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: i * 0.15 }}
-                    className="flex flex-col items-center"
+                    transition={{ delay: i * 0.12 }}
+                    className="flex flex-col items-center group"
                   >
                     {/* Circle Node */}
                     <motion.div
-                      className="w-16 h-16 rounded-full flex items-center justify-center relative mb-4"
+                      className="w-16 h-16 rounded-full flex items-center justify-center relative"
                       style={{
-                        background: "rgba(15, 23, 42, 0.85)",
-                        border: "2px solid #3b82f6",
-                        boxShadow: "0 0 25px 2px rgba(59, 130, 246, 0.3), inset 0 0 15px rgba(59, 130, 246, 0.2)",
-                        backdropFilter: "blur(12px)"
+                        background: "radial-gradient(circle, rgba(12, 34, 78, 0.95) 0%, rgba(4, 14, 38, 0.98) 100%)",
+                        border: "2px solid #38bdf8",
+                        boxShadow: "0 0 24px rgba(56, 189, 248, 0.5), inset 0 0 14px rgba(56, 189, 248, 0.25)",
+                        backdropFilter: "blur(12px)",
                       }}
-                      whileHover={{ scale: 1.05, boxShadow: "0 0 35px 5px rgba(59, 130, 246, 0.5), inset 0 0 20px rgba(59, 130, 246, 0.3)" }}
+                      whileHover={{ scale: 1.07, boxShadow: "0 0 32px rgba(56, 189, 248, 0.75), inset 0 0 18px rgba(56, 189, 248, 0.35)" }}
                     >
-                      <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 600, fontSize: "16px", color: "#ffffff" }}>{m.year}</span>
+                      <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "15px", color: "#ffffff" }}>{m.year}</span>
                     </motion.div>
 
-                    {/* Vertical Connector */}
-                    <div className="w-px h-6 bg-blue-500/40 mb-2 relative" style={{ boxShadow: "0 0 8px rgba(59, 130, 246, 0.5)" }} />
+                    {/* Dotted Vertical Connector */}
+                    <div className="h-6 border-l-2 border-dashed border-sky-400/60" />
 
-                    {/* Content Card */}
+                    {/* Gradient Milestone Card */}
                     <div
-                      className="w-full p-5 rounded-xl transition-colors duration-300 flex flex-col"
+                      className="w-full p-5 rounded-2xl transition-all duration-300 flex flex-col justify-between relative overflow-hidden group-hover:-translate-y-1"
                       style={{
-                        background: "rgba(15, 23, 42, 0.6)",
-                        border: "1px solid rgba(255, 255, 255, 0.08)",
-                        boxShadow: "0 4px 20px rgba(0,0,0,0.2)",
-                        backdropFilter: "blur(12px)",
-                        minHeight: "140px"
+                        background: theme.bg,
+                        border: `1px solid ${theme.border}`,
+                        boxShadow: `0 10px 32px rgba(2, 8, 23, 0.65), 0 0 22px ${theme.glow}`,
+                        backdropFilter: "blur(14px)",
+                        minHeight: "205px",
                       }}
                     >
-                      <div className="flex items-start justify-between mb-3 gap-2">
-                        <h4 className="font-semibold text-blue-400 text-sm leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
+                      {/* Top subtle light highlight */}
+                      <div
+                        className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px]"
+                        style={{ background: `linear-gradient(90deg, transparent, ${theme.accent}, transparent)` }}
+                      />
+
+                      <div>
+                        <div
+                          className="w-11 h-11 rounded-xl flex items-center justify-center mb-4"
+                          style={{
+                            background: `${theme.accent}22`,
+                            border: `1px solid ${theme.accent}55`,
+                            boxShadow: `0 0 16px ${theme.glow}`,
+                          }}
+                        >
+                          <Icon size={20} style={{ color: theme.accent }} />
+                        </div>
+
+                        <h4 className="font-bold text-white text-base leading-snug mb-2" style={{ fontFamily: "Inter, sans-serif" }}>
                           {m.title || m.label}
                         </h4>
-                        <Icon size={18} className="text-slate-400 shrink-0" strokeWidth={1.5} />
+                        <p className="text-xs text-slate-300 leading-relaxed text-left" style={{ fontFamily: "Inter, sans-serif" }}>
+                          {m.description || m.desc}
+                        </p>
                       </div>
-                      <p className="text-[13px] text-slate-300 leading-relaxed text-left" style={{ fontFamily: "Inter, sans-serif" }}>
-                        {m.description || m.desc}
-                      </p>
+
+                      <div className="flex items-center justify-between pt-4 mt-3">
+                        <span
+                          className="w-8 h-[3px] rounded-full"
+                          style={{ background: theme.accent, boxShadow: `0 0 10px ${theme.accent}` }}
+                        />
+                        <span
+                          className="w-7 h-7 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"
+                          style={{
+                            border: `1px solid ${theme.border}`,
+                            background: `${theme.accent}15`,
+                            color: theme.accent,
+                          }}
+                        >
+                          <ArrowRight size={13} />
+                        </span>
+                      </div>
                     </div>
                   </motion.div>
                 );
@@ -606,49 +691,58 @@ export function About() {
 
           {/* Mobile Vertical Timeline */}
           <div className="md:hidden relative px-4 mt-4">
-            <div className="absolute top-0 bottom-0 left-[39px] w-[2px] bg-gradient-to-b from-transparent via-blue-500/40 to-transparent" style={{ boxShadow: "0 0 15px rgba(59, 130, 246, 0.3)" }} />
-            <div className="space-y-8 relative z-10">
+            <div className="absolute top-0 bottom-0 left-[39px] w-[2px] bg-gradient-to-b from-transparent via-sky-400/50 to-transparent" style={{ boxShadow: "0 0 15px rgba(56, 189, 248, 0.35)" }} />
+            <div className="space-y-6 relative z-10">
               {journeyData.slice(0, 4).map((m, i) => {
-                const icons = [Lightbulb, Users, Cpu, Globe2];
+                const icons = [Rocket, Users, Award, Gem];
                 const Icon = icons[i % icons.length];
+                const palettes = [
+                  { accent: "#38bdf8", border: "rgba(56, 189, 248, 0.5)", bg: "linear-gradient(145deg, rgba(14, 165, 233, 0.2) 0%, rgba(7, 20, 52, 0.9) 100%)" },
+                  { accent: "#a855f7", border: "rgba(168, 85, 247, 0.5)", bg: "linear-gradient(145deg, rgba(139, 92, 246, 0.22) 0%, rgba(16, 18, 54, 0.9) 100%)" },
+                  { accent: "#60a5fa", border: "rgba(96, 165, 250, 0.5)", bg: "linear-gradient(145deg, rgba(59, 130, 246, 0.2) 0%, rgba(9, 22, 56, 0.9) 100%)" },
+                  { accent: "#2dd4bf", border: "rgba(45, 212, 191, 0.5)", bg: "linear-gradient(145deg, rgba(20, 184, 166, 0.2) 0%, rgba(6, 30, 46, 0.9) 100%)" },
+                ];
+                const theme = palettes[i % palettes.length];
                 return (
                   <motion.div
                     key={m.year}
                     initial={{ opacity: 0, x: -20 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
-                    className="flex gap-5 relative"
+                    className="flex gap-4 relative"
                   >
                     <motion.div
                       className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center relative mt-1"
                       style={{
-                        background: "linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 58, 138, 0.2))",
-                        border: "2px solid rgba(59, 130, 246, 0.7)",
-                        boxShadow: "0 0 20px 2px rgba(59, 130, 246, 0.3), inset 0 0 10px rgba(59, 130, 246, 0.2)",
-                        backdropFilter: "blur(8px)"
+                        background: "radial-gradient(circle, rgba(12, 34, 78, 0.95) 0%, rgba(4, 14, 38, 0.98) 100%)",
+                        border: "2px solid #38bdf8",
+                        boxShadow: "0 0 20px rgba(56, 189, 248, 0.4)",
                       }}
                     >
-                      <span style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "15px", color: "#e8f4ff" }}>{m.year}</span>
+                      <span style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "13px", color: "#ffffff" }}>{m.year}</span>
                     </motion.div>
-                    
+
                     <div
                       className="flex-1 p-5 rounded-2xl"
-                      style={{ 
-                        background: "linear-gradient(135deg, rgba(10, 20, 38, 0.7), rgba(15, 28, 50, 0.4))", 
-                        border: "1px solid rgba(59, 130, 246, 0.15)",
-                        boxShadow: "0 8px 32px -5px rgba(0,0,0,0.4)",
-                        backdropFilter: "blur(12px)" 
+                      style={{
+                        background: theme.bg,
+                        border: `1px solid ${theme.border}`,
+                        boxShadow: "0 8px 28px rgba(2, 8, 23, 0.55)",
+                        backdropFilter: "blur(12px)",
                       }}
                     >
-                      <div className="flex items-start justify-between mb-3 gap-2">
-                        <h4 className="font-semibold text-[17px] leading-tight" style={{ fontFamily: "Rajdhani, sans-serif", color: "#60a5fa" }}>
+                      <div className="flex items-center gap-3 mb-2.5">
+                        <div
+                          className="w-9 h-9 shrink-0 rounded-xl flex items-center justify-center"
+                          style={{ background: `${theme.accent}22`, border: `1px solid ${theme.accent}50` }}
+                        >
+                          <Icon size={16} style={{ color: theme.accent }} />
+                        </div>
+                        <h4 className="font-bold text-base text-white leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
                           {m.title || m.label}
                         </h4>
-                        <div className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center bg-blue-500/10 border border-blue-500/20 text-blue-400">
-                          <Icon size={14} />
-                        </div>
                       </div>
-                      <p className="text-[13px] text-slate-300/90 leading-relaxed text-left" style={{ fontFamily: "Inter, sans-serif" }}>
+                      <p className="text-xs text-slate-300 leading-relaxed text-left" style={{ fontFamily: "Inter, sans-serif" }}>
                         {m.description || m.desc}
                       </p>
                     </div>
