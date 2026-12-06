@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
-import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem, Crown, BadgeCheck, Code2, Handshake } from "lucide-react";
+import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem, Crown, BadgeCheck, Code2, Handshake, Calendar, ShieldCheck } from "lucide-react";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
 import ceoImg from "../../imports/CEO.jpeg";
@@ -1002,16 +1002,26 @@ export function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-10 sm:mb-14"
+            className="text-center mb-10 sm:mb-12"
           >
             <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="h-[1px] w-10 opacity-50" style={{ background: "linear-gradient(to right, transparent, var(--primary-accent))" }}></div>
-              <span className="inline-block py-1 px-4 rounded-full text-[10px] font-semibold tracking-widest uppercase" style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.25)" }}>
-                {techData?.badge || "Technologies We Master"}
+              <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to right, transparent, #38bdf8)" }} />
+              <span
+                className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full text-[11px] font-semibold tracking-widest uppercase"
+                style={{
+                  color: "#7dd3fc",
+                  fontFamily: "Inter, sans-serif",
+                  background: "rgba(6, 20, 51, 0.85)",
+                  border: "1px solid rgba(56, 189, 248, 0.35)",
+                }}
+              >
+                <Rocket size={13} style={{ color: "#38bdf8" }} />
+                <span>{techData?.badge || "Technologies We Master"}</span>
               </span>
-              <div className="h-[1px] w-10 opacity-50" style={{ background: "linear-gradient(to left, transparent, var(--primary-accent))" }}></div>
+              <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to left, transparent, #38bdf8)" }} />
             </div>
-            <h3 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 2.8rem)", color: "#e8f4ff", lineHeight: 1.2 }}>
+
+            <h3 style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2.1rem, 4vw, 3rem)", color: "#ffffff", lineHeight: 1.15 }}>
               {(() => {
                 const title = techData?.title || "Our Tech Arsenal";
                 if (title.toLowerCase().includes("tech arsenal")) {
@@ -1019,83 +1029,108 @@ export function About() {
                   return (
                     <>
                       {prefix ? `${prefix} ` : "Our "}
-                      <span style={{ color: "var(--primary-accent)", textShadow: "0 0 25px rgba(59,130,246,0.5)" }}>Tech Arsenal</span>
+                      <span
+                        style={{
+                          background: "linear-gradient(90deg, #3b82f6 0%, #38bdf8 100%)",
+                          WebkitBackgroundClip: "text",
+                          WebkitTextFillColor: "transparent",
+                        }}
+                      >
+                        Tech Arsenal
+                      </span>
                     </>
                   );
                 }
                 return (
                   <>
-                    {title} <span style={{ color: "var(--primary-accent)", textShadow: "0 0 25px rgba(59,130,246,0.5)" }}>Tech Arsenal</span>
+                    {title}{" "}
+                    <span
+                      style={{
+                        background: "linear-gradient(90deg, #3b82f6 0%, #38bdf8 100%)",
+                        WebkitBackgroundClip: "text",
+                        WebkitTextFillColor: "transparent",
+                      }}
+                    >
+                      Tech Arsenal
+                    </span>
                   </>
                 );
               })()}
             </h3>
-            <p className="mt-3 text-xs sm:text-sm max-w-md mx-auto px-4" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+            <p className="mt-3 text-xs sm:text-sm max-w-md mx-auto px-4 leading-relaxed" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
               Battle-tested tools and technologies we use to build world-class digital products.
             </p>
+            <div
+              className="mx-auto mt-4 h-[2px] w-16 rounded-full"
+              style={{
+                background: "linear-gradient(90deg, transparent, #38bdf8, transparent)",
+                boxShadow: "0 0 12px rgba(56, 189, 248, 0.7)",
+              }}
+            />
           </motion.div>
 
           {/* Tech Cards Marquee — Left to Right */}
           {(() => {
             const techColors: Record<string, { color: string; emoji: string }> = {
-              Flutter: { color: "#54c5f8", emoji: "🐦" },
+              Flutter: { color: "#38bdf8", emoji: "🐦" },
               React: { color: "#61dafb", emoji: "⚛️" },
-              "Next.js": { color: "#e8f4ff", emoji: "▲" },
-              Python: { color: "#ffd43b", emoji: "🐍" },
-              FastAPI: { color: "#009688", emoji: "⚡" },
-              Firebase: { color: "#ffca28", emoji: "🔥" },
-              WordPress: { color: "#21759b", emoji: "📝" },
-              Figma: { color: "#f24e1e", emoji: "🎨" },
-              AWS: { color: "#ff9900", emoji: "☁️" },
-              Docker: { color: "#2496ed", emoji: "🐳" },
-              PostgreSQL: { color: "#336791", emoji: "🐘" },
-              MongoDB: { color: "#47a248", emoji: "🍃" },
-              appstore: { color: "#a78bfa", emoji: "🍎" },
+              "Next.js": { color: "#a855f7", emoji: "▲" },
+              Python: { color: "#60a5fa", emoji: "🐍" },
+              FastAPI: { color: "#2dd4bf", emoji: "⚡" },
+              Firebase: { color: "#fbbf24", emoji: "🔥" },
+              WordPress: { color: "#38bdf8", emoji: "📝" },
+              Figma: { color: "#f472b6", emoji: "🎨" },
+              AWS: { color: "#fb923c", emoji: "☁️" },
+              Docker: { color: "#3b82f6", emoji: "🐳" },
+              PostgreSQL: { color: "#60a5fa", emoji: "🐘" },
+              MongoDB: { color: "#34d399", emoji: "🍃" },
+              appstore: { color: "#818cf8", emoji: "🍎" },
               "Google play store": { color: "#34d399", emoji: "▶️" },
             };
-            const defaultColors = ["#54c5f8","#61dafb","#e8f4ff","#ffd43b","#009688","#ffca28","#21759b","#f24e1e","#ff9900","#2496ed","#336791","#47a248","#a78bfa","#34d399"];
-            const technologies: string[] = techData?.technologies || ["Flutter","React","Next.js","Python","FastAPI","Firebase","WordPress","Figma","AWS","Docker","PostgreSQL","MongoDB","appstore","Google play store"];
-            // Duplicate for seamless loop
+            const defaultColors = ["#38bdf8","#61dafb","#a855f7","#60a5fa","#2dd4bf","#fbbf24","#38bdf8","#f472b6","#fb923c","#3b82f6","#60a5fa","#34d399","#818cf8","#34d399"];
+            const technologies: string[] = techData?.technologies || ["MongoDB","appstore","Google play store","Flutter","React","Next.js","Python","FastAPI","Firebase","WordPress","Figma","AWS","Docker","PostgreSQL"];
             const doubled = [...technologies, ...technologies];
 
             const TechCard = ({ tech, i }: { tech: string; i: number }) => {
               const info = techColors[tech] || { color: defaultColors[i % defaultColors.length], emoji: "💡" };
               return (
                 <div
-                  className="group relative flex flex-col items-center justify-center gap-2.5 p-4 sm:p-5 rounded-2xl cursor-default text-center mx-1.5 sm:mx-2 shrink-0 transition-all duration-300 hover:-translate-y-1.5"
+                  className="group relative flex flex-col items-center justify-center gap-3 p-4 sm:p-5 rounded-2xl cursor-default text-center mx-2 shrink-0 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
                   style={{
-                    width: 124,
-                    background: "linear-gradient(145deg, rgba(12,22,40,0.85) 0%, rgba(6,13,26,0.92) 100%)",
-                    border: `1px solid ${info.color}30`,
-                    boxShadow: `0 8px 24px -6px ${info.color}18`,
+                    width: 130,
+                    height: 130,
+                    background: `linear-gradient(160deg, ${info.color}26 0%, rgba(6, 18, 48, 0.92) 55%, rgba(4, 12, 32, 0.96) 100%)`,
+                    border: `1px solid ${info.color}55`,
+                    boxShadow: `0 10px 28px rgba(2, 8, 23, 0.65), 0 0 18px ${info.color}1a`,
                     backdropFilter: "blur(14px)",
                   }}
                 >
-                  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    style={{ background: `radial-gradient(circle at 50% 0%, ${info.color}25 0%, transparent 70%)` }}
-                  />
-                  <div 
-                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center text-xl sm:text-2xl relative z-10 transition-transform duration-300 group-hover:scale-110 shadow-sm"
-                    style={{ 
-                      background: `linear-gradient(135deg, ${info.color}20, ${info.color}08)`, 
-                      border: `1px solid ${info.color}40`,
-                      boxShadow: `0 0 15px ${info.color}20` 
+                  <div
+                    className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl relative z-10 transition-transform duration-300 group-hover:scale-110"
+                    style={{
+                      background: `linear-gradient(135deg, ${info.color}28, ${info.color}10)`,
+                      border: `1px solid ${info.color}50`,
+                      boxShadow: `0 0 16px ${info.color}28`,
                     }}
                   >
                     {info.emoji}
                   </div>
-                  <span className="text-xs font-semibold relative z-10 text-slate-200 group-hover:text-white transition-colors duration-300 leading-tight"
-                    style={{ fontFamily: "Inter, sans-serif" }}>
+                  <span
+                    className="text-xs font-semibold relative z-10 text-white leading-tight line-clamp-2"
+                    style={{ fontFamily: "Inter, sans-serif" }}
+                  >
                     {tech}
                   </span>
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-8 group-hover:w-3/4 rounded-full transition-all duration-300"
-                    style={{ background: `linear-gradient(90deg, transparent, ${info.color}, transparent)` }} />
+                  <div
+                    className="absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] w-10 group-hover:w-3/4 rounded-full transition-all duration-300"
+                    style={{ background: `linear-gradient(90deg, transparent, ${info.color}, transparent)` }}
+                  />
                 </div>
               );
             };
 
             return (
-              <div className="marquee-wrap mb-4">
+              <div className="marquee-wrap mb-8">
                 <div className="marquee-track py-2">
                   <div className="marquee-ltr flex">
                     {doubled.map((tech, i) => <TechCard key={`tech-${i}`} tech={tech} i={i} />)}
@@ -1105,56 +1140,76 @@ export function About() {
             );
           })()}
 
-          {/* Stats Marquee — Right to Left */}
-          {(() => {
-            const stats = [
-              { label: "Technologies", value: `${techData?.technologies?.length || 14}+`, color: "var(--primary-accent)", emoji: "🚀" },
-              { label: "Years Experience", value: "3+", color: "#a78bfa", emoji: "📅" },
-              { label: "Projects Delivered", value: "50+", color: "#34d399", emoji: "✅" },
-              { label: "Happy Clients", value: "30+", color: "#f472b6", emoji: "❤️" },
-              { label: "Countries Served", value: "5+", color: "#ffca28", emoji: "🌍" },
-              { label: "Team Members", value: "10+", color: "#61dafb", emoji: "👥" },
-            ];
-            const doubled = [...stats, ...stats];
+          {/* Unified Glowing Stats Pill Bar */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="max-w-5xl mx-auto rounded-2xl relative overflow-hidden px-4 sm:px-6 py-4 sm:py-5"
+            style={{
+              background: "linear-gradient(135deg, rgba(6, 20, 52, 0.88) 0%, rgba(4, 13, 36, 0.94) 100%)",
+              border: "1px solid rgba(56, 189, 248, 0.45)",
+              boxShadow: "0 12px 36px rgba(2, 8, 23, 0.7), 0 0 28px rgba(37, 99, 235, 0.22), inset 0 0 20px rgba(56, 189, 248, 0.08)",
+              backdropFilter: "blur(16px)",
+            }}
+          >
+            <div
+              className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[1.5px]"
+              style={{ background: "linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.9), transparent)" }}
+            />
+            <div
+              className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[1.5px]"
+              style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.8), transparent)" }}
+            />
 
-            return (
-              <div className="marquee-wrap mt-4 sm:mt-6">
-                <div className="marquee-track py-2">
-                  <div className="marquee-rtl flex">
-                    {doubled.map((stat, i) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 lg:gap-2">
+              {[
+                { label: "Happy Clients", value: "30+", color: "#a855f7", icon: Users },
+                { label: "Countries Served", value: "5+", color: "#34d399", icon: Globe2 },
+                { label: "Team Members", value: "10+", color: "#38bdf8", icon: Users },
+                { label: "Technologies", value: `${techData?.technologies?.length || 14}+`, color: "#f472b6", icon: Rocket },
+                { label: "Years Experience", value: "3+", color: "#fbbf24", icon: Calendar },
+                { label: "Projects Delivered", value: "50+", color: "#2dd4bf", icon: ShieldCheck },
+              ].map((stat, idx) => {
+                const StatIcon = stat.icon;
+                return (
+                  <div
+                    key={stat.label}
+                    className={`flex items-center justify-center gap-3 px-2 py-1 ${
+                      idx > 0 ? "lg:border-l lg:border-white/10" : ""
+                    }`}
+                  >
+                    <div
+                      className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+                      style={{
+                        background: `${stat.color}1a`,
+                        border: `1px solid ${stat.color}45`,
+                        boxShadow: `0 0 12px ${stat.color}20`,
+                      }}
+                    >
+                      <StatIcon size={18} style={{ color: stat.color }} />
+                    </div>
+                    <div className="text-left">
                       <div
-                        key={`stat-${i}`}
-                        className="group flex items-center gap-3.5 px-5 sm:px-7 py-3.5 sm:py-4 rounded-2xl mx-1.5 sm:mx-2 shrink-0 cursor-default transition-all duration-300 hover:-translate-y-1"
                         style={{
-                          background: "linear-gradient(145deg, rgba(12,22,40,0.85) 0%, rgba(6,13,26,0.92) 100%)",
-                          border: `1px solid ${stat.color}35`,
-                          boxShadow: `0 8px 24px -8px ${stat.color}20, inset 0 0 15px ${stat.color}05`,
-                          backdropFilter: "blur(14px)",
-                          minWidth: 175,
+                          fontFamily: "Inter, sans-serif",
+                          fontWeight: 700,
+                          fontSize: "1.15rem",
+                          color: "#ffffff",
+                          lineHeight: 1.1,
                         }}
                       >
-                        <div 
-                          className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-xl sm:text-2xl shrink-0"
-                          style={{
-                            background: `${stat.color}15`,
-                            border: `1px solid ${stat.color}35`
-                          }}
-                        >
-                          {stat.emoji}
-                        </div>
-                        <div>
-                          <div style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "1.55rem", color: stat.color, textShadow: `0 0 16px ${stat.color}50`, lineHeight: 1.1 }}>
-                            {stat.value}
-                          </div>
-                          <div className="text-[11px] sm:text-xs mt-0.5 whitespace-nowrap" style={{ color: "#8eb2d1", fontFamily: "Inter, sans-serif" }}>{stat.label}</div>
-                        </div>
+                        {stat.value}
                       </div>
-                    ))}
+                      <div className="text-[11px] whitespace-nowrap mt-0.5" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>
+                        {stat.label}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-            );
-          })()}
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
 
       </div>
