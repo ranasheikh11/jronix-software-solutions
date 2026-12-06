@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
-import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu } from "lucide-react";
+import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket } from "lucide-react";
 import apiClient from "../../api/client";
 
 const iconMap: Record<string, any> = {
@@ -187,8 +187,7 @@ function ValueCard({ v, i }: { v: any; i: number }) {
   const inView = useInView(ref, { once: true, margin: "-30px" });
 
   const Icon = iconMap[v.icon?.toLowerCase()] || Target;
-  const colors = ["var(--primary-accent)", "#a78bfa", "#34d399", "#f472b6"];
-  const color = colors[i % colors.length];
+  const color = "#38bdf8";
 
   return (
     <motion.div
@@ -198,46 +197,46 @@ function ValueCard({ v, i }: { v: any; i: number }) {
       transition={{ duration: 0.55, delay: i * 0.1 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative flex flex-col sm:flex-row gap-2.5 sm:gap-4 items-start p-3.5 sm:p-5 rounded-2xl transition-all duration-500 cursor-default group overflow-hidden"
+      className="relative flex flex-col sm:flex-row gap-3 sm:gap-3.5 items-start p-4 sm:p-5 rounded-2xl transition-all duration-300 cursor-default group overflow-hidden"
       style={{
-        background: hovered ? `linear-gradient(135deg, rgba(15,28,48,0.7) 0%, ${color}0a 100%)` : "rgba(10,22,40,0.5)",
-        border: `1px solid ${hovered ? color + "40" : "rgba(255,255,255,0.06)"}`,
+        background: hovered
+          ? "linear-gradient(135deg, rgba(12, 30, 68, 0.85) 0%, rgba(14, 165, 233, 0.12) 100%)"
+          : "rgba(7, 20, 48, 0.72)",
+        border: `1px solid ${hovered ? "rgba(56, 189, 248, 0.48)" : "rgba(56, 189, 248, 0.16)"}`,
         backdropFilter: "blur(16px)",
-        boxShadow: hovered ? `0 12px 40px -10px ${color}25, inset 0 0 20px ${color}05` : "0 4px 20px -10px rgba(0,0,0,0.3)",
+        boxShadow: hovered
+          ? "0 12px 32px -8px rgba(37, 99, 235, 0.35), inset 0 0 20px rgba(56, 189, 248, 0.08)"
+          : "0 4px 20px -10px rgba(0, 0, 0, 0.45)",
       }}
     >
-      {/* Background glow on hover */}
-      <div 
-        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" 
-        style={{ background: `radial-gradient(circle at 100% 0%, ${color}15 0%, transparent 70%)` }} 
+      <div
+        className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+        style={{ background: "radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.15) 0%, transparent 70%)" }}
       />
 
       <motion.div
-        className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center flex-shrink-0 relative z-10"
-        style={{ 
-          background: hovered ? `${color}15` : "rgba(255,255,255,0.03)", 
-          border: `1px solid ${hovered ? color + "30" : "rgba(255,255,255,0.05)"}`
+        className="w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0 relative z-10"
+        style={{
+          background: "radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(14, 165, 233, 0.1) 100%)",
+          border: `1px solid ${hovered ? "rgba(56, 189, 248, 0.65)" : "rgba(56, 189, 248, 0.32)"}`,
+          boxShadow: hovered ? "0 0 18px rgba(56, 189, 248, 0.35)" : "0 0 12px rgba(37, 99, 235, 0.2)",
         }}
-        animate={{ scale: hovered ? 1.08 : 1, rotate: hovered ? 5 : 0 }}
+        animate={{ scale: hovered ? 1.08 : 1 }}
         transition={{ type: "spring", stiffness: 400, damping: 15 }}
       >
-        <Icon size={18} className="sm:w-[22px] sm:h-[22px]" style={{ color: hovered ? color : "#8eaac2", transition: "color 0.3s ease" }} />
+        <Icon size={18} className="sm:w-5 sm:h-5" style={{ color }} />
       </motion.div>
       <div className="relative z-10">
-        <h4 
-          style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, color: hovered ? "#ffffff" : "#e8f4ff", transition: "color 0.3s ease" }}
-          className="text-[15px] sm:text-lg leading-tight"
+        <h4
+          style={{ fontFamily: "Inter, sans-serif", fontWeight: 600, color: "#f0f7ff" }}
+          className="text-[14px] sm:text-[15px] leading-snug"
         >
           {v.title || v.label}
         </h4>
-        <p className="text-[11px] sm:text-sm mt-1 leading-relaxed" style={{ color: "#8eaac2", fontFamily: "Inter, sans-serif" }}>
+        <p className="text-[11px] sm:text-xs mt-1 leading-relaxed" style={{ color: "#8fb0d3", fontFamily: "Inter, sans-serif" }}>
           {v.description || v.desc}
         </p>
       </div>
-      
-      {/* Animated subtle corner accent */}
-      <div className="absolute top-0 right-0 w-8 h-8 opacity-0 group-hover:opacity-100 transition-all duration-500 transform translate-x-4 -translate-y-4 group-hover:translate-x-0 group-hover:translate-y-0"
-           style={{ background: `radial-gradient(circle at top right, ${color}30, transparent 70%)` }} />
     </motion.div>
   );
 }
@@ -329,15 +328,53 @@ export function About() {
 
         {/* ── Story + Values ── */}
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mb-12 md:mb-16">
-          {/* Left — image with layered card feel */}
+          {/* Left — glowing blue-bordered showcase card */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
+            className="relative pt-3"
           >
-            <div className="relative rounded-2xl overflow-hidden" style={{ height: 380 }}>
+            {/* Floating Award Pill overlapping top-right border */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.45, type: "spring" }}
+              className="absolute -top-1 right-6 z-20 flex items-center gap-2 px-4 py-2 rounded-full"
+              style={{
+                background: "linear-gradient(135deg, rgba(30, 24, 12, 0.92), rgba(18, 22, 34, 0.94))",
+                border: "1px solid rgba(251, 191, 36, 0.55)",
+                boxShadow: "0 0 22px rgba(251, 191, 36, 0.25)",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <Award size={14} style={{ color: "#fbbf24" }} />
+              <span className="text-xs font-medium" style={{ color: "#fde68a", fontFamily: "Inter, sans-serif" }}>
+                {aboutData?.imageBadge || "Top Agency 2025"}
+              </span>
+            </motion.div>
+
+            <div
+              className="relative rounded-2xl overflow-hidden"
+              style={{
+                height: 400,
+                background: "radial-gradient(circle at 50% 45%, rgba(29, 78, 216, 0.28) 0%, rgba(4, 14, 38, 0.92) 72%)",
+                border: "1px solid rgba(56, 189, 248, 0.45)",
+                boxShadow: "0 0 38px rgba(37, 99, 235, 0.25), inset 0 0 28px rgba(56, 189, 248, 0.08)",
+              }}
+            >
+              {/* Top & bottom subtle edge light flares */}
+              <div
+                className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px] z-20"
+                style={{ background: "linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.95), transparent)" }}
+              />
+              <div
+                className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px] z-20"
+                style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), transparent)" }}
+              />
+
               <video
                 ref={videoRef}
                 src={`${import.meta.env.BASE_URL}A_professional_D_logo_animati.mp4`}
@@ -345,54 +382,75 @@ export function About() {
                 loop
                 muted
                 playsInline
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover opacity-90"
               />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, rgba(5,12,26,0.5) 0%, transparent 60%, rgba(5,12,26,0.4) 100%)" }} />
-              {/* Floating stat chips */}
-              {aboutData?.imageStats?.length > 0 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.5 }}
-                  className="absolute bottom-4 left-4 px-4 py-3 rounded-xl"
-                  style={{ background: "rgba(5,12,26,0.85)", border: "1px solid var(--primary-accent)", backdropFilter: "blur(12px)" }}
+              <div
+                className="absolute inset-0"
+                style={{
+                  background: "radial-gradient(circle at 50% 42%, rgba(3, 12, 34, 0.15) 0%, rgba(2, 10, 28, 0.72) 100%)",
+                }}
+              />
+
+              {/* Bottom-left stat chip */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.35 }}
+                className="absolute bottom-5 left-5 flex items-center gap-3 px-4 py-3 rounded-xl"
+                style={{
+                  background: "rgba(6, 18, 45, 0.82)",
+                  border: "1px solid rgba(56, 189, 248, 0.28)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
+                }}
+              >
+                <div
+                  className="w-9 h-9 rounded-lg flex items-center justify-center"
+                  style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
                 >
-                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "24px", color: "var(--primary-accent)" }}>{aboutData.imageStats[0].value}</p>
-                  <p className="text-xs" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>{aboutData.imageStats[0].label}</p>
-                </motion.div>
-              )}
-              {aboutData?.imageStats?.length > 1 && (
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.65 }}
-                  className="absolute bottom-4 right-4 px-4 py-3 rounded-xl"
-                  style={{ background: "rgba(5,12,26,0.85)", border: "1px solid rgba(167,139,250,0.25)", backdropFilter: "blur(12px)" }}
+                  <Rocket size={18} style={{ color: "#38bdf8" }} />
+                </div>
+                <div>
+                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "22px", lineHeight: 1.05, color: "#38bdf8" }}>
+                    {aboutData?.imageStats?.[0]?.value || "50+"}
+                  </p>
+                  <p className="text-[11px]" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
+                    {aboutData?.imageStats?.[0]?.label || "Projects Delivered"}
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Bottom-right stat chip */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="absolute bottom-5 right-5 flex items-center gap-3 px-4 py-3 rounded-xl"
+                style={{
+                  background: "rgba(6, 18, 45, 0.82)",
+                  border: "1px solid rgba(56, 189, 248, 0.28)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
+                }}
+              >
+                <div
+                  className="w-9 h-9 rounded-lg flex items-center justify-center"
+                  style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
                 >
-                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "24px", color: "#a78bfa" }}>{aboutData.imageStats[1].value}</p>
-                  <p className="text-xs" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>{aboutData.imageStats[1].label}</p>
-                </motion.div>
-              )}
-              {/* Award badge */}
-              {aboutData?.imageBadge && (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.8, type: "spring" }}
-                  className="absolute top-4 right-4 flex items-center gap-2 px-3 py-2 rounded-xl"
-                  style={{ background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.3)", backdropFilter: "blur(8px)" }}
-                >
-                  <Award size={14} style={{ color: "#fbbf24" }} />
-                  <span className="text-xs" style={{ color: "#fbbf24", fontFamily: "JetBrains Mono, monospace" }}>{aboutData.imageBadge}</span>
-                </motion.div>
-              )}
+                  <Users size={18} style={{ color: "#38bdf8" }} />
+                </div>
+                <div>
+                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "22px", lineHeight: 1.05, color: "#38bdf8" }}>
+                    {aboutData?.imageStats?.[1]?.value || "15+"}
+                  </p>
+                  <p className="text-[11px]" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
+                    {aboutData?.imageStats?.[1]?.label || "Clients Satisfied"}
+                  </p>
+                </div>
+              </motion.div>
             </div>
-            {/* Decorative corner accent */}
-            <div className="absolute -bottom-3 -right-3 w-24 h-24 rounded-2xl pointer-events-none" style={{ border: "1px solid var(--primary-accent-glow)", zIndex: -1 }} />
-            <div className="absolute -top-3 -left-3 w-16 h-16 rounded-xl pointer-events-none" style={{ border: "1px solid rgba(167,139,250,0.15)", zIndex: -1 }} />
           </motion.div>
 
           {/* Right — story + values */}
@@ -402,15 +460,37 @@ export function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
-            <p className="text-xs mb-2" style={{ color: "var(--primary-accent)", fontFamily: "JetBrains Mono, monospace" }}>{aboutData?.storyTitle || "// our story"}</p>
-            <p className="text-base leading-relaxed mb-3" style={{ color: "#c8dff0", fontFamily: "Inter, sans-serif" }}>
-              {aboutData?.storyDescription || "Jronix was born in Dhaka with one purpose — to build digital products that genuinely move the needle. We partner with startups and enterprises to design, build, and launch apps, platforms, and AI systems that users love."}
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs mb-5"
+              style={{
+                background: "rgba(7, 20, 48, 0.8)",
+                border: "1px solid rgba(56, 189, 248, 0.32)",
+                color: "#e2e8f0",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <span style={{ color: "#38bdf8", fontFamily: "JetBrains Mono, monospace", fontWeight: 700 }}>//</span>
+              <span>{(aboutData?.storyTitle || "Our Story").replace(/^\/\/\s*/i, "")}</span>
+            </div>
+
+            <p className="text-lg sm:text-xl leading-relaxed mb-4 font-medium" style={{ color: "#f1f5f9", fontFamily: "Inter, sans-serif" }}>
+              {(() => {
+                const text = aboutData?.storyDescription || "Jronix was born in Dhaka with one purpose — to build digital products that genuinely move the needle. We partner with startups and enterprises to design, build, and launch apps, platforms, and AI systems that users love.";
+                const parts = text.split(/(digital products)/i);
+                return parts.map((part: string, idx: number) =>
+                  part.toLowerCase() === "digital products" ? (
+                    <span key={idx} style={{ color: "#38bdf8", fontWeight: 600 }}>{part}</span>
+                  ) : (
+                    <span key={idx}>{part}</span>
+                  )
+                );
+              })()}
             </p>
-            <p className="text-sm leading-relaxed mb-8" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
-              {aboutData?.mission || "Our mission: deliver world-class software with transparency, speed, and care. Every line of code we write is a commitment to your growth."}
+            <p className="text-sm leading-relaxed mb-8" style={{ color: "#8fb0d3", fontFamily: "Inter, sans-serif" }}>
+              {aboutData?.mission || "Our mission is to deliver world-class software with transparency, speed, and care — for a better, smarter digital tomorrow."}
             </p>
 
-            <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               {aboutData?.features?.map((v: any, i: number) => <ValueCard key={v.title} v={v} i={i} />)}
             </div>
           </motion.div>
