@@ -248,6 +248,11 @@ function ValueCard({ v, i }: { v: any; i: number }) {
 }
 
 export function About() {
+  const [aboutData, setAboutData] = useState<any>(null);
+  const [journeyData, setJourneyData] = useState<any[]>([]);
+  const [teamData, setTeamData] = useState<any[]>([]);
+  const [techData, setTechData] = useState<any>(null);
+
   const defaultTeam = [
     {
       name: "Jasmin",
@@ -259,11 +264,6 @@ export function About() {
     },
   ];
   const displayedTeam = teamData && teamData.length > 0 ? teamData : defaultTeam;
-
-  const [aboutData, setAboutData] = useState<any>(null);
-  const [journeyData, setJourneyData] = useState<any[]>([]);
-  const [teamData, setTeamData] = useState<any[]>([]);
-  const [techData, setTechData] = useState<any>(null);
 
   const headingRef = useRef<HTMLDivElement>(null);
   const headingInView = useInView(headingRef, { once: true, margin: "-60px" });
