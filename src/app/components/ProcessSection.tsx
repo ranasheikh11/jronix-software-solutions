@@ -1,6 +1,8 @@
 import { motion } from "motion/react";
-import { Network, Cpu, Settings, Code, Lightbulb, PenTool, CheckCircle, Rocket, Wrench, ArrowRight } from "lucide-react";
+import { Network, Cpu, Settings, Code, Lightbulb, PenTool, CheckCircle, Rocket, Wrench, ArrowRight, Zap, ShieldCheck, CloudUpload, Headphones } from "lucide-react";
 import { useProcesses } from "../hooks/useProcesses";
+import ourStoryBg from "../../imports/our_story_bg.jpg";
+import logoImg from "../../imports/photo_2026-06-14_20-40-57.jpg";
 
 const iconMap: { [key: string]: any } = {
   Network,
@@ -11,8 +13,20 @@ const iconMap: { [key: string]: any } = {
   PenTool,
   CheckCircle,
   Rocket,
-  Wrench
+  Wrench,
+  ShieldCheck,
+  CloudUpload,
+  Headphones,
 };
+
+const cardThemes = [
+  { color: "#38bdf8", border: "rgba(56, 189, 248, 0.55)", bg: "linear-gradient(145deg, rgba(14, 165, 233, 0.22) 0%, rgba(6, 18, 48, 0.92) 60%)", glow: "rgba(56, 189, 248, 0.25)" },
+  { color: "#a855f7", border: "rgba(168, 85, 247, 0.55)", bg: "linear-gradient(145deg, rgba(139, 92, 246, 0.24) 0%, rgba(14, 14, 48, 0.92) 60%)", glow: "rgba(168, 85, 247, 0.25)" },
+  { color: "#2dd4bf", border: "rgba(45, 212, 191, 0.55)", bg: "linear-gradient(145deg, rgba(20, 184, 166, 0.22) 0%, rgba(6, 28, 44, 0.92) 60%)", glow: "rgba(45, 212, 191, 0.25)" },
+  { color: "#818cf8", border: "rgba(129, 140, 248, 0.55)", bg: "linear-gradient(145deg, rgba(99, 102, 241, 0.24) 0%, rgba(10, 18, 52, 0.92) 60%)", glow: "rgba(129, 140, 248, 0.25)" },
+  { color: "#34d399", border: "rgba(52, 211, 153, 0.55)", bg: "linear-gradient(145deg, rgba(16, 185, 129, 0.22) 0%, rgba(6, 28, 42, 0.92) 60%)", glow: "rgba(52, 211, 153, 0.25)" },
+  { color: "#fb923c", border: "rgba(251, 146, 60, 0.55)", bg: "linear-gradient(145deg, rgba(249, 115, 22, 0.22) 0%, rgba(28, 16, 22, 0.92) 60%)", glow: "rgba(251, 146, 60, 0.25)" },
+];
 
 export function ProcessSection() {
   const { processes, loading } = useProcesses();
@@ -20,7 +34,7 @@ export function ProcessSection() {
   if (loading) {
     return (
       <div className="py-24 flex justify-center">
-        <div className="w-8 h-8 border-2 border-[var(--primary-accent)] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-2 border-[var(--primary-accent)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -30,303 +44,288 @@ export function ProcessSection() {
   const leftProcesses = processes.slice(0, Math.ceil(processes.length / 2));
   const rightProcesses = processes.slice(Math.ceil(processes.length / 2));
 
-  // Determine line curves based on position
-  const getLineStyle = (_isLeft: boolean, index: number, total: number) => {
-    const isTop = index < total / 2 - 0.5;
-    const isBottom = index > total / 2 - 0.5;
-    const isMiddle = !isTop && !isBottom;
+  const renderCard = (process: any, globalIndex: number, side: "left" | "right") => {
+    const IconComponent = iconMap[process.icon] || Settings;
+    const theme = cardThemes[globalIndex % cardThemes.length];
+    const stepLabel = `0${process.stepNumber || globalIndex + 1}`;
 
-    return { isTop, isBottom, isMiddle };
+    return (
+      <motion.div
+        key={process._id || globalIndex}
+        initial={{ opacity: 0, x: side === "left" ? -30 : 30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: (globalIndex % 3) * 0.12 }}
+        className="group relative"
+      >
+        {/* Glowing Connector Line to Center on Desktop */}
+        <div
+          className={`hidden lg:flex items-center absolute top-1/2 -translate-y-1/2 w-12 xl:w-20 pointer-events-none ${
+            side === "left" ? "left-full" : "right-full flex-row-reverse"
+          }`}
+        >
+          <div
+            className="w-full h-[2px]"
+            style={{
+              background:
+                side === "left"
+                  ? `linear-gradient(90deg, ${theme.color}, rgba(56, 189, 248, 0.35))`
+                  : `linear-gradient(270deg, ${theme.color}, rgba(56, 189, 248, 0.35))`,
+              boxShadow: `0 0 10px ${theme.glow}`,
+            }}
+          />
+          <span
+            className="w-2.5 h-2.5 rounded-full shrink-0"
+            style={{
+              background: "#38bdf8",
+              boxShadow: "0 0 12px #38bdf8",
+            }}
+          />
+        </div>
+
+        {/* Floating Step Number Badge */}
+        <div
+          className="absolute -top-3 left-4 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-950 shadow-md"
+          style={{
+            background: theme.color,
+            boxShadow: `0 0 14px ${theme.glow}`,
+            fontFamily: "JetBrains Mono, monospace",
+          }}
+        >
+          {stepLabel}
+        </div>
+
+        {/* Card Container */}
+        <div
+          className="rounded-2xl p-4 sm:p-5 transition-all duration-300 group-hover:-translate-y-1 relative overflow-hidden"
+          style={{
+            background: theme.bg,
+            border: `1px solid ${theme.border}`,
+            boxShadow: `0 10px 30px rgba(2, 8, 23, 0.7), 0 0 22px ${theme.glow}`,
+            backdropFilter: "blur(14px)",
+          }}
+        >
+          <div className="flex items-center gap-4">
+            {/* Icon Box */}
+            <div
+              className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+              style={{
+                background: `${theme.color}22`,
+                border: `1px solid ${theme.color}55`,
+                boxShadow: `0 0 16px ${theme.glow}`,
+              }}
+            >
+              <IconComponent size={21} style={{ color: theme.color }} />
+            </div>
+
+            {/* Text */}
+            <div className="flex-1 min-w-0 text-left">
+              <h3
+                className="text-base sm:text-[17px] text-white font-bold mb-1 leading-snug"
+                style={{ fontFamily: "Inter, sans-serif" }}
+              >
+                {process.title}
+              </h3>
+              <p
+                className="text-xs text-slate-300 leading-relaxed line-clamp-2"
+                style={{ fontFamily: "Inter, sans-serif" }}
+              >
+                {process.description}
+              </p>
+            </div>
+
+            {/* Right Arrow Circle */}
+            <span
+              className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white/80 group-hover:text-white transition-transform duration-300 group-hover:translate-x-0.5"
+              style={{
+                border: `1px solid ${theme.border}`,
+                background: `${theme.color}15`,
+              }}
+            >
+              <ArrowRight size={13} />
+            </span>
+          </div>
+        </div>
+      </motion.div>
+    );
   };
 
   return (
-    <section className="py-10 md:py-16 relative overflow-hidden bg-[#050b14]" id="process">
-      {/* Background decorations */}
-      <div className="absolute inset-0 z-0 opacity-20 pointer-events-none" style={{
-        backgroundImage: `radial-gradient(circle at 50% 50%, var(--primary-accent) 1px, transparent 1px)`,
-        backgroundSize: '50px 50px',
-        maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)',
-        WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)'
-      }}></div>
+    <section
+      id="process"
+      className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70"
+    >
+      {/* Background Image matching 2nd section */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: `url(${ourStoryBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      {/* Overlay matching 2nd section */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
+        }}
+      />
 
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[var(--primary-accent)] opacity-[0.03] rounded-full blur-[120px] pointer-events-none z-0" />
-
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 relative z-10">
-
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Header Section */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8 md:mb-12"
+          className="text-center mb-12 md:mb-16"
         >
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="h-[1px] w-12 bg-gradient-to-r from-transparent to-[var(--primary-accent)] opacity-50"></div>
-            <span className="inline-block py-1 px-4 rounded-full border border-[rgba(255,255,255,0.05)] text-xs font-semibold tracking-widest uppercase shadow-[0_0_15px_rgba(59,130,246,0.1)] bg-[rgba(255,255,255,0.02)]" style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif" }}>
-              Our Process
-            </span>
-            <div className="h-[1px] w-12 bg-gradient-to-l from-transparent to-[var(--primary-accent)] opacity-50"></div>
+          <div
+            className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full text-xs font-medium mb-4"
+            style={{
+              color: "#ffffff",
+              fontFamily: "Inter, sans-serif",
+              background: "rgba(6, 20, 51, 0.85)",
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+            }}
+          >
+            <Zap size={13} className="text-sky-400" />
+            <span>Our Process</span>
           </div>
 
-          <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", color: "#e8f4ff", lineHeight: 1.2 }} className="mx-auto drop-shadow-lg mb-4">
-            Transforming Ideas Into <br />
-            <span style={{ color: "var(--primary-accent)", textShadow: "0 0 20px rgba(59,130,246,0.3)" }}>Actionable Solutions</span>
+          <h2
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 700,
+              fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
+              color: "#ffffff",
+              lineHeight: 1.12,
+            }}
+            className="mx-auto mb-4"
+          >
+            Transforming Ideas Into
+            <br />
+            <span
+              style={{
+                background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a855f7 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              Actionable Solutions
+            </span>
           </h2>
 
-          <p className="max-w-2xl mx-auto text-[#7aa8cc] text-sm sm:text-base leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
+          <p
+            className="max-w-2xl mx-auto text-slate-300 text-xs sm:text-sm leading-relaxed"
+            style={{ fontFamily: "Inter, sans-serif" }}
+          >
             We follow a clear and strategic process to turn your vision into high-performing digital products. From planning to deployment, we build solutions that create real impact.
           </p>
         </motion.div>
 
-        {/* Desktop Layout */}
-        <div className="hidden lg:flex items-center justify-center relative min-h-[600px] xl:min-h-[700px]">
+        {/* Responsive 3-Column Layout: Left Cards | Center Jronix Logo Pedestal | Right Cards */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+          {/* Left Column (01 - 03) */}
+          <div className="lg:col-span-4 flex flex-col gap-6 order-2 lg:order-1">
+            {leftProcesses.map((process, i) => renderCard(process, i, "left"))}
+          </div>
 
-          {/* Central Orb & Rings */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center z-20">
-            {/* Outer large faint ring */}
-            <div className="absolute w-[500px] h-[500px] xl:w-[650px] xl:h-[650px] border border-[var(--primary-accent)] opacity-20 rounded-full z-0"></div>
+          {/* Center Jronix Logo Showcase */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 order-1 lg:order-2 relative">
+            {/* Ambient Glow */}
+            <div
+              className="absolute w-64 h-64 rounded-full blur-3xl opacity-45 pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(37, 99, 235, 0.2) 60%, transparent 80%)" }}
+            />
 
-            {/* Inner glowing ring */}
-            <div className="absolute w-[300px] h-[300px] xl:w-[350px] xl:h-[350px] border border-[var(--primary-accent)] opacity-50 rounded-full z-0 shadow-[0_0_50px_rgba(59,130,246,0.2)] animate-[spin_20s_linear_infinite]">
-              <div className="absolute top-0 left-1/2 w-3 h-3 -ml-1.5 -mt-1.5 rounded-full bg-[var(--primary-accent)] shadow-[0_0_15px_var(--primary-accent)]"></div>
-              <div className="absolute bottom-0 left-1/2 w-2 h-2 -ml-1 -mb-1 rounded-full bg-white shadow-[0_0_10px_white]"></div>
-            </div>
-
-            {/* Core Orb with Logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              className="relative w-56 h-56 xl:w-64 xl:h-64 z-20"
-            >
-              <div className="w-full h-full rounded-full p-1 relative flex items-center justify-center bg-gradient-to-br from-[#0a1120] to-[#050b14] border border-[var(--primary-accent)] shadow-[0_0_50px_rgba(59,130,246,0.4),inset_0_0_30px_rgba(59,130,246,0.2)]">
-                {/* Inner glass shine */}
-                <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-transparent via-white/5 to-white/10 pointer-events-none"></div>
-
-                <img
-                  src={`${import.meta.env.BASE_URL}logo.jpg`}
-                  alt="Jronix Logo"
-                  className="w-full h-full object-cover rounded-full scale-95"
-                />
+            {/* Orbiting Glowing Ring */}
+            <div className="relative flex items-center justify-center w-60 h-60 sm:w-68 sm:h-68">
+              <div
+                className="absolute inset-2 rounded-full border border-sky-400/35 animate-[spin_18s_linear_infinite]"
+                style={{ boxShadow: "0 0 30px rgba(56, 189, 248, 0.2)" }}
+              >
+                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]" />
               </div>
-            </motion.div>
-          </div>
-
-          {/* Left Column */}
-          <div className="w-[380px] xl:w-[420px] flex flex-col gap-8 absolute left-0 z-30" style={{ top: "50%", transform: "translateY(-50%)" }}>
-            {leftProcesses.map((process, i) => {
-              const IconComponent = iconMap[process.icon] || Settings;
-              const { isTop, isBottom, isMiddle } = getLineStyle(true, i, leftProcesses.length);
-
-              return (
-                <motion.div
-                  key={process._id || i}
-                  initial={{ opacity: 0, x: -30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="group cursor-pointer relative"
-                >
-                  {/* Connecting Line to Center */}
-                  <div className="absolute left-full top-1/2 w-[60px] xl:w-[100px] h-[2px] bg-transparent pointer-events-none z-0">
-                    <div className="relative w-full h-full">
-                      {isMiddle && (
-                        <div className="absolute left-0 top-0 w-full h-[1px] bg-gradient-to-r from-[var(--primary-accent)] to-transparent opacity-50">
-                          <div className="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                      {isTop && (
-                        <div className="absolute left-0 top-0 w-full h-[60px] border-t border-r border-[var(--primary-accent)] opacity-50 rounded-tr-[30px] border-b-0 border-l-0">
-                          <div className="absolute right-[-4px] bottom-[-4px] w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                      {isBottom && (
-                        <div className="absolute left-0 bottom-0 w-full h-[60px] border-b border-r border-[var(--primary-accent)] opacity-50 rounded-br-[30px] border-t-0 border-l-0">
-                          <div className="absolute right-[-4px] top-[-4px] w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="flex bg-[rgba(10,17,32,0.8)] border border-[rgba(255,255,255,0.05)] rounded-2xl overflow-hidden hover:bg-[rgba(20,30,50,0.8)] transition-all duration-300 backdrop-blur-md relative shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
-                    {/* Glowing Left Border */}
-                    <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[var(--primary-accent)] shadow-[2px_0_15px_var(--primary-accent)]"></div>
-
-                    <div className="flex items-center gap-4 p-5 pl-7 w-full">
-                      <div className="shrink-0 w-12 h-12 rounded-full bg-[rgba(59,130,246,0.1)] flex items-center justify-center shadow-[inset_0_0_10px_rgba(59,130,246,0.2)]">
-                        <IconComponent size={20} className="text-[var(--primary-accent)]" />
-                      </div>
-
-                      <div className="flex-1 text-left">
-                        <h3 className="text-lg text-[#e8f4ff] font-bold mb-1 flex items-center gap-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>
-                          <span className="text-[var(--primary-accent)] text-sm font-semibold opacity-80">0{process.stepNumber}</span>
-                          {process.title}
-                        </h3>
-                        <p className="text-xs text-[#7aa8cc] leading-relaxed line-clamp-3" style={{ fontFamily: "Inter, sans-serif" }}>
-                          {process.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          {/* Right Column */}
-          <div className="w-[380px] xl:w-[420px] flex flex-col gap-8 absolute right-0 z-30" style={{ top: "50%", transform: "translateY(-50%)" }}>
-            {rightProcesses.map((process, i) => {
-              const IconComponent = iconMap[process.icon] || Settings;
-              const { isTop, isBottom, isMiddle } = getLineStyle(false, i, rightProcesses.length);
-
-              return (
-                <motion.div
-                  key={process._id || i}
-                  initial={{ opacity: 0, x: 30 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.15 }}
-                  className="group cursor-pointer relative"
-                >
-                  {/* Connecting Line to Center */}
-                  <div className="absolute right-full top-1/2 w-[60px] xl:w-[100px] h-[2px] bg-transparent pointer-events-none z-0">
-                    <div className="relative w-full h-full">
-                      {isMiddle && (
-                        <div className="absolute right-0 top-0 w-full h-[1px] bg-gradient-to-l from-[var(--primary-accent)] to-transparent opacity-50">
-                          <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                      {isTop && (
-                        <div className="absolute right-0 top-0 w-full h-[60px] border-t border-l border-[var(--primary-accent)] opacity-50 rounded-tl-[30px] border-b-0 border-r-0">
-                          <div className="absolute left-[-4px] bottom-[-4px] w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                      {isBottom && (
-                        <div className="absolute right-0 bottom-0 w-full h-[60px] border-b border-l border-[var(--primary-accent)] opacity-50 rounded-bl-[30px] border-t-0 border-r-0">
-                          <div className="absolute left-[-4px] top-[-4px] w-2 h-2 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="flex bg-[rgba(10,17,32,0.8)] border border-[rgba(255,255,255,0.05)] rounded-2xl overflow-hidden hover:bg-[rgba(20,30,50,0.8)] transition-all duration-300 backdrop-blur-md relative shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
-                    {/* Glowing Right Border */}
-                    <div className="absolute right-0 top-0 bottom-0 w-1.5 bg-[var(--primary-accent)] shadow-[-2px_0_15px_var(--primary-accent)]"></div>
-
-                    <div className="flex items-center gap-4 p-5 pr-7 w-full">
-                      <div className="shrink-0 w-12 h-12 rounded-full bg-[rgba(59,130,246,0.1)] flex items-center justify-center shadow-[inset_0_0_10px_rgba(59,130,246,0.2)]">
-                        <IconComponent size={20} className="text-[var(--primary-accent)]" />
-                      </div>
-
-                      <div className="flex-1 text-left">
-                        <h3 className="text-lg text-[#e8f4ff] font-bold mb-1 flex items-center gap-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>
-                          <span className="text-[var(--primary-accent)] text-sm font-semibold opacity-80">0{process.stepNumber}</span>
-                          {process.title}
-                        </h3>
-                        <p className="text-xs text-[#7aa8cc] leading-relaxed line-clamp-3" style={{ fontFamily: "Inter, sans-serif" }}>
-                          {process.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-
-        </div>
-
-        {/* Mobile Layout */}
-        <div className="lg:hidden flex flex-col items-center gap-8 relative mt-10">
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative w-48 h-48 mb-8 z-20"
-          >
-            <div className="absolute inset-[-20px] rounded-full border border-[var(--primary-accent)] opacity-30 animate-[spin_10s_linear_infinite]">
-              <div className="absolute top-0 left-1/2 w-2 h-2 -ml-1 -mt-1 rounded-full bg-[var(--primary-accent)] shadow-[0_0_10px_var(--primary-accent)]"></div>
-            </div>
-
-            <div className="w-full h-full rounded-full p-1 relative flex items-center justify-center bg-gradient-to-br from-[#0a1120] to-[#050b14] border border-[var(--primary-accent)] shadow-[0_0_30px_rgba(59,130,246,0.3)]">
-              <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-transparent via-white/5 to-white/10 pointer-events-none"></div>
-              <img
-                src={`${import.meta.env.BASE_URL}logo.jpg`}
-                alt="Jronix Logo"
-                className="w-full h-full object-cover rounded-full scale-95"
+              <div
+                className="absolute inset-8 rounded-full border border-indigo-400/25 animate-[spin_12s_linear_infinite_reverse]"
               />
-            </div>
-          </motion.div>
 
-          <div className="w-full flex flex-col gap-6 z-10 max-w-md">
-            {processes.map((process, i) => {
-              const IconComponent = iconMap[process.icon] || Settings;
-              const isEven = i % 2 === 0;
-
-              return (
-                <motion.div
-                  key={process._id || i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.1 }}
-                  className="w-full"
+              {/* Tilted Glowing Logo Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.88 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                whileHover={{ rotate: 0, scale: 1.04 }}
+                className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center -rotate-3 transition-transform duration-300"
+                style={{
+                  background: "linear-gradient(145deg, rgba(14, 34, 82, 0.94) 0%, rgba(6, 18, 48, 0.98) 100%)",
+                  border: "2px solid rgba(56, 189, 248, 0.65)",
+                  boxShadow: "0 18px 45px rgba(2, 8, 23, 0.85), 0 0 36px rgba(56, 189, 248, 0.4), inset 0 0 22px rgba(56, 189, 248, 0.15)",
+                }}
+              >
+                <img
+                  src={logoImg}
+                  alt="Jronix Logo"
+                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-sky-400/40 shadow-lg mb-2"
+                />
+                <span
+                  className="text-xl sm:text-2xl font-bold text-white tracking-wide leading-none"
+                  style={{ fontFamily: "Rajdhani, sans-serif" }}
                 >
-                  <div className="flex bg-[rgba(10,17,32,0.8)] border border-[rgba(255,255,255,0.05)] rounded-2xl overflow-hidden backdrop-blur-md relative shadow-[0_5px_20px_rgba(0,0,0,0.2)]">
-                    {/* Alternating Edge glow for mobile too, or just left edge */}
-                    <div className={`absolute top-0 bottom-0 w-1.5 bg-[var(--primary-accent)] ${isEven ? 'left-0 shadow-[2px_0_15px_var(--primary-accent)]' : 'right-0 shadow-[-2px_0_15px_var(--primary-accent)]'}`}></div>
+                  Jronix
+                </span>
+                <span
+                  className="text-[9px] sm:text-[10px] text-sky-300 mt-1 tracking-wider"
+                  style={{ fontFamily: "Inter, sans-serif" }}
+                >
+                  Build • Innovate • Grow
+                </span>
+              </motion.div>
+            </div>
 
-                    <div className={`flex items-center gap-4 p-5 w-full ${isEven ? 'pl-7' : 'pr-7 flex-row-reverse'}`}>
-                      <div className="shrink-0 w-12 h-12 rounded-full bg-[rgba(59,130,246,0.1)] flex items-center justify-center shadow-[inset_0_0_10px_rgba(59,130,246,0.2)]">
-                        <IconComponent size={20} className="text-[var(--primary-accent)]" />
-                      </div>
+            {/* Pedestal Base Glow */}
+            <div
+              className="w-44 h-4 rounded-full -mt-4 blur-sm opacity-80"
+              style={{
+                background: "radial-gradient(ellipse, rgba(56, 189, 248, 0.75) 0%, rgba(37, 99, 235, 0.25) 60%, transparent 100%)",
+              }}
+            />
+          </div>
 
-                      <div className={`flex-1 ${isEven ? 'text-left' : 'text-right'}`}>
-                        <h3 className={`text-lg text-[#e8f4ff] font-bold mb-1 flex items-center gap-2 ${isEven ? '' : 'justify-end'}`} style={{ fontFamily: "Rajdhani, sans-serif" }}>
-                          {isEven && <span className="text-[var(--primary-accent)] text-sm font-semibold opacity-80">0{process.stepNumber}</span>}
-                          {process.title}
-                          {!isEven && <span className="text-[var(--primary-accent)] text-sm font-semibold opacity-80">0{process.stepNumber}</span>}
-                        </h3>
-                        <p className="text-xs text-[#7aa8cc] leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
-                          {process.description}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              );
-            })}
+          {/* Right Column (04 - 06) */}
+          <div className="lg:col-span-4 flex flex-col gap-6 order-3">
+            {rightProcesses.map((process, i) => renderCard(process, leftProcesses.length + i, "right"))}
           </div>
         </div>
 
-        {/* Bottom Pill (Your Vision -> Our Process -> Real Results) */}
+        {/* Bottom CTA Pill */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 lg:mt-24 flex justify-center z-20 relative"
+          className="mt-12 md:mt-14 flex justify-center relative z-20"
         >
-          <div className="flex items-center gap-3 sm:gap-6 bg-[rgba(10,17,32,0.6)] border border-[rgba(255,255,255,0.1)] rounded-full px-6 sm:px-10 py-4 backdrop-blur-md shadow-[0_10px_30px_rgba(0,0,0,0.3),inset_0_0_15px_rgba(59,130,246,0.1)]">
-            <div className="flex items-center gap-2 group">
-              <Lightbulb size={18} className="text-[var(--primary-accent)] group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-semibold text-white tracking-wide" style={{ fontFamily: "Inter, sans-serif" }}>Your Vision</span>
-            </div>
-            <ArrowRight size={16} className="text-[#7aa8cc] opacity-50" />
-            <div className="flex items-center gap-2 group">
-              <Settings size={18} className="text-[var(--primary-accent)] group-hover:rotate-90 transition-transform duration-500" />
-              <span className="text-sm font-semibold text-white tracking-wide" style={{ fontFamily: "Inter, sans-serif" }}>Our Process</span>
-            </div>
-            <ArrowRight size={16} className="text-[#7aa8cc] opacity-50" />
-            <div className="flex items-center gap-2 group">
-              <CheckCircle size={18} className="text-[var(--primary-accent)] group-hover:scale-110 transition-transform" />
-              <span className="text-sm font-semibold text-white tracking-wide" style={{ fontFamily: "Inter, sans-serif" }}>Real Results</span>
-            </div>
-          </div>
+          <button
+            onClick={() => {
+              const el = document.getElementById("contact");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
+            style={{
+              background: "rgba(6, 20, 51, 0.88)",
+              border: "1px solid rgba(56, 189, 248, 0.45)",
+              boxShadow: "0 8px 28px rgba(2, 8, 23, 0.7), 0 0 20px rgba(56, 189, 248, 0.2)",
+              backdropFilter: "blur(12px)",
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <span>Let&apos;s Build Something Great</span>
+            <ArrowRight size={15} className="text-sky-400 transition-transform group-hover:translate-x-1" />
+          </button>
         </motion.div>
-
       </div>
     </section>
   );
