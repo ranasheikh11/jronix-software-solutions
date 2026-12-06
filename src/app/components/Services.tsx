@@ -49,7 +49,7 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
   return (
     <Link
       to={`/service/${toSlug(service.title)}`}
-      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between items-center text-center p-5 transition-all duration-300 hover:-translate-y-1.5 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(20%-16px)] min-w-[220px]"
+      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between items-center text-center p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-1.5 w-[calc(50%-7px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(20%-16px)]"
       style={{
         background: accent.bg,
         border: `1px solid ${hovered ? accent.color : accent.border}`,
@@ -243,7 +243,7 @@ export function Services() {
       {/* Centered Responsive Cards Flex-Grid */}
       {servicesData.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap justify-center gap-5 pt-3">
+          <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5 pt-3">
             {servicesData.slice(0, 5).map((s, i) => (
               <ServiceCard key={`${s.title}-${i}`} service={s} index={i} />
             ))}

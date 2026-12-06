@@ -524,7 +524,7 @@ export function About() {
               {aboutData?.mission || "Our mission is to deliver world-class software with transparency, speed, and care — for a better, smarter digital tomorrow."}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               {aboutData?.features?.map((v: any, i: number) => <ValueCard key={v.title} v={v} i={i} />)}
             </div>
           </motion.div>
@@ -955,7 +955,7 @@ export function About() {
 
           {/* Additional Team Members (if any beyond CEO) */}
           {teamData && teamData.length > 1 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-10">
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6 mt-10">
               {teamData.slice(1).map((member, i) => (
                 <TeamCard key={member.name} member={member} index={i + 1} />
               ))}

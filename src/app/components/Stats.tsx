@@ -146,8 +146,8 @@ export function Stats() {
           />
         </div>
 
-        {/* Centered 4-Card Responsive Grid */}
-        <div className="flex flex-wrap justify-center gap-5 sm:gap-6">
+        {/* Centered 4-Card Responsive Grid (2-per-row on mobile) */}
+        <div className="flex flex-wrap justify-center gap-3.5 sm:gap-6">
           {statsData.slice(0, 4).map((stat, index) => {
             const Icon = iconMap[stat.icon?.toLowerCase()] || [Users, Smartphone, CheckCircle, Star][index % 4];
             const theme = statThemes[index % statThemes.length];
@@ -164,7 +164,7 @@ export function Stats() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] min-w-[210px] flex flex-col items-center text-center p-7 rounded-2xl relative overflow-hidden group cursor-default transition-all duration-300 hover:-translate-y-1.5"
+                className="w-[calc(50%-7px)] sm:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] flex flex-col items-center text-center p-4 sm:p-7 rounded-2xl relative overflow-hidden group cursor-default transition-all duration-300 hover:-translate-y-1.5"
                 style={{
                   background: theme.bg,
                   border: `1px solid ${theme.border}`,

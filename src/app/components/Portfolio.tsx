@@ -1176,7 +1176,7 @@ export function Portfolio() {
             </button>
           </motion.div>
         ) : (
-          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <motion.div layout className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
             <AnimatePresence mode="popLayout">
               {filteredProjects.slice(0, 6).map((project, i) => {
                 const meta = getCategoryMeta(project.category);
@@ -1197,7 +1197,7 @@ export function Portfolio() {
                     }}
                   >
                     {/* Preview Image */}
-                    <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#061433]">
+                    <div className="relative h-32 sm:h-52 w-full overflow-hidden bg-[#061433]">
                       <img
                         src={project.image || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"}
                         alt={project.title}
@@ -1208,21 +1208,21 @@ export function Portfolio() {
                         style={{ background: "linear-gradient(to top, rgba(4, 14, 36, 0.75) 0%, transparent 45%)" }}
                       />
                       <span
-                        className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
+                        className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
                         style={{
                           background: "rgba(4, 14, 36, 0.75)",
                           border: "1px solid rgba(255, 255, 255, 0.35)",
                           backdropFilter: "blur(8px)",
                         }}
                       >
-                        <ArrowUpRight size={16} />
+                        <ArrowUpRight size={14} className="sm:w-4 sm:h-4" />
                       </span>
                     </div>
 
                     {/* Bottom Info Bar */}
-                    <div className="px-4 py-3.5 flex items-center gap-3 border-t border-sky-400/20 bg-[#040e24]/95">
+                    <div className="px-2.5 py-2.5 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 border-t border-sky-400/20 bg-[#040e24]/95">
                       <span
-                        className="text-[11px] font-semibold px-3 py-1 rounded-full text-white shrink-0"
+                        className="text-[10px] sm:text-[11px] font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-white shrink-0"
                         style={{
                           background: `linear-gradient(90deg, ${meta.color}cc, #2563ebcc)`,
                         }}
@@ -1230,7 +1230,7 @@ export function Portfolio() {
                         {normalizeCategory(project.category)}
                       </span>
                       <h4
-                        className="text-sm sm:text-base font-bold text-white truncate group-hover:text-sky-300 transition-colors"
+                        className="text-xs sm:text-base font-bold text-white truncate w-full group-hover:text-sky-300 transition-colors"
                         style={{ fontFamily: "Inter, sans-serif" }}
                       >
                         {project.title}
