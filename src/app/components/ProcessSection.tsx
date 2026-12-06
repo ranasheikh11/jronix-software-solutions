@@ -58,36 +58,52 @@ export function ProcessSection() {
         transition={{ delay: (globalIndex % 3) * 0.12 }}
         className="group relative"
       >
-        {/* Glowing Connector Line to Center on Desktop */}
+        {/* Curved Circuit Connector Lines to Center on Desktop */}
         <div
-          className={`hidden lg:flex items-center absolute top-1/2 -translate-y-1/2 w-12 xl:w-20 pointer-events-none ${
-            side === "left" ? "left-full" : "right-full flex-row-reverse"
+          className={`hidden lg:block absolute top-1/2 pointer-events-none ${
+            side === "left" ? "left-full w-12 xl:w-16" : "right-full w-12 xl:w-16"
           }`}
         >
-          <div
-            className="w-full h-[2px]"
-            style={{
-              background:
-                side === "left"
-                  ? `linear-gradient(90deg, ${theme.color}, rgba(56, 189, 248, 0.35))`
-                  : `linear-gradient(270deg, ${theme.color}, rgba(56, 189, 248, 0.35))`,
-              boxShadow: `0 0 10px ${theme.glow}`,
-            }}
-          />
-          <span
-            className="w-2.5 h-2.5 rounded-full shrink-0"
-            style={{
-              background: "#38bdf8",
-              boxShadow: "0 0 12px #38bdf8",
-            }}
-          />
+          {globalIndex % 3 === 1 ? (
+            <div className="relative w-full h-[2px] -translate-y-1/2" style={{ background: theme.color, boxShadow: `0 0 10px ${theme.glow}` }}>
+              <span
+                className={`absolute top-1/2 -translate-y-1/2 w-2.5 h-2.5 rounded-full ${side === "left" ? "-right-1" : "-left-1"}`}
+                style={{ background: "#38bdf8", boxShadow: "0 0 12px #38bdf8" }}
+              />
+            </div>
+          ) : globalIndex % 3 === 0 ? (
+            <div
+              className={`w-full h-14 border-t-2 ${
+                side === "left" ? "border-r-2 rounded-tr-2xl" : "border-l-2 rounded-tl-2xl"
+              }`}
+              style={{ borderColor: theme.color, opacity: 0.75 }}
+            >
+              <span
+                className={`absolute bottom-0 w-2.5 h-2.5 rounded-full ${side === "left" ? "-right-1" : "-left-1"}`}
+                style={{ background: "#38bdf8", boxShadow: "0 0 12px #38bdf8" }}
+              />
+            </div>
+          ) : (
+            <div
+              className={`w-full h-14 -translate-y-full border-b-2 ${
+                side === "left" ? "border-r-2 rounded-br-2xl" : "border-l-2 rounded-bl-2xl"
+              }`}
+              style={{ borderColor: theme.color, opacity: 0.75 }}
+            >
+              <span
+                className={`absolute top-0 w-2.5 h-2.5 rounded-full ${side === "left" ? "-right-1" : "-left-1"}`}
+                style={{ background: "#38bdf8", boxShadow: "0 0 12px #38bdf8" }}
+              />
+            </div>
+          )}
         </div>
 
-        {/* Floating Step Number Badge */}
+        {/* Floating Circular Step Number Badge */}
         <div
-          className="absolute -top-3 left-4 z-20 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-slate-950 shadow-md"
+          className="absolute -top-3 -left-2.5 z-20 w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold text-white shadow-md"
           style={{
-            background: theme.color,
+            background: `linear-gradient(135deg, ${theme.color}, #2563eb)`,
+            border: "1px solid rgba(255,255,255,0.45)",
             boxShadow: `0 0 14px ${theme.glow}`,
             fontFamily: "JetBrains Mono, monospace",
           }}
@@ -233,66 +249,75 @@ export function ProcessSection() {
             {leftProcesses.map((process, i) => renderCard(process, i, "left"))}
           </div>
 
-          {/* Center Jronix Logo Showcase */}
+          {/* Center Circular Jronix Orb & Pedestal */}
           <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 order-1 lg:order-2 relative">
             {/* Ambient Glow */}
             <div
-              className="absolute w-64 h-64 rounded-full blur-3xl opacity-45 pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(37, 99, 235, 0.2) 60%, transparent 80%)" }}
+              className="absolute w-72 h-72 rounded-full blur-3xl opacity-50 pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, rgba(139, 92, 246, 0.25) 60%, transparent 80%)" }}
             />
 
-            {/* Orbiting Glowing Ring */}
-            <div className="relative flex items-center justify-center w-60 h-60 sm:w-68 sm:h-68">
+            {/* Orbiting Glowing Rings & Circular Orb */}
+            <div className="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72">
+              {/* Horizontal Elliptical Orbit Rings */}
               <div
-                className="absolute inset-2 rounded-full border border-sky-400/35 animate-[spin_18s_linear_infinite]"
-                style={{ boxShadow: "0 0 30px rgba(56, 189, 248, 0.2)" }}
-              >
-                <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-sky-400 shadow-[0_0_12px_#38bdf8]" />
-              </div>
+                className="absolute w-[290px] sm:w-[320px] h-24 rounded-[100%] border border-sky-400/50 pointer-events-none"
+                style={{ boxShadow: "0 0 22px rgba(56, 189, 248, 0.35)" }}
+              />
               <div
-                className="absolute inset-8 rounded-full border border-indigo-400/25 animate-[spin_12s_linear_infinite_reverse]"
+                className="absolute w-[270px] sm:w-[300px] h-20 rounded-[100%] border border-indigo-400/35 rotate-12 pointer-events-none"
               />
 
-              {/* Tilted Glowing Logo Card */}
+              {/* Circular Glowing Jronix Orb */}
               <motion.div
                 initial={{ opacity: 0, scale: 0.88 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                whileHover={{ rotate: 0, scale: 1.04 }}
-                className="relative z-10 w-40 h-40 sm:w-44 sm:h-44 rounded-3xl p-4 flex flex-col items-center justify-center -rotate-3 transition-transform duration-300"
+                whileHover={{ scale: 1.04 }}
+                className="relative z-10 w-48 h-48 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center p-5 transition-transform duration-300"
                 style={{
-                  background: "linear-gradient(145deg, rgba(14, 34, 82, 0.94) 0%, rgba(6, 18, 48, 0.98) 100%)",
-                  border: "2px solid rgba(56, 189, 248, 0.65)",
-                  boxShadow: "0 18px 45px rgba(2, 8, 23, 0.85), 0 0 36px rgba(56, 189, 248, 0.4), inset 0 0 22px rgba(56, 189, 248, 0.15)",
+                  background: "radial-gradient(circle at 50% 35%, rgba(18, 48, 110, 0.96) 0%, rgba(5, 16, 44, 0.98) 72%)",
+                  border: "2px solid rgba(56, 189, 248, 0.75)",
+                  boxShadow: "0 0 48px rgba(56, 189, 248, 0.5), inset 0 0 28px rgba(56, 189, 248, 0.25)",
                 }}
               >
                 <img
                   src={logoImg}
                   alt="Jronix Logo"
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-sky-400/40 shadow-lg mb-2"
+                  className="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-2 border-sky-400/55 shadow-lg mb-2"
                 />
                 <span
-                  className="text-xl sm:text-2xl font-bold text-white tracking-wide leading-none"
+                  className="text-2xl font-bold text-white tracking-wide leading-none"
                   style={{ fontFamily: "Rajdhani, sans-serif" }}
                 >
                   Jronix
                 </span>
                 <span
-                  className="text-[9px] sm:text-[10px] text-sky-300 mt-1 tracking-wider"
+                  className="text-[9px] text-sky-300 mt-1 tracking-[0.22em] uppercase"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
-                  Build • Innovate • Grow
+                  Software Solutions
                 </span>
               </motion.div>
             </div>
 
-            {/* Pedestal Base Glow */}
-            <div
-              className="w-44 h-4 rounded-full -mt-4 blur-sm opacity-80"
-              style={{
-                background: "radial-gradient(ellipse, rgba(56, 189, 248, 0.75) 0%, rgba(37, 99, 235, 0.25) 60%, transparent 100%)",
-              }}
-            />
+            {/* Layered Glowing Pedestal */}
+            <div className="relative flex flex-col items-center -mt-3">
+              <div
+                className="w-44 h-4 rounded-[100%] border border-sky-400/60"
+                style={{
+                  background: "linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(56, 189, 248, 0.85), rgba(168, 85, 247, 0.5))",
+                  boxShadow: "0 0 24px rgba(56, 189, 248, 0.75)",
+                }}
+              />
+              <div
+                className="w-52 h-3 rounded-[100%] -mt-1 border border-indigo-400/40"
+                style={{
+                  background: "linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.9))",
+                  boxShadow: "0 6px 24px rgba(37, 99, 235, 0.5)",
+                }}
+              />
+            </div>
           </div>
 
           {/* Right Column (04 - 06) */}
