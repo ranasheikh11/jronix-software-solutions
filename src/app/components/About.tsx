@@ -248,6 +248,18 @@ function ValueCard({ v, i }: { v: any; i: number }) {
 }
 
 export function About() {
+  const defaultTeam = [
+    {
+      name: "Jasmin",
+      role: "CEO & Founder",
+      image: ceoImg,
+      description: "Leading Jronix Software Solutions with a vision to build high-impact mobile apps, web platforms, and AI systems.",
+      skills: ["Leadership", "Product Strategy", "AI & Software"],
+      socialLinks: {},
+    },
+  ];
+  const displayedTeam = teamData && teamData.length > 0 ? teamData : defaultTeam;
+
   const [aboutData, setAboutData] = useState<any>(null);
   const [journeyData, setJourneyData] = useState<any[]>([]);
   const [teamData, setTeamData] = useState<any[]>([]);
@@ -779,8 +791,14 @@ export function About() {
             <p className="mt-3 text-sm max-w-lg mx-auto" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>Passionate visionaries who transform ideas into world-class digital products. Hover over a card to learn more.</p>
             <div className="mx-auto mt-4 h-px w-28" style={{ background: "linear-gradient(90deg, transparent, var(--primary-accent), #a78bfa, transparent)" }} />
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {teamData.map((member, i) => <TeamCard key={member.name} member={member} index={i} />)}
+          <div
+            className={
+              displayedTeam.length === 1
+                ? "max-w-sm mx-auto"
+                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            }
+          >
+            {displayedTeam.map((member, i) => <TeamCard key={member.name} member={member} index={i} />)}
           </div>
         </div>
 
