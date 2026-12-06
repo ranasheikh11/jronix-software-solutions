@@ -37,6 +37,14 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
       ? service.tags.slice(0, 3)
       : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
   const tagLabel = service.category || service.tags?.[0] || "Service";
+  const rawDesc = (service.description || "").trim();
+  const isGibberish =
+    !rawDesc ||
+    (!rawDesc.includes(" ") && rawDesc.length > 18) ||
+    /dfngdkgn|asdf|qwerty|test/i.test(rawDesc);
+  const displayDesc = isGibberish
+    ? "Modern, high-performance custom websites engineered with clean code for your business growth."
+    : rawDesc;
 
   return (
     <Link
@@ -113,10 +121,10 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
 
         {/* Description */}
         <p
-          className="text-xs leading-relaxed mb-4 line-clamp-2"
+          className="text-xs leading-relaxed mb-4 line-clamp-2 w-full break-words"
           style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
         >
-          {service.description}
+          {displayDesc}
         </p>
 
         {/* Checkmark Bullets */}
