@@ -3,6 +3,7 @@ import { motion, useInView } from "motion/react";
 import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem } from "lucide-react";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
+import ceoImg from "../../imports/CEO.jpeg";
 
 const iconMap: Record<string, any> = {
   target: Target,
@@ -18,6 +19,10 @@ function TeamCard({ member, index }: { member: any; index: number }) {
 
   const accentColors = ["var(--primary-accent)", "#a78bfa", "#34d399", "#f472b6"];
   const color = accentColors[index % accentColors.length];
+  const isCeo = /ceo|founder/i.test(member.role || "") || index === 0;
+  const memberImage = isCeo
+    ? ceoImg
+    : member.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0a1120&color=3b82f6&size=300`;
 
   return (
     <motion.div
@@ -43,9 +48,9 @@ function TeamCard({ member, index }: { member: any; index: number }) {
           {/* Photo */}
           <div className="relative w-full h-[230px] overflow-hidden">
             <img
-              src={member.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0a1120&color=3b82f6&size=300`}
+              src={memberImage}
               alt={member.name}
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0" style={{ background: `linear-gradient(to bottom, transparent 40%, rgba(5,12,26,1) 100%)` }} />
             {/* Role badge */}
@@ -113,9 +118,9 @@ function TeamCard({ member, index }: { member: any; index: number }) {
             <div className="flex items-center gap-4 mb-5">
               <div className="relative shrink-0">
                 <img
-                  src={member.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(member.name)}&background=0a1120&color=3b82f6&size=100`}
+                  src={memberImage}
                   alt={member.name}
-                  className="w-16 h-16 rounded-full object-cover"
+                  className="w-16 h-16 rounded-full object-cover object-top"
                   style={{ border: `2px solid ${color}` }}
                 />
                 <div
