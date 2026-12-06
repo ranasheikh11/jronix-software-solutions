@@ -834,7 +834,14 @@ export function Portfolio() {
     const fetchProjects = async () => {
       try {
         const response = await apiClient.get('/projects');
-        setProjectsData(response.data || []);
+        const list = Array.isArray(response.data) ? [...response.data] : [];
+        list.sort((a: any, b: any) => {
+          const dateA = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          if (dateA !== dateB) return dateB - dateA;
+          return String(b._id || b.id || "").localeCompare(String(a._id || a.id || ""));
+        });
+        setProjectsData(list);
       } catch (error) {
         console.error("Failed to fetch projects:", error);
       } finally {
