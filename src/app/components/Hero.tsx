@@ -65,15 +65,15 @@ export function Hero() {
       id="home"
       className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden bg-black"
     >
-      {/* Background Image */}
-      <div
-        className="absolute inset-0 z-0 opacity-100"
-        style={{
-          backgroundImage: `url(${heroBgImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat'
-        }}
+      {/* Background Video */}
+      <video
+        src={`${import.meta.env.BASE_URL}herovideo.mp4`}
+        poster={heroBgImg}
+        autoPlay
+        loop
+        muted
+        playsInline
+        className="absolute inset-0 z-0 w-full h-full object-cover opacity-100"
       />
       {/* Dark Overlay */}
       <div className="absolute inset-0 z-0 bg-[#020617]/75" />
