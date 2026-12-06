@@ -123,7 +123,7 @@ export function Hero() {
         />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 pt-28 sm:pt-32 pb-8 md:pb-12 w-full relative z-10">
+      <div className="max-w-7xl mx-auto px-6 pt-20 sm:pt-24 pb-8 md:pb-12 w-full relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* Left: Text */}
@@ -137,7 +137,7 @@ export function Hero() {
               {heroData?.badge || "Software Solutions"}
             </div>
 
-            <h1 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(1.75rem, 3.8vw, 3.55rem)", lineHeight: 1.15, color: "#e8f4ff" }}>
+            <h1 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2.35rem, 5.2vw, 4.75rem)", lineHeight: 1.08, color: "#e8f4ff" }}>
               {heroData?.title || "We Build"}
               <br />
               <span style={{ background: "var(--primary-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
