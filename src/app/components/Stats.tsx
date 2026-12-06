@@ -54,6 +54,19 @@ function CountUp({ target, suffix }: { target: number; suffix: string }) {
 
 export function Stats() {
   const [statsData, setStatsData] = useState<any[]>([]);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoSectionRef = useRef<HTMLElement>(null);
+  const isVideoInView = useInView(videoSectionRef, { amount: 0.35 });
+
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (!vid) return;
+    if (isVideoInView) {
+      vid.play().catch(() => {});
+    } else {
+      vid.pause();
+    }
+  }, [isVideoInView]);
 
   useEffect(() => {
     const fetchStats = async () => {
@@ -70,7 +83,24 @@ export function Stats() {
   if (statsData.length === 0) return null;
 
   return (
-    <section id="stats" className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70">
+    <>
+      {/* Full-Width Scroll-Triggered Intro Video Section */}
+      <section
+        ref={videoSectionRef}
+        className="w-full relative overflow-hidden border-t border-b border-gray-700/70 bg-black"
+      >
+        <video
+          ref={videoRef}
+          src={`${import.meta.env.BASE_URL}inretovideo.mp4`}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="w-full h-auto max-h-[85vh] object-cover block"
+        />
+      </section>
+
+      <section id="stats" className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70">
       <div className="max-w-6xl mx-auto relative px-4 sm:px-6 z-10">
         {/* Header */}
         <div className="text-center mb-10 md:mb-12">
@@ -216,5 +246,6 @@ export function Stats() {
         </div>
       </div>
     </section>
+    </>
   );
 }
