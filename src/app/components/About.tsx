@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
-import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem } from "lucide-react";
+import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem, Crown, BadgeCheck, Code2, Handshake } from "lucide-react";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
 import ceoImg from "../../imports/CEO.jpeg";
@@ -770,37 +770,201 @@ export function About() {
           </div>
         </div>
 
-        {/* ── Team ── */}
-        <div className="mb-12 md:mb-16">
+        </div>
+      </section>
+
+      {/* ── Leadership / The Minds Behind JRonix (Divided Full-Width Section) ── */}
+      <section className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
+        {/* Background Image */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            backgroundImage: `url(${ourStoryBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        {/* 90% Black Overlay */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{ backgroundColor: "rgba(0, 0, 0, 0.90)" }}
+        />
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-8 md:mb-12"
+            className="text-center mb-10 md:mb-12"
           >
-            <div className="flex items-center justify-center gap-4 mb-5">
-              <div className="h-[1px] w-10 bg-gradient-to-r from-transparent to-[var(--primary-accent)] opacity-50"></div>
-              <span className="inline-block py-1 px-4 rounded-full border border-[rgba(255,255,255,0.08)] text-[10px] font-semibold tracking-widest uppercase" style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", background: "rgba(255,255,255,0.02)" }}>
-                Meet The Team
-              </span>
-              <div className="h-[1px] w-10 bg-gradient-to-l from-transparent to-[var(--primary-accent)] opacity-50"></div>
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs mb-4"
+              style={{
+                background: "rgba(6, 20, 51, 0.85)",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
+                color: "#7dd3fc",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <Users size={13} style={{ color: "#38bdf8" }} />
+              <span>Our Leadership</span>
             </div>
-            <h3 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(1.8rem, 3.5vw, 2.8rem)", color: "#e8f4ff", lineHeight: 1.2 }}>
-              The <span style={{ background: "linear-gradient(90deg, var(--primary-accent), #a78bfa)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Minds</span> Behind Jronix
+
+            <h3
+              style={{
+                fontFamily: "Inter, sans-serif",
+                fontWeight: 700,
+                fontSize: "clamp(1.9rem, 4vw, 3rem)",
+                color: "#ffffff",
+                lineHeight: 1.15,
+              }}
+            >
+              The <span style={{ color: "#38bdf8" }}>Minds</span> Behind JRonix
             </h3>
-            <p className="mt-3 text-sm max-w-lg mx-auto" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>Passionate visionaries who transform ideas into world-class digital products. Hover over a card to learn more.</p>
-            <div className="mx-auto mt-4 h-px w-28" style={{ background: "linear-gradient(90deg, transparent, var(--primary-accent), #a78bfa, transparent)" }} />
+            <p
+              className="mt-3 text-sm max-w-xl mx-auto leading-relaxed"
+              style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+            >
+              Passionate, skilled, and driven by innovation — meet the leader who turns ideas into powerful digital solutions.
+            </p>
+            <div
+              className="mx-auto mt-4 h-[2px] w-16 rounded-full"
+              style={{
+                background: "linear-gradient(90deg, transparent, #38bdf8, transparent)",
+                boxShadow: "0 0 12px rgba(56, 189, 248, 0.7)",
+              }}
+            />
           </motion.div>
-          <div
-            className={
-              displayedTeam.length === 1
-                ? "max-w-sm mx-auto"
-                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-            }
+
+          {/* Responsive Leadership Spotlight Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 28 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="max-w-4xl mx-auto rounded-3xl relative overflow-hidden p-5 sm:p-7 md:p-8"
+            style={{
+              background: "linear-gradient(135deg, rgba(6, 18, 48, 0.88) 0%, rgba(4, 12, 34, 0.94) 100%)",
+              border: "1px solid rgba(56, 189, 248, 0.55)",
+              boxShadow: "0 0 42px rgba(37, 99, 235, 0.28), inset 0 0 28px rgba(56, 189, 248, 0.08)",
+              backdropFilter: "blur(18px)",
+            }}
           >
-            {displayedTeam.map((member, i) => <TeamCard key={member.name} member={member} index={i} />)}
-          </div>
+            {/* Top & Bottom subtle cyan light flares */}
+            <div
+              className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px]"
+              style={{ background: "linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.95), transparent)" }}
+            />
+            <div
+              className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px]"
+              style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), transparent)" }}
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-[250px_1fr] gap-6 md:gap-8 items-center">
+              {/* Left: CEO Photo Card */}
+              <div className="relative mx-auto w-full max-w-[260px] md:max-w-none aspect-square md:h-[250px] rounded-2xl overflow-hidden border border-sky-400/35 shadow-lg">
+                <img
+                  src={ceoImg}
+                  alt="Jasmin Ara Mim - CEO of JRonix"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div
+                  className="absolute inset-0 pointer-events-none"
+                  style={{ background: "linear-gradient(to top, rgba(2, 8, 26, 0.65) 0%, transparent 45%)" }}
+                />
+                <div
+                  className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
+                  style={{
+                    background: "rgba(4, 12, 32, 0.88)",
+                    border: "1px solid rgba(251, 191, 36, 0.5)",
+                    color: "#ffffff",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <Crown size={13} style={{ color: "#fbbf24" }} />
+                  <span>CEO</span>
+                </div>
+              </div>
+
+              {/* Right: Bio & Highlights */}
+              <div className="text-left">
+                <div className="flex items-center gap-2 flex-wrap mb-2.5">
+                  <h4
+                    className="text-2xl sm:text-3xl font-bold text-white tracking-tight"
+                    style={{ fontFamily: "Inter, sans-serif" }}
+                  >
+                    {teamData?.[0]?.name || "Jasmin Ara Mim"}
+                  </h4>
+                  <BadgeCheck size={22} className="text-sky-400 shrink-0" />
+                </div>
+
+                <div
+                  className="inline-block px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-white mb-4"
+                  style={{
+                    background: "linear-gradient(90deg, rgba(14, 165, 233, 0.85), rgba(37, 99, 235, 0.85))",
+                    boxShadow: "0 4px 16px rgba(14, 165, 233, 0.3)",
+                    fontFamily: "Inter, sans-serif",
+                  }}
+                >
+                  {teamData?.[0]?.role || "CEO & Web Development Expert at JRonix"}
+                </div>
+
+                <div className="h-px w-full bg-white/10 mb-4" />
+
+                <p
+                  className="text-xs sm:text-sm leading-relaxed mb-5"
+                  style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+                >
+                  {teamData?.[0]?.description ||
+                    teamData?.[0]?.bio ||
+                    "Jasmin Ara Mim is the CEO of JRonix, specializing in modern web development and digital solutions. With a passion for technology, creativity, and innovation, she leads the team in building high-quality websites, scalable web applications, and business-focused digital experiences."}
+                </p>
+
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-5 pt-4 border-t border-white/10">
+                  {[
+                    { icon: Code2, label: "Web Development" },
+                    { icon: Lightbulb, label: "Innovation" },
+                    { icon: Handshake, label: "Leadership" },
+                    { icon: Rocket, label: "Growth" },
+                  ].map((item) => {
+                    const CapIcon = item.icon;
+                    return (
+                      <div key={item.label} className="flex items-center gap-2">
+                        <span
+                          className="w-8 h-8 rounded-full flex items-center justify-center shrink-0"
+                          style={{
+                            background: "rgba(56, 189, 248, 0.12)",
+                            border: "1px solid rgba(56, 189, 248, 0.3)",
+                          }}
+                        >
+                          <CapIcon size={14} className="text-sky-300" />
+                        </span>
+                        <span className="text-xs text-slate-200 font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
+                          {item.label}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Additional Team Members (if any beyond CEO) */}
+          {teamData && teamData.length > 1 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-10">
+              {teamData.slice(1).map((member, i) => (
+                <TeamCard key={member.name} member={member} index={i + 1} />
+              ))}
+            </div>
+          )}
         </div>
+      </section>
+
+      {/* ── Tech Stack Section ── */}
+      <section className="py-12 md:py-16 relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* ── Tech Stack ── */}
         <div className="relative">
