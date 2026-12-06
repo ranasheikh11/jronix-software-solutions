@@ -1071,28 +1071,28 @@ export function About() {
 
           {/* Tech Cards Marquee — Left to Right */}
           {(() => {
-            const techColors: Record<string, { color: string; emoji: string }> = {
-              Flutter: { color: "#38bdf8", emoji: "🐦" },
-              React: { color: "#61dafb", emoji: "⚛️" },
-              "Next.js": { color: "#a855f7", emoji: "▲" },
-              Python: { color: "#60a5fa", emoji: "🐍" },
-              FastAPI: { color: "#2dd4bf", emoji: "⚡" },
-              Firebase: { color: "#fbbf24", emoji: "🔥" },
-              WordPress: { color: "#38bdf8", emoji: "📝" },
-              Figma: { color: "#f472b6", emoji: "🎨" },
-              AWS: { color: "#fb923c", emoji: "☁️" },
-              Docker: { color: "#3b82f6", emoji: "🐳" },
-              PostgreSQL: { color: "#60a5fa", emoji: "🐘" },
-              MongoDB: { color: "#34d399", emoji: "🍃" },
-              appstore: { color: "#818cf8", emoji: "🍎" },
-              "Google play store": { color: "#34d399", emoji: "▶️" },
+            const techColors: Record<string, { color: string; iconUrl: string; emoji: string }> = {
+              Flutter: { color: "#38bdf8", iconUrl: "https://cdn.simpleicons.org/flutter/38bdf8", emoji: "🐦" },
+              React: { color: "#61dafb", iconUrl: "https://cdn.simpleicons.org/react/61dafb", emoji: "⚛️" },
+              "Next.js": { color: "#a855f7", iconUrl: "https://cdn.simpleicons.org/nextdotjs/ffffff", emoji: "▲" },
+              Python: { color: "#60a5fa", iconUrl: "https://cdn.simpleicons.org/python/ffd43b", emoji: "🐍" },
+              FastAPI: { color: "#2dd4bf", iconUrl: "https://cdn.simpleicons.org/fastapi/2dd4bf", emoji: "⚡" },
+              Firebase: { color: "#fbbf24", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", emoji: "🔥" },
+              WordPress: { color: "#38bdf8", iconUrl: "https://cdn.simpleicons.org/wordpress/38bdf8", emoji: "📝" },
+              Figma: { color: "#f472b6", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", emoji: "🎨" },
+              AWS: { color: "#fb923c", iconUrl: "https://cdn.simpleicons.org/amazonwebservices/fb923c", emoji: "☁️" },
+              Docker: { color: "#3b82f6", iconUrl: "https://cdn.simpleicons.org/docker/38bdf8", emoji: "🐳" },
+              PostgreSQL: { color: "#60a5fa", iconUrl: "https://cdn.simpleicons.org/postgresql/60a5fa", emoji: "🐘" },
+              MongoDB: { color: "#34d399", iconUrl: "https://cdn.simpleicons.org/mongodb/34d399", emoji: "🍃" },
+              appstore: { color: "#818cf8", iconUrl: "https://cdn.simpleicons.org/appstore/38bdf8", emoji: "🍎" },
+              "Google play store": { color: "#34d399", iconUrl: "https://cdn.simpleicons.org/googleplay/34d399", emoji: "▶️" },
             };
             const defaultColors = ["#38bdf8","#61dafb","#a855f7","#60a5fa","#2dd4bf","#fbbf24","#38bdf8","#f472b6","#fb923c","#3b82f6","#60a5fa","#34d399","#818cf8","#34d399"];
             const technologies: string[] = techData?.technologies || ["MongoDB","appstore","Google play store","Flutter","React","Next.js","Python","FastAPI","Firebase","WordPress","Figma","AWS","Docker","PostgreSQL"];
             const doubled = [...technologies, ...technologies];
 
             const TechCard = ({ tech, i }: { tech: string; i: number }) => {
-              const info = techColors[tech] || { color: defaultColors[i % defaultColors.length], emoji: "💡" };
+              const info = techColors[tech] || { color: defaultColors[i % defaultColors.length], iconUrl: "", emoji: "💡" };
               return (
                 <div
                   className="group relative flex flex-col items-center justify-center gap-3 p-4 sm:p-5 rounded-2xl cursor-default text-center mx-2 shrink-0 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
@@ -1113,7 +1113,16 @@ export function About() {
                       boxShadow: `0 0 16px ${info.color}28`,
                     }}
                   >
-                    {info.emoji}
+                    {info.iconUrl ? (
+                      <img
+                        src={info.iconUrl}
+                        alt={tech}
+                        className="w-7 h-7 object-contain"
+                        loading="lazy"
+                      />
+                    ) : (
+                      info.emoji
+                    )}
                   </div>
                   <span
                     className="text-xs font-semibold relative z-10 text-white leading-tight line-clamp-2"
