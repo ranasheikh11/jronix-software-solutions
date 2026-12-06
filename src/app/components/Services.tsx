@@ -41,7 +41,7 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
   return (
     <Link
       to={`/service/${toSlug(service.title)}`}
-      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between p-5 transition-all duration-300 hover:-translate-y-1.5"
+      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between items-center text-center p-5 transition-all duration-300 hover:-translate-y-1.5 w-full sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(20%-16px)] min-w-[220px]"
       style={{
         background: accent.bg,
         border: `1px solid ${hovered ? accent.color : accent.border}`,
@@ -75,10 +75,10 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
         style={{ background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)` }}
       />
 
-      <div>
+      <div className="flex flex-col items-center w-full">
         {/* Icon */}
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 mx-auto"
           style={{
             background: `${accent.color}22`,
             border: `1px solid ${accent.color}55`,
@@ -120,7 +120,7 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
         </p>
 
         {/* Checkmark Bullets */}
-        <ul className="space-y-2 mb-4">
+        <ul className="space-y-2 mb-4 w-full text-left max-w-[190px] mx-auto">
           {bullets.map((b: string) => (
             <li key={b} className="flex items-center gap-2 text-xs text-slate-200" style={{ fontFamily: "Inter, sans-serif" }}>
               <CheckCircle2 size={13} style={{ color: accent.color }} className="shrink-0" />
@@ -130,8 +130,8 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
         </ul>
       </div>
 
-      {/* Bottom Right Circular Arrow */}
-      <div className="flex justify-end pt-2">
+      {/* Bottom Centered Circular Arrow */}
+      <div className="flex justify-center pt-2 w-full">
         <span
           className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
           style={{
@@ -232,10 +232,10 @@ export function Services() {
         </motion.p>
       </div>
 
-      {/* 5-Column Responsive Cards Grid */}
+      {/* Centered Responsive Cards Flex-Grid */}
       {servicesData.length > 0 && (
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 pt-3">
+          <div className="flex flex-wrap justify-center gap-5 pt-3">
             {servicesData.slice(0, 5).map((s, i) => (
               <ServiceCard key={`${s.title}-${i}`} service={s} index={i} />
             ))}
