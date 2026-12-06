@@ -38,7 +38,7 @@ const Home = () => (
 
 export default function App() {
   return (
-    <div style={{ minHeight: "100vh", backgroundColor: "#02081a", position: "relative" }}>
+    <div className="overflow-x-hidden" style={{ minHeight: "100vh", backgroundColor: "#02081a", position: "relative" }}>
       
       {/* Global Deep-Blue Atmospheric Mesh, Waves & Precision Dot Matrix */}
       <div 

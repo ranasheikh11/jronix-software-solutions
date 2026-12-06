@@ -376,7 +376,7 @@ export function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.45, type: "spring" }}
-              className="absolute -top-1 right-6 z-20 flex items-center gap-2 px-4 py-2 rounded-full"
+              className="absolute -top-1 right-3 sm:right-6 z-20 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full max-w-[calc(100%-24px)]"
               style={{
                 background: "linear-gradient(135deg, rgba(30, 24, 12, 0.92), rgba(18, 22, 34, 0.94))",
                 border: "1px solid rgba(251, 191, 36, 0.55)",
@@ -384,9 +384,9 @@ export function About() {
                 backdropFilter: "blur(10px)",
               }}
             >
-              <Award size={14} style={{ color: "#fbbf24" }} />
-              <span className="text-xs font-medium" style={{ color: "#fde68a", fontFamily: "Inter, sans-serif" }}>
-                {aboutData?.imageBadge || "Top Agency 2025"}
+              <Award size={14} className="shrink-0" style={{ color: "#fbbf24" }} />
+              <span className="text-[11px] sm:text-xs font-medium truncate" style={{ color: "#fde68a", fontFamily: "Inter, sans-serif" }}>
+                Your Trusted Agency 2026
               </span>
             </motion.div>
 
