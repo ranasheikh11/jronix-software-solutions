@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Star, Quote, ShieldCheck, CheckCircle2 } from "lucide-react";
 import apiClient from "../../api/client";
+import ourStoryBg from "../../imports/our_story_bg.jpg";
 
 function ReviewCard({ review }: { review: any }) {
   return (
@@ -53,7 +54,7 @@ function ReviewCard({ review }: { review: any }) {
   );
 }
 
-// Executive Spotlight Testimonial when there is 1 review
+// Executive Spotlight Testimonial matching screenshot
 function ExecutiveSpotlightReview({ review }: { review: any }) {
   return (
     <motion.div
@@ -61,72 +62,98 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6 }}
-      className="max-w-3xl mx-auto relative rounded-3xl p-8 sm:p-10 overflow-hidden border border-white/10"
+      className="max-w-4xl mx-auto relative rounded-3xl p-6 sm:p-9 md:p-10 overflow-visible"
       style={{
-        background: "linear-gradient(135deg, rgba(10,24,48,0.7) 0%, rgba(6,14,28,0.85) 100%)",
+        background: "linear-gradient(135deg, rgba(8, 20, 52, 0.88) 0%, rgba(5, 12, 34, 0.94) 100%)",
+        border: "1.5px solid rgba(139, 92, 246, 0.65)",
         backdropFilter: "blur(20px)",
-        boxShadow: "0 20px 60px -15px rgba(59,130,246,0.25), inset 0 1px 0 rgba(255,255,255,0.06)",
+        boxShadow: "0 20px 60px rgba(2, 8, 23, 0.75), 0 0 38px rgba(139, 92, 246, 0.28), inset 0 0 24px rgba(56, 189, 248, 0.08)",
       }}
     >
-      {/* Top ambient glow */}
+      {/* Top & Bottom subtle light flares */}
       <div
-        className="absolute -top-20 -right-20 w-60 h-60 rounded-full pointer-events-none blur-3xl opacity-20"
-        style={{ background: "#3b82f6" }}
+        className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px]"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(167, 139, 250, 0.95), transparent)" }}
       />
+      <div
+        className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px]"
+        style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), transparent)" }}
+      />
+
+      {/* Floating Purple Quote Icon on top-right */}
+      <div
+        className="hidden sm:flex absolute -top-5 -right-3 w-12 h-12 rounded-2xl items-center justify-center shadow-xl z-20"
+        style={{
+          background: "linear-gradient(135deg, #a855f7, #6366f1)",
+          boxShadow: "0 0 24px rgba(168, 85, 247, 0.55)",
+        }}
+      >
+        <Quote size={22} className="text-white fill-white" />
+      </div>
 
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={17} fill="#fbbf24" style={{ color: "#fbbf24" }} />
+              <Star key={j} size={18} fill="#fbbf24" style={{ color: "#fbbf24" }} />
             ))}
           </div>
-          <span className="text-xs font-bold text-amber-400 font-mono ml-1.5">5.0 / 5.0</span>
+          <span className="text-xs sm:text-sm font-semibold text-white ml-2" style={{ fontFamily: "Inter, sans-serif" }}>
+            5.0 / 5.0
+          </span>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/25 text-emerald-400">
-          <ShieldCheck size={13} />
-          <span>Verified Client Endorsement</span>
+        <span
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium"
+          style={{
+            background: "rgba(16, 185, 129, 0.14)",
+            border: "1px solid rgba(52, 211, 153, 0.4)",
+            color: "#34d399",
+            fontFamily: "Inter, sans-serif",
+          }}
+        >
+          <ShieldCheck size={14} />
+          <span>Verified Client (Testimonial)</span>
         </span>
       </div>
 
       <div className="relative mb-8">
-        <Quote size={40} className="absolute -top-3 -left-2 text-blue-500/15 pointer-events-none" />
         <p
-          className="text-lg sm:text-xl font-medium leading-relaxed relative z-10 text-[#d8ebfa]"
+          className="text-base sm:text-xl font-normal leading-relaxed text-white"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
-          "{review.reviewText || review.text}"
+          &ldquo;{review.reviewText || review.text}&rdquo;
         </p>
       </div>
 
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-6 border-t border-white/10">
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3.5">
           <img
             src={review.clientImage || review.img || `https://ui-avatars.com/api/?name=${encodeURIComponent(review.clientName || review.name || "Client")}&background=0d1f3c&color=38bdf8`}
             alt={review.clientName || review.name}
-            className="w-13 h-13 rounded-full object-cover ring-2 ring-blue-500/40"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-sky-400/60"
           />
           <div>
             <h4
-              style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "19px", color: "#ffffff" }}
+              style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "16px", color: "#ffffff" }}
               className="flex items-center gap-2"
             >
               <span>{review.clientName || review.name}</span>
               {review.flag && <span>{review.flag}</span>}
             </h4>
-            <p className="text-xs sm:text-sm text-blue-300 font-mono font-medium">
+            <p className="text-xs text-slate-300 mt-0.5" style={{ fontFamily: "Inter, sans-serif" }}>
               {review.clientRole || review.role || "Executive Leadership"}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-slate-400 font-mono">
-          <span className="flex items-center gap-1 text-emerald-400">
-            <CheckCircle2 size={13} /> High Reliability
+        <div className="flex items-center gap-4 text-xs font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
+          <span className="flex items-center gap-1.5 text-emerald-400">
+            <CheckCircle2 size={14} /> High Reliability
           </span>
-          <span className="flex items-center gap-1 text-sky-400">
-            <CheckCircle2 size={13} /> Fast Delivery
+          <span className="text-white/20">|</span>
+          <span className="flex items-center gap-1.5 text-purple-300">
+            <ShieldCheck size={14} className="text-purple-400" /> Top Reviewer
           </span>
         </div>
       </div>
@@ -181,45 +208,58 @@ export function Testimonials() {
   const totalWidth = reviewsData.length * (360 + 20);
 
   return (
-    <section id="testimonials" className="py-12 md:py-20 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section id="testimonials" className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
+      {/* Background Image matching 2nd section */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: `url(${ourStoryBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      />
+      {/* Overlay matching 2nd section */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
+        }}
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         {/* Heading */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8 md:mb-12"
+          className="text-center mb-10 md:mb-12"
         >
           {/* Badge */}
-          <div className="inline-flex items-center justify-center gap-3 mb-6">
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to right, transparent, var(--primary-accent))" }} />
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase px-5 py-2 rounded-full"
-              style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.25)" }}>
-              <motion.span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--primary-accent)" }} animate={{ opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.4 }} />
-              Client Reviews
-            </span>
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to left, transparent, var(--primary-accent))" }} />
+          <div
+            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-4"
+            style={{
+              color: "#7dd3fc",
+              fontFamily: "Inter, sans-serif",
+              background: "rgba(6, 20, 51, 0.85)",
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+            }}
+          >
+            <Star size={12} className="text-sky-400" fill="currentColor" />
+            <span>Client Reviews</span>
           </div>
 
-          <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2.4rem, 5vw, 4rem)", lineHeight: 1.08, letterSpacing: "-0.025em" }}>
-            <span style={{ color: "#e8f4ff" }}>What Our </span>
-            <span style={{ background: "linear-gradient(135deg, var(--primary-accent) 0%, #a78bfa 60%, #f472b6 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", filter: "drop-shadow(0 0 25px rgba(59,130,246,0.4))" }}>
+          <h2 style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4.5vw, 3.35rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}>
+            <span style={{ color: "#ffffff" }}>What Our </span>
+            <span style={{ background: "linear-gradient(90deg, #38bdf8 0%, #a855f7 60%, #ec4899 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
               Clients Say
             </span>
           </h2>
 
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-4 mb-5 h-[2px] w-24 rounded-full"
-            style={{ background: "linear-gradient(90deg, transparent, var(--primary-accent), #a78bfa, transparent)", transformOrigin: "center" }}
-          />
-
-          <p className="text-sm max-w-md mx-auto text-[#7aa8cc]" style={{ fontFamily: "Inter, sans-serif" }}>
-            Direct feedback from founders and tech leaders who partner with Jronix to ship mission-critical software.
+          <p className="mt-3 text-xs sm:text-sm max-w-lg mx-auto text-slate-300 leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
+            Direct feedback from founders and tech leaders who partner with JRonix to ship mission-critical software.
           </p>
         </motion.div>
 
