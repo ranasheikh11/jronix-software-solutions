@@ -376,12 +376,11 @@ export function About() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ delay: 0.45, type: "spring" }}
-              className="absolute -top-1 right-3 sm:right-6 z-20 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full max-w-[calc(100%-24px)]"
+              className="absolute -top-2 right-3 sm:right-6 z-30 flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full max-w-[calc(100%-24px)]"
               style={{
-                background: "linear-gradient(135deg, rgba(30, 24, 12, 0.92), rgba(18, 22, 34, 0.94))",
-                border: "1px solid rgba(251, 191, 36, 0.55)",
-                boxShadow: "0 0 22px rgba(251, 191, 36, 0.25)",
-                backdropFilter: "blur(10px)",
+                background: "linear-gradient(135deg, #1b170e 0%, #0b1326 100%)",
+                border: "1px solid rgba(251, 191, 36, 0.6)",
+                boxShadow: "0 0 22px rgba(251, 191, 36, 0.28)",
               }}
             >
               <Award size={14} className="shrink-0" style={{ color: "#fbbf24" }} />
@@ -401,11 +400,11 @@ export function About() {
             >
               {/* Top & bottom subtle edge light flares */}
               <div
-                className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px] z-20"
+                className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px] z-10"
                 style={{ background: "linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.95), transparent)" }}
               />
               <div
-                className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px] z-20"
+                className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px] z-10"
                 style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.85), transparent)" }}
               />
 
