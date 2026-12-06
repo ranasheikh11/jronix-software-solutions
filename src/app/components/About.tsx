@@ -280,7 +280,7 @@ export function About() {
 
   return (
     <>
-      <section id="about" className="py-14 md:py-24 relative overflow-hidden">
+      <section id="about" className="py-14 md:py-24 relative overflow-hidden border-b border-gray-700/70">
         {/* Full-Width Our Story Background Image */}
         <div
           className="absolute inset-0 z-0 pointer-events-none"
