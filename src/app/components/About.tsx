@@ -785,10 +785,12 @@ export function About() {
             backgroundRepeat: "no-repeat",
           }}
         />
-        {/* 90% Black Overlay */}
+        {/* Overlay matching Our Story section */}
         <div
           className="absolute inset-0 z-0 pointer-events-none"
-          style={{ backgroundColor: "rgba(0, 0, 0, 0.90)" }}
+          style={{
+            background: "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
+          }}
         />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
