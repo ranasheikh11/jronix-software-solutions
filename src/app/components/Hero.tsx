@@ -78,6 +78,51 @@ export function Hero() {
       {/* Dark Overlay */}
       <div className="absolute inset-0 z-0 bg-[#020617]/75" />
 
+      {/* Top-Right Animated Gradient Bubbles */}
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <motion.div
+          animate={{
+            x: [0, -28, 16, 0],
+            y: [0, 24, -14, 0],
+            scale: [1, 1.12, 0.96, 1],
+          }}
+          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute -top-24 -right-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full blur-3xl opacity-55"
+          style={{
+            background:
+              "radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.55), rgba(37, 99, 235, 0.35) 50%, rgba(99, 102, 241, 0) 78%)",
+          }}
+        />
+        <motion.div
+          animate={{
+            x: [0, 22, -18, 0],
+            y: [0, -20, 18, 0],
+            scale: [1, 0.92, 1.08, 1],
+          }}
+          transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
+          className="absolute top-10 right-8 sm:top-14 sm:right-20 w-40 h-40 sm:w-56 sm:h-56 rounded-full blur-xl opacity-65"
+          style={{
+            background:
+              "radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.45), rgba(59, 130, 246, 0.25) 60%, transparent 80%)",
+            border: "1px solid rgba(56, 189, 248, 0.2)",
+          }}
+        />
+        <motion.div
+          animate={{
+            x: [0, -16, 14, 0],
+            y: [0, 18, -12, 0],
+            scale: [1, 1.15, 0.95, 1],
+          }}
+          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
+          className="absolute top-36 right-28 sm:top-44 sm:right-56 w-20 h-20 sm:w-28 sm:h-28 rounded-full blur-md opacity-70"
+          style={{
+            background:
+              "radial-gradient(circle at 35% 35%, rgba(125, 211, 252, 0.5), rgba(37, 99, 235, 0.2) 65%, transparent 85%)",
+            border: "1px solid rgba(125, 211, 252, 0.25)",
+          }}
+        />
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 pt-28 sm:pt-32 pb-8 md:pb-12 w-full relative z-10">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
