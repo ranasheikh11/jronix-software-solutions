@@ -18,10 +18,12 @@ import {
   X,
   ChevronRight,
   ShieldCheck,
-  Zap
+  Zap,
+  Rocket
 } from "lucide-react";
 import { useNavigate } from "react-router";
 import apiClient from "../../api/client";
+import ourStoryBg from "../../imports/our_story_bg.jpg";
 
 // Normalize category names so variations like "WEB" and "Web" or "wordpress" merge seamlessly
 export function normalizeCategory(cat?: string): string {
@@ -870,45 +872,44 @@ export function Portfolio() {
   }, [projectsData, active]);
 
   return (
-    <section id="work" className="py-12 md:py-20 relative overflow-hidden">
-      {/* Decorative ambient gradients */}
+    <section id="work" className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
+      {/* Background Image matching 2nd section */}
       <div
-        className="absolute right-0 top-1/4 w-[600px] h-[600px] pointer-events-none opacity-15 rounded-full blur-[140px]"
-        style={{ background: "radial-gradient(circle, #3b82f6 0%, transparent 70%)" }}
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          backgroundImage: `url(${ourStoryBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
       />
+      {/* Overlay matching 2nd section */}
       <div
-        className="absolute left-0 bottom-1/4 w-[500px] h-[500px] pointer-events-none opacity-15 rounded-full blur-[130px]"
-        style={{ background: "radial-gradient(circle, #8b5cf6 0%, transparent 70%)" }}
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background: "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
+        }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
 
         {/* ── Section Header ── */}
         <div ref={headingRef} className="mb-10 md:mb-14 text-center">
-          {/* Badge */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            className="inline-flex items-center justify-center gap-3 mb-6"
+            className="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full mb-4"
+            style={{
+              color: "#e2e8f0",
+              fontFamily: "Inter, sans-serif",
+              background: "rgba(6, 20, 51, 0.85)",
+              border: "1px solid rgba(56, 189, 248, 0.35)",
+            }}
           >
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to right, transparent, var(--primary-accent))" }} />
-            <span
-              className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.25em] uppercase px-5 py-2 rounded-full"
-              style={{
-                color: "var(--primary-accent)",
-                fontFamily: "Inter, sans-serif",
-                background: "rgba(59,130,246,0.08)",
-                border: "1px solid rgba(59,130,246,0.25)",
-                letterSpacing: "0.2em",
-              }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
-              Engineering Portfolio
-            </span>
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to left, transparent, var(--primary-accent))" }} />
+            <Star size={13} className="text-white" fill="currentColor" />
+            <span>Our Portfolio</span>
           </motion.div>
 
-          {/* Main Title */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
@@ -916,241 +917,327 @@ export function Portfolio() {
           >
             <h2
               style={{
-                fontFamily: "Rajdhani, sans-serif",
+                fontFamily: "Inter, sans-serif",
                 fontWeight: 700,
-                fontSize: "clamp(2.6rem, 6vw, 4.8rem)",
-                lineHeight: 1.05,
-                letterSpacing: "-0.03em",
+                fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
+                lineHeight: 1.1,
+                letterSpacing: "-0.02em",
               }}
             >
-              <span style={{ color: "#e8f4ff" }}>Featured </span>
+              <span style={{ color: "#ffffff" }}>Featured </span>
               <span
                 style={{
-                  background: "linear-gradient(135deg, var(--primary-accent) 0%, #a78bfa 60%, #f472b6 100%)",
+                  background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a855f7 100%)",
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                  filter: "drop-shadow(0 0 35px rgba(59,130,246,0.45))",
                 }}
               >
-                Works & Solutions
+                Works &amp; Solutions
               </span>
             </h2>
           </motion.div>
 
-          {/* Animated line */}
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={headingInView ? { scaleX: 1, opacity: 1 } : {}}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-4 mb-5 h-[2px] w-24 rounded-full"
-            style={{
-              background: "linear-gradient(90deg, transparent, var(--primary-accent), #a78bfa, transparent)",
-              transformOrigin: "center",
-            }}
-          />
-
-          {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.22 }}
-            className="text-sm sm:text-base max-w-xl mx-auto leading-relaxed"
-            style={{ color: "#7fa5c8", fontFamily: "Inter, sans-serif" }}
+            transition={{ delay: 0.18 }}
+            className="text-sm max-w-xl mx-auto leading-relaxed mt-3"
+            style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
           >
-            High-impact web systems, mobile applications, and enterprise software engineered for scale, reliability, and real business results.
+            Innovative digital solutions crafted with passion and precision.
           </motion.p>
+          <div
+            className="mx-auto mt-4 h-[2px] w-16 rounded-full"
+            style={{
+              background: "linear-gradient(90deg, transparent, #38bdf8, transparent)",
+              boxShadow: "0 0 12px rgba(56, 189, 248, 0.7)",
+            }}
+          />
         </div>
 
-        {/* ── Filter Bar & View Mode Toggle ── */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.25 }}
-          className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 sm:mb-10"
-        >
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 w-full sm:w-auto">
-            {filters.map((f) => {
-              const meta = getCategoryMeta(f);
-              const Icon = meta.icon;
-              const count = f === "All"
-                ? projectsData.length
-                : projectsData.filter(p => normalizeCategory(p.category) === f).length;
-              const isSelected = active === f;
+        {/* ── Top 3-Column Showcase Row ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center mb-12 md:mb-14">
+          {/* Left: Glowing Browser Showcase Mockup */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            onClick={() => navigate("/projects")}
+            className="lg:col-span-5 relative cursor-pointer group"
+          >
+            <div
+              className="rounded-2xl overflow-hidden relative"
+              style={{
+                background: "linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%)",
+                border: "2px solid rgba(56, 189, 248, 0.7)",
+                boxShadow: "0 0 38px rgba(56, 189, 248, 0.3), 0 16px 40px rgba(2, 8, 23, 0.75)",
+              }}
+            >
+              {/* Browser Top Bar */}
+              <div className="px-4 py-2.5 flex items-center justify-between bg-[#061330] border-b border-sky-400/25">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
+                </div>
+                <div className="text-[10px] font-mono text-sky-300/80">jronix.agency</div>
+                <div className="flex gap-1">
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400/60" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400/60" />
+                </div>
+              </div>
 
+              {/* Mini Mockup Body */}
+              <div className="p-4 sm:p-5 bg-gradient-to-br from-[#071636] via-[#0a214f] to-[#05102b] text-white">
+                <div className="flex items-center justify-between text-[10px] text-slate-300 mb-4 pb-2 border-b border-white/10">
+                  <span className="font-bold text-white flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full bg-sky-500 inline-flex items-center justify-center text-[9px]">J</span>
+                    JRonix
+                  </span>
+                  <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-300">
+                    <span>Home</span>
+                    <span>About</span>
+                    <span>Services</span>
+                    <span>Portfolio</span>
+                  </div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-semibold">
+                    Get Started
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-12 gap-3 items-center py-2">
+                  <div className="col-span-7">
+                    <h4 className="text-lg sm:text-xl font-bold leading-tight mb-1.5">
+                      Build Your <span className="text-sky-400 block">Dream Project</span>
+                    </h4>
+                    <p className="text-[10px] sm:text-[11px] text-slate-300 mb-3 leading-relaxed">
+                      We turn ideas into powerful digital solutions.
+                    </p>
+                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-600 text-[10px] font-semibold text-white group-hover:bg-sky-500 transition-colors">
+                      Explore Our Work <ArrowRight size={11} />
+                    </span>
+                  </div>
+                  <div className="col-span-5">
+                    {flagshipProject?.image ? (
+                      <img
+                        src={flagshipProject.image}
+                        alt={flagshipProject.title || "Featured Project"}
+                        className="w-full h-24 sm:h-28 object-cover rounded-xl border border-sky-400/30 shadow-md"
+                      />
+                    ) : (
+                      <div className="w-full h-24 sm:h-28 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
+                        <Monitor size={28} className="text-sky-400" />
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Floating </> Badge */}
+            <div
+              className="hidden sm:flex absolute -bottom-3 -right-2 w-12 h-12 rounded-xl items-center justify-center text-white font-bold shadow-xl"
+              style={{
+                background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
+                border: "1px solid rgba(125, 211, 252, 0.7)",
+                boxShadow: "0 0 22px rgba(56, 189, 248, 0.55)",
+              }}
+            >
+              <Code2 size={20} />
+            </div>
+          </motion.div>
+
+          {/* Middle: Discover Our Amazing Projects */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="lg:col-span-4 text-left"
+          >
+            <div
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs mb-4"
+              style={{
+                background: "rgba(6, 20, 51, 0.85)",
+                border: "1px solid rgba(56, 189, 248, 0.35)",
+                color: "#7dd3fc",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <Rocket size={13} className="text-sky-400" />
+              <span>Our Latest Projects</span>
+            </div>
+
+            <h3
+              className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-3"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Discover Our{" "}
+              <span className="text-sky-400">Amazing</span> Projects
+            </h3>
+
+            <p
+              className="text-xs sm:text-sm leading-relaxed mb-6"
+              style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+            >
+              From mobile apps to web platforms, we deliver high-quality, scalable, and user-friendly solutions for businesses worldwide.
+            </p>
+
+            <button
+              onClick={() => navigate("/projects")}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
+              style={{
+                background: "linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%)",
+                boxShadow: "0 8px 24px rgba(59, 130, 246, 0.4)",
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <span>View All Projects</span>
+              <ArrowRight size={15} />
+            </button>
+          </motion.div>
+
+          {/* Right: 4 Interactive Category Pills */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-3 flex flex-col gap-3"
+          >
+            {[
+              { title: "Mobile Apps", sub: "iOS & Android", filterKey: "Mobile App", icon: Smartphone, color: "#38bdf8" },
+              { title: "Web Platforms", sub: "Modern & Scalable", filterKey: "Web", icon: Globe, color: "#60a5fa" },
+              { title: "WordPress", sub: "Custom Solutions", filterKey: "WordPress & CMS", icon: Layers, color: "#38bdf8" },
+              { title: "Web Development", sub: "Full Stack Expertise", filterKey: "All", icon: Code2, color: "#818cf8" },
+            ].map((pill) => {
+              const PillIcon = pill.icon;
+              const isSelected = active === pill.filterKey;
               return (
                 <button
-                  key={f}
-                  onClick={() => setActive(f)}
-                  className="relative flex items-center gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300"
+                  key={pill.title}
+                  onClick={() => setActive(pill.filterKey)}
+                  className="flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left transition-all duration-300 hover:-translate-x-0.5"
                   style={{
-                    color: isSelected ? "#ffffff" : "#7fa5c8",
-                    fontFamily: "Inter, sans-serif",
+                    background: isSelected
+                      ? "linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(6, 20, 52, 0.92) 100%)"
+                      : "rgba(6, 20, 52, 0.82)",
+                    border: `1px solid ${isSelected ? "rgba(56, 189, 248, 0.65)" : "rgba(56, 189, 248, 0.25)"}`,
+                    boxShadow: isSelected ? "0 0 22px rgba(56, 189, 248, 0.25)" : "0 4px 16px rgba(2, 8, 23, 0.45)",
+                    backdropFilter: "blur(12px)",
                   }}
                 >
-                  {/* Sliding pill background */}
-                  {isSelected && (
-                    <motion.div
-                      layoutId="activePortfolioTab"
-                      className="absolute inset-0 rounded-full"
-                      style={{
-                        background: `linear-gradient(135deg, ${meta.color}25, ${meta.color}10)`,
-                        border: `1px solid ${meta.color}60`,
-                        boxShadow: `0 0 24px ${meta.glow}`,
-                      }}
-                      transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                    />
-                  )}
-
-                  <span className="relative z-10 flex items-center gap-1.5">
-                    <Icon size={14} style={{ color: isSelected ? meta.color : "#64748b" }} />
-                    {f === "All" ? "All Works" : f}
-                  </span>
-
-                  <span
-                    className="relative z-10 text-[10px] px-1.5 py-0.5 rounded-full font-mono font-bold"
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                     style={{
-                      background: isSelected ? `${meta.color}35` : "rgba(255,255,255,0.05)",
-                      color: isSelected ? "#ffffff" : "#64748b",
+                      background: `${pill.color}1e`,
+                      border: `1px solid ${pill.color}45`,
                     }}
                   >
-                    {count}
-                  </span>
+                    <PillIcon size={18} style={{ color: pill.color }} />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-semibold text-white truncate" style={{ fontFamily: "Inter, sans-serif" }}>
+                      {pill.title}
+                    </div>
+                    <div className="text-[11px] text-slate-300 truncate" style={{ fontFamily: "Inter, sans-serif" }}>
+                      {pill.sub}
+                    </div>
+                  </div>
                 </button>
               );
             })}
-          </div>
+          </motion.div>
+        </div>
 
-          {/* View Mode Switcher (Spotlight vs Grid) */}
-          {filteredProjects.length > 1 && (
-            <div className="hidden md:flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/10 shrink-0">
-              <button
-                onClick={() => setViewMode("spotlight")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === "spotlight"
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "text-slate-400 hover:text-white"
-                }`}
-                title="Spotlight Showcase View"
-              >
-                <Monitor size={13} />
-                <span>Spotlight</span>
-              </button>
-              <button
-                onClick={() => setViewMode("grid")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  viewMode === "grid"
-                    ? "bg-blue-600 text-white shadow-md"
-                    : "text-slate-400 hover:text-white"
-                }`}
-                title="Grid View"
-              >
-                <LayoutGrid size={13} />
-                <span>Grid</span>
-              </button>
-            </div>
-          )}
-        </motion.div>
-
-        {/* ── Content: Loading, Empty, or Projects ── */}
+        {/* ── Bottom Project Cards Grid ── */}
         {loading ? (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map(i => <ProjectSkeleton key={i} />)}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[1, 2, 3].map((i) => (
+              <ProjectSkeleton key={i} />
+            ))}
           </div>
         ) : filteredProjects.length === 0 ? (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-24 text-center rounded-3xl border border-white/5 bg-white/[0.01]"
+            className="flex flex-col items-center justify-center py-16 text-center rounded-3xl border border-sky-400/20 bg-[#05122e]/80"
           >
-            <div
-              className="w-20 h-20 rounded-2xl flex items-center justify-center mb-5"
-              style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}
-            >
-              <Sparkles size={32} style={{ color: "var(--primary-accent)" }} />
-            </div>
-            <h3 className="text-xl font-bold text-white mb-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>
-              No Projects in {active}
-            </h3>
-            <p className="text-sm max-w-sm text-[#7aa8cc] mb-6" style={{ fontFamily: "Inter, sans-serif" }}>
-              We are continually building and deploying new systems. Check back soon or browse all our work.
-            </p>
+            <Sparkles size={32} className="text-sky-400 mb-3" />
+            <h3 className="text-xl font-bold text-white mb-2">No Projects in {active}</h3>
             <button
               onClick={() => setActive("All")}
-              className="px-6 py-2.5 rounded-full text-sm font-semibold transition-all hover:scale-105"
-              style={{
-                background: "rgba(59,130,246,0.15)",
-                border: "1px solid rgba(59,130,246,0.4)",
-                color: "var(--primary-accent)",
-                fontFamily: "Inter, sans-serif"
-              }}
+              className="mt-2 px-6 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white"
             >
               Show All Works
             </button>
           </motion.div>
         ) : (
-          <div>
-            {/* Spotlight Showcase View */}
-            {viewMode === "spotlight" && flagshipProject && (
-              <ProjectSpotlightCard
-                project={flagshipProject}
-                onClick={() => navigate(`/project/${flagshipProject._id || flagshipProject.id}`)}
-                onQuickView={(p) => setQuickViewProject(p)}
-              />
-            )}
-
-            {/* Grid of Companion or All Projects */}
-            <motion.div
-              layout
-              className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
-            >
-              <AnimatePresence mode="popLayout">
-                {(viewMode === "spotlight" && flagshipProject ? companionProjects : filteredProjects).map((project, i) => (
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <AnimatePresence mode="popLayout">
+              {filteredProjects.slice(0, 6).map((project, i) => {
+                const meta = getCategoryMeta(project.category);
+                return (
                   <motion.div
                     key={project._id || project.id || i}
                     layout
-                    initial={{ opacity: 0, scale: 0.96, y: 16 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.35, delay: i * 0.05 }}
+                    onClick={() => navigate(`/project/${project._id || project.id}`)}
+                    className="group rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 relative"
+                    style={{
+                      background: "rgba(5, 18, 46, 0.92)",
+                      border: "1px solid rgba(56, 189, 248, 0.45)",
+                      boxShadow: "0 12px 32px rgba(2, 8, 23, 0.7), 0 0 22px rgba(37, 99, 235, 0.2)",
+                    }}
                   >
-                    <ProjectCard
-                      project={project}
-                      index={i}
-                      onClick={() => navigate(`/project/${project._id || project.id}`)}
-                      onQuickView={(p) => setQuickViewProject(p)}
-                    />
-                  </motion.div>
-                ))}
-              </AnimatePresence>
-            </motion.div>
-          </div>
-        )}
+                    {/* Preview Image */}
+                    <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#061433]">
+                      <img
+                        src={project.image || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"}
+                        alt={project.title}
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{ background: "linear-gradient(to top, rgba(4, 14, 36, 0.75) 0%, transparent 45%)" }}
+                      />
+                      <span
+                        className="absolute bottom-3 right-3 w-9 h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
+                        style={{
+                          background: "rgba(4, 14, 36, 0.75)",
+                          border: "1px solid rgba(255, 255, 255, 0.35)",
+                          backdropFilter: "blur(8px)",
+                        }}
+                      >
+                        <ArrowUpRight size={16} />
+                      </span>
+                    </div>
 
-        {/* ── View All Archive CTA ── */}
-        {!loading && projectsData.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-12 md:mt-16"
-          >
-            <button
-              onClick={() => navigate('/projects')}
-              className="group inline-flex items-center gap-3 px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 hover:scale-105 shadow-xl"
-              style={{
-                background: "linear-gradient(135deg, rgba(59,130,246,0.18), rgba(167,139,250,0.14))",
-                border: "1px solid rgba(59,130,246,0.4)",
-                color: "#e8f4ff",
-                fontFamily: "Inter, sans-serif",
-                boxShadow: "0 10px 30px -5px rgba(59,130,246,0.25)",
-              }}
-            >
-              <span>Explore All Engineering Archives</span>
-              <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1.5" />
-            </button>
+                    {/* Bottom Info Bar */}
+                    <div className="px-4 py-3.5 flex items-center gap-3 border-t border-sky-400/20 bg-[#040e24]/95">
+                      <span
+                        className="text-[11px] font-semibold px-3 py-1 rounded-full text-white shrink-0"
+                        style={{
+                          background: `linear-gradient(90deg, ${meta.color}cc, #2563ebcc)`,
+                        }}
+                      >
+                        {normalizeCategory(project.category)}
+                      </span>
+                      <h4
+                        className="text-sm sm:text-base font-bold text-white truncate group-hover:text-sky-300 transition-colors"
+                        style={{ fontFamily: "Inter, sans-serif" }}
+                      >
+                        {project.title}
+                      </h4>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </motion.div>
         )}
       </div>
