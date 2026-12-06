@@ -224,13 +224,13 @@ export function Navbar() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
         
         {/* Logo */}
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => scrollTo("home")}>
+        <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => scrollTo("home")}>
           <ImageWithFallback
             src={logoImg}
             alt="Jronix Software Solutions logo"
-            className="w-10 h-10 object-contain rounded-full border border-blue-500/20"
+            className="w-12 h-12 object-contain rounded-full border border-blue-500/20"
           />
-          <span style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "22px", color: "#e8f4ff", letterSpacing: "0.05em" }}>
+          <span style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "26px", color: "#e8f4ff", letterSpacing: "0.05em" }}>
             Jronix
           </span>
         </div>
@@ -259,7 +259,7 @@ export function Navbar() {
                 <Link
                   to={link.path}
                   onClick={() => closeDropdown()}
-                  className="relative text-sm px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 group hover:bg-[rgba(59,130,246,0.1)]"
+                  className="relative text-[15px] px-4 py-2.5 rounded-full transition-all duration-300 flex items-center gap-1.5 group hover:bg-[rgba(59,130,246,0.1)]"
                   style={{
                     color: isDropdownOpen ? "#ffffff" : "#7aa8cc",
                     fontFamily: "Inter, sans-serif"
@@ -271,7 +271,7 @@ export function Navbar() {
 
                   {hasDropdown && (
                     <ChevronDown
-                      size={13}
+                      size={14}
                       className={`relative z-10 transition-transform duration-300 ${
                         isDropdownOpen ? "rotate-180 text-blue-400" : "text-slate-400 opacity-60 group-hover:opacity-100 group-hover:text-blue-300"
                       }`}
@@ -696,12 +696,12 @@ export function Navbar() {
             animate={{ boxShadow: ["0 0 0px rgba(59,130,246,0)", "0 0 20px rgba(59,130,246,0.4)", "0 0 0px rgba(59,130,246,0)"] }}
             transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
             onClick={() => scrollTo("contact")}
-            className="hidden sm:flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 relative overflow-hidden group shadow-lg"
+            className="hidden sm:flex items-center gap-2 px-7 py-3 rounded-full text-[15px] font-semibold transition-all duration-300 relative overflow-hidden group shadow-lg"
             style={{ background: "linear-gradient(135deg, #3b82f6, #6366f1)", color: "#fff", fontFamily: "Inter, sans-serif" }}
           >
-            <span className="relative z-10 flex items-center gap-1.5">
+            <span className="relative z-10 flex items-center gap-2">
               <span>Get a Quote</span>
-              <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </span>
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(135deg, #6366f1, #3b82f6)" }} />
           </motion.button>
