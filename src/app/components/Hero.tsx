@@ -63,7 +63,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden bg-black"
+      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden bg-black border-b border-gray-700/70"
     >
       {/* Background Video */}
       <video
