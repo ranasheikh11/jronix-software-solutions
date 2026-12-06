@@ -56,11 +56,12 @@ export function Stats() {
   const [statsData, setStatsData] = useState<any[]>([]);
   const videoRef = useRef<HTMLVideoElement>(null);
   const videoSectionRef = useRef<HTMLElement>(null);
-  const isVideoInView = useInView(videoSectionRef, { amount: 0.35 });
+  const isVideoInView = useInView(videoSectionRef, { amount: 0.1 });
 
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    vid.muted = true;
     if (isVideoInView) {
       vid.play().catch(() => {});
     } else {
@@ -80,11 +81,9 @@ export function Stats() {
     fetchStats();
   }, []);
 
-  if (statsData.length === 0) return null;
-
   return (
     <>
-      {/* Full-Width Scroll-Triggered Intro Video Section */}
+      {/* Full-Width Auto-Play Intro Video Section */}
       <section
         ref={videoSectionRef}
         className="w-full relative overflow-hidden border-t border-b border-gray-700/70 bg-black"
@@ -92,14 +91,16 @@ export function Stats() {
         <video
           ref={videoRef}
           src={`${import.meta.env.BASE_URL}inretovideo.mp4`}
+          autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           className="w-full h-auto max-h-[85vh] object-cover block"
         />
       </section>
 
+      {statsData.length > 0 && (
       <section id="stats" className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70">
       <div className="max-w-6xl mx-auto relative px-4 sm:px-6 z-10">
         {/* Header */}
@@ -246,6 +247,7 @@ export function Stats() {
         </div>
       </div>
     </section>
+      )}
     </>
   );
 }
