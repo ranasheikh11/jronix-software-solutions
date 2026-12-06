@@ -237,7 +237,7 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav
-          className="hidden lg:flex items-center gap-1.5 bg-[rgba(255,255,255,0.02)] p-1.5 rounded-full border border-[rgba(255,255,255,0.05)] shadow-inner"
+          className="hidden lg:flex items-center gap-1.5 bg-[rgba(4,12,32,0.75)] p-1.5 rounded-full border border-sky-400/20 shadow-inner backdrop-blur-md"
           onMouseLeave={handleMouseLeave}
         >
           {navLinks.map((link) => {
@@ -259,32 +259,37 @@ export function Navbar() {
                 <Link
                   to={link.path}
                   onClick={() => closeDropdown()}
-                  className="relative text-[15px] px-4 py-2.5 rounded-full transition-all duration-300 flex items-center gap-1.5 group hover:bg-[rgba(59,130,246,0.1)]"
+                  className="relative text-[15px] px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 group text-white"
                   style={{
-                    color: isDropdownOpen ? "#ffffff" : "#7aa8cc",
+                    color: "#ffffff",
                     fontFamily: "Inter, sans-serif"
                   }}
                 >
-                  <span className="group-hover:text-white transition-colors relative z-10 font-medium">
+                  <span className="text-white transition-colors relative z-10 font-medium">
                     {link.name}
                   </span>
 
                   {hasDropdown && (
                     <ChevronDown
                       size={14}
-                      className={`relative z-10 transition-transform duration-300 ${
-                        isDropdownOpen ? "rotate-180 text-blue-400" : "text-slate-400 opacity-60 group-hover:opacity-100 group-hover:text-blue-300"
+                      className={`relative z-10 text-white transition-transform duration-300 ${
+                        isDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
                   )}
 
                   <span
-                    className={`absolute inset-0 rounded-full transition-opacity duration-300 ${
+                    className={`absolute inset-0 rounded-full transition-all duration-300 ${
                       isDropdownOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                     }`}
                     style={{
-                      boxShadow: "inset 0 0 10px rgba(59,130,246,0.2)",
-                      background: isDropdownOpen ? "rgba(59,130,246,0.12)" : "transparent"
+                      boxShadow: isDropdownOpen
+                        ? "0 0 18px rgba(56, 189, 248, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.25)"
+                        : "inset 0 0 10px rgba(56, 189, 248, 0.22)",
+                      background: isDropdownOpen
+                        ? "linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.85))"
+                        : "rgba(56, 189, 248, 0.12)",
+                      border: isDropdownOpen ? "1px solid rgba(125, 211, 252, 0.6)" : "1px solid transparent"
                     }}
                   />
                 </Link>
@@ -304,34 +309,34 @@ export function Navbar() {
                       {/* 1. SERVICES DROPDOWN */}
                       {link.dropdownKey === "services" && (
                         <div
-                          className="w-[660px] rounded-2xl overflow-hidden shadow-2xl relative"
+                          className="w-[680px] rounded-2xl overflow-hidden shadow-2xl relative"
                           style={{
-                            background: "rgba(6, 14, 28, 0.96)",
+                            background: "rgba(4, 12, 32, 0.94)",
                             backdropFilter: "blur(24px)",
                             WebkitBackdropFilter: "blur(24px)",
-                            border: "1px solid rgba(59, 130, 246, 0.2)",
-                            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(59, 130, 246, 0.12)"
+                            border: "1px solid rgba(56, 189, 248, 0.45)",
+                            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 36px rgba(37, 99, 235, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.08)"
                           }}
                         >
                           {/* Top Glow Line */}
                           <div
                             className="h-[2px] w-full"
-                            style={{ background: "linear-gradient(90deg, transparent, #3b82f6, #a78bfa, transparent)" }}
+                            style={{ background: "linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent)" }}
                           />
 
                           {/* Header Bar */}
-                          <div className="px-6 pt-4 pb-3 flex items-center justify-between border-b border-white/[0.06] bg-white/[0.01]">
+                          <div className="px-6 pt-4 pb-3 flex items-center justify-between border-b border-sky-400/15 bg-white/[0.01]">
                             <div className="flex items-center gap-2">
-                              <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse" />
+                              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                               <span
-                                className="text-[11px] font-bold tracking-[0.18em] uppercase text-blue-400"
+                                className="text-[11px] font-bold tracking-[0.18em] uppercase text-emerald-400"
                                 style={{ fontFamily: "Inter, sans-serif" }}
                               >
                                 Specialized Services
                               </span>
                             </div>
                             <span
-                              className="text-xs text-slate-400 font-mono"
+                              className="text-xs text-slate-300 font-mono"
                               style={{ fontFamily: "JetBrains Mono, monospace" }}
                             >
                               6 Core Offerings
@@ -339,7 +344,7 @@ export function Navbar() {
                           </div>
 
                           {/* 2-Column Services Grid */}
-                          <div className="p-4 grid grid-cols-2 gap-2.5">
+                          <div className="p-4 grid grid-cols-2 gap-3">
                             {servicesItems.map((srv) => {
                               const Icon = srv.icon;
                               return (
@@ -347,39 +352,45 @@ export function Navbar() {
                                   key={srv.slug}
                                   to={`/service/${srv.slug}`}
                                   onClick={closeDropdown}
-                                  className="group flex items-start gap-3 p-3 rounded-xl transition-all duration-200 hover:bg-blue-500/[0.08] border border-transparent hover:border-blue-500/25"
+                                  className="group flex items-start gap-3.5 p-3.5 rounded-2xl transition-all duration-300 relative overflow-hidden"
+                                  style={{
+                                    background: `linear-gradient(135deg, ${srv.color}16 0%, rgba(7, 18, 44, 0.85) 60%)`,
+                                    border: `1px solid ${srv.color}40`,
+                                    boxShadow: `inset 0 0 18px ${srv.color}0a`
+                                  }}
                                 >
                                   <div
                                     className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
                                     style={{
-                                      background: `${srv.color}15`,
-                                      border: `1px solid ${srv.color}35`,
-                                      boxShadow: `0 0 12px ${srv.color}20`
+                                      background: `${srv.color}20`,
+                                      border: `1px solid ${srv.color}50`,
+                                      boxShadow: `0 0 14px ${srv.color}25`
                                     }}
                                   >
                                     <Icon size={18} style={{ color: srv.color }} />
                                   </div>
 
                                   <div className="flex-1 min-w-0">
-                                    <div className="flex items-center gap-1.5 mb-1 flex-wrap">
+                                    <div className="flex items-center justify-between gap-1.5 mb-1">
                                       <h4
-                                        className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors leading-tight"
-                                        style={{ fontFamily: "Rajdhani, sans-serif", fontSize: "15.5px" }}
+                                        className="text-sm font-bold text-white group-hover:text-sky-300 transition-colors leading-tight truncate"
+                                        style={{ fontFamily: "Inter, sans-serif" }}
                                       >
                                         {srv.title}
                                       </h4>
                                       <span
-                                        className="text-[9px] font-mono px-1.5 py-0.2 rounded font-bold shrink-0 opacity-90"
+                                        className="text-[10px] font-mono px-2 py-0.5 rounded-full font-semibold shrink-0"
                                         style={{
-                                          background: `${srv.color}20`,
-                                          color: srv.color
+                                          background: `${srv.color}22`,
+                                          color: srv.color,
+                                          border: `1px solid ${srv.color}35`
                                         }}
                                       >
                                         {srv.tag}
                                       </span>
                                     </div>
                                     <p
-                                      className="text-[11px] text-[#7aa8cc] leading-relaxed line-clamp-2"
+                                      className="text-[11px] text-slate-300 leading-relaxed line-clamp-2"
                                       style={{ fontFamily: "Inter, sans-serif" }}
                                     >
                                       {srv.desc}
@@ -391,18 +402,20 @@ export function Navbar() {
                           </div>
 
                           {/* Footer */}
-                          <div className="px-6 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
-                            <span className="text-xs text-[#7aa8cc]" style={{ fontFamily: "Inter, sans-serif" }}>
+                          <div className="px-6 py-3.5 bg-white/[0.02] border-t border-sky-400/15 flex items-center justify-between">
+                            <span className="text-xs text-slate-300" style={{ fontFamily: "Inter, sans-serif" }}>
                               Need custom cloud or AI architecture?
                             </span>
                             <Link
                               to="/services"
                               onClick={closeDropdown}
-                              className="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-2 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Services</span>
-                              <ArrowRight size={13} />
+                              <span className="w-6 h-6 rounded-full border border-sky-400/40 flex items-center justify-center">
+                                <ArrowRight size={12} />
+                              </span>
                             </Link>
                           </div>
                         </div>
@@ -411,13 +424,13 @@ export function Navbar() {
                       {/* 2. WORK / PORTFOLIO DROPDOWN */}
                       {link.dropdownKey === "work" && (
                         <div
-                          className="w-[580px] rounded-2xl overflow-hidden shadow-2xl relative"
+                          className="w-[640px] rounded-2xl overflow-hidden shadow-2xl relative"
                           style={{
-                            background: "rgba(6, 14, 28, 0.96)",
+                            background: "rgba(4, 12, 32, 0.94)",
                             backdropFilter: "blur(24px)",
                             WebkitBackdropFilter: "blur(24px)",
-                            border: "1px solid rgba(59, 130, 246, 0.2)",
-                            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 35px rgba(59, 130, 246, 0.12)"
+                            border: "1px solid rgba(56, 189, 248, 0.45)",
+                            boxShadow: "0 25px 60px -15px rgba(0, 0, 0, 0.85), 0 0 36px rgba(37, 99, 235, 0.25), inset 0 0 24px rgba(56, 189, 248, 0.08)"
                           }}
                         >
                           {/* Top Glow Line */}
@@ -427,7 +440,7 @@ export function Navbar() {
                           />
 
                           {/* Header Bar */}
-                          <div className="px-6 pt-4 pb-3 flex items-center justify-between border-b border-white/[0.06] bg-white/[0.01]">
+                          <div className="px-6 pt-4 pb-3 flex items-center justify-between border-b border-sky-400/15 bg-white/[0.01]">
                             <div className="flex items-center gap-2">
                               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                               <span
@@ -438,7 +451,7 @@ export function Navbar() {
                               </span>
                             </div>
                             <span
-                              className="text-xs text-slate-400 font-mono"
+                              className="text-xs text-slate-300 font-mono flex items-center gap-1.5"
                               style={{ fontFamily: "JetBrains Mono, monospace" }}
                             >
                               Filter by Category
@@ -446,7 +459,7 @@ export function Navbar() {
                           </div>
 
                           {/* Categories Grid */}
-                          <div className="p-4 grid grid-cols-2 gap-3">
+                          <div className="p-4 grid grid-cols-2 gap-3.5">
                             {workCategories.map((cat) => {
                               const Icon = cat.icon;
                               return (
@@ -454,27 +467,31 @@ export function Navbar() {
                                   key={cat.title}
                                   to={`/projects?category=${encodeURIComponent(cat.categoryParam)}`}
                                   onClick={closeDropdown}
-                                  className="group flex flex-col justify-between p-3.5 rounded-xl transition-all duration-200 hover:bg-white/[0.04] border border-white/[0.05] hover:border-blue-500/30"
+                                  className="group flex flex-col justify-between p-4 rounded-2xl transition-all duration-300 relative overflow-hidden"
                                   style={{
-                                    background: "rgba(255, 255, 255, 0.01)"
+                                    background: `linear-gradient(135deg, ${cat.color}1c 0%, rgba(7, 18, 44, 0.86) 58%)`,
+                                    border: `1px solid ${cat.color}45`,
+                                    boxShadow: `inset 0 0 22px ${cat.color}0c`
                                   }}
                                 >
                                   <div>
-                                    <div className="flex items-center justify-between mb-2.5">
+                                    <div className="flex items-center justify-between mb-3">
                                       <div
-                                        className="w-9 h-9 rounded-lg flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                                        className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                                         style={{
-                                          background: `${cat.color}15`,
-                                          border: `1px solid ${cat.color}35`
+                                          background: `${cat.color}22`,
+                                          border: `1px solid ${cat.color}55`,
+                                          boxShadow: `0 0 14px ${cat.color}30`
                                         }}
                                       >
                                         <Icon size={18} style={{ color: cat.color }} />
                                       </div>
                                       <span
-                                        className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold"
+                                        className="text-[11px] font-mono px-2.5 py-0.5 rounded-full font-semibold"
                                         style={{
-                                          background: `${cat.color}18`,
-                                          color: cat.color
+                                          background: `${cat.color}24`,
+                                          color: cat.color,
+                                          border: `1px solid ${cat.color}40`
                                         }}
                                       >
                                         {cat.count}
@@ -482,22 +499,27 @@ export function Navbar() {
                                     </div>
 
                                     <h4
-                                      className="text-sm font-bold text-white group-hover:text-blue-300 transition-colors mb-1"
-                                      style={{ fontFamily: "Rajdhani, sans-serif", fontSize: "16px" }}
+                                      className="text-base font-bold text-white group-hover:text-sky-300 transition-colors mb-1"
+                                      style={{ fontFamily: "Inter, sans-serif" }}
                                     >
                                       {cat.title}
                                     </h4>
                                     <p
-                                      className="text-[11px] text-[#7aa8cc] leading-relaxed mb-3 line-clamp-2"
+                                      className="text-xs text-slate-300 leading-relaxed mb-4 line-clamp-2"
                                       style={{ fontFamily: "Inter, sans-serif" }}
                                     >
                                       {cat.desc}
                                     </p>
                                   </div>
 
-                                  <div className="flex items-center justify-between pt-2 border-t border-white/[0.05] text-[11px] font-semibold text-blue-400 group-hover:text-blue-300">
-                                    <span>Browse Projects</span>
-                                    <ChevronRight size={13} className="transition-transform group-hover:translate-x-1" />
+                                  <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.08] text-xs font-semibold text-sky-400 group-hover:text-sky-300">
+                                    <span className="flex items-center gap-1.5">
+                                      <span>Browse Projects</span>
+                                      <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+                                    </span>
+                                    <span className="w-7 h-7 rounded-full border border-white/20 flex items-center justify-center text-white/80 group-hover:border-sky-400/60 group-hover:text-white transition-colors">
+                                      <ArrowRight size={12} />
+                                    </span>
                                   </div>
                                 </Link>
                               );
@@ -505,19 +527,23 @@ export function Navbar() {
                           </div>
 
                           {/* Footer */}
-                          <div className="px-6 py-3 bg-white/[0.02] border-t border-white/[0.06] flex items-center justify-between">
-                            <span className="text-xs text-[#7aa8cc] flex items-center gap-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
-                              <Sparkles size={13} className="text-amber-400" />
+                          <div className="px-6 py-3.5 bg-white/[0.02] border-t border-sky-400/15 flex items-center justify-between">
+                            <span className="text-xs text-slate-200 flex items-center gap-2" style={{ fontFamily: "Inter, sans-serif" }}>
+                              <span className="w-6 h-6 rounded-full bg-amber-400/15 border border-amber-400/35 flex items-center justify-center">
+                                <Zap size={12} className="text-amber-400" />
+                              </span>
                               50+ high-impact client systems delivered
                             </span>
                             <Link
                               to="/projects"
                               onClick={closeDropdown}
-                              className="text-xs font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-2 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Works</span>
-                              <ArrowRight size={13} />
+                              <span className="w-6 h-6 rounded-full border border-sky-400/40 flex items-center justify-center">
+                                <ArrowRight size={12} />
+                              </span>
                             </Link>
                           </div>
                         </div>
