@@ -1,6 +1,6 @@
 import { useRef, useEffect, useState } from "react";
 import { motion, useInView } from "motion/react";
-import { Smartphone, Globe, Server, Pen, Upload, Brain, Layout, ArrowRight, Zap, Code, ExternalLink } from "lucide-react";
+import { Smartphone, Globe, Server, Pen, Upload, Brain, Layout, ArrowRight, Zap, Code, Sparkles, CheckCircle2, LayoutGrid, Star } from "lucide-react";
 import { Link } from "react-router";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
@@ -18,111 +18,129 @@ const iconMap: Record<string, any> = {
 };
 
 const cardAccents = [
-  { color: "#3b82f6", glow: "rgba(59,130,246,0.15)", gradient: "from-[#3b82f6]/10 to-transparent" },
-  { color: "#a78bfa", glow: "rgba(167,139,250,0.15)", gradient: "from-[#a78bfa]/10 to-transparent" },
-  { color: "#34d399", glow: "rgba(52,211,153,0.15)", gradient: "from-[#34d399]/10 to-transparent" },
-  { color: "#f472b6", glow: "rgba(244,114,182,0.15)", gradient: "from-[#f472b6]/10 to-transparent" },
-  { color: "#fbbf24", glow: "rgba(251,191,36,0.15)", gradient: "from-[#fbbf24]/10 to-transparent" },
-  { color: "#22d3ee", glow: "rgba(34,211,238,0.15)", gradient: "from-[#22d3ee]/10 to-transparent" },
+  { color: "#a855f7", border: "rgba(168, 85, 247, 0.6)", bg: "linear-gradient(155deg, rgba(139, 92, 246, 0.25) 0%, rgba(12, 16, 48, 0.92) 55%, rgba(6, 10, 32, 0.96) 100%)", glow: "rgba(168, 85, 247, 0.28)" },
+  { color: "#38bdf8", border: "rgba(56, 189, 248, 0.6)", bg: "linear-gradient(155deg, rgba(14, 165, 233, 0.24) 0%, rgba(7, 20, 52, 0.92) 55%, rgba(4, 12, 34, 0.96) 100%)", glow: "rgba(56, 189, 248, 0.26)" },
+  { color: "#2dd4bf", border: "rgba(45, 212, 191, 0.65)", bg: "linear-gradient(155deg, rgba(20, 184, 166, 0.26) 0%, rgba(6, 30, 46, 0.92) 55%, rgba(4, 16, 32, 0.96) 100%)", glow: "rgba(45, 212, 191, 0.30)" },
+  { color: "#fb923c", border: "rgba(251, 146, 60, 0.6)", bg: "linear-gradient(155deg, rgba(249, 115, 22, 0.24) 0%, rgba(28, 18, 22, 0.92) 55%, rgba(14, 10, 18, 0.96) 100%)", glow: "rgba(251, 146, 60, 0.26)" },
+  { color: "#60a5fa", border: "rgba(96, 165, 250, 0.6)", bg: "linear-gradient(155deg, rgba(59, 130, 246, 0.24) 0%, rgba(9, 22, 56, 0.92) 55%, rgba(4, 13, 36, 0.96) 100%)", glow: "rgba(59, 130, 246, 0.26)" },
 ];
 
 function ServiceCard({ service, index }: { service: any; index: number }) {
   const [hovered, setHovered] = useState(false);
   const Icon = iconMap[service.icon?.toLowerCase()] || Code;
-  const HighlightIcon = iconMap[service.highlightIcon?.toLowerCase()] || Zap;
   const accent = cardAccents[index % cardAccents.length];
+  const isPopular = index === 2 || service.isPopular;
+  const bullets: string[] =
+    service.features?.length > 0
+      ? service.features.slice(0, 3)
+      : service.tags?.length > 0
+      ? service.tags.slice(0, 3)
+      : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
+  const tagLabel = service.category || service.tags?.[0] || "Service";
 
   return (
     <Link
       to={`/service/${toSlug(service.title)}`}
-      className="relative shrink-0 rounded-2xl overflow-hidden cursor-pointer group transition-all duration-400"
+      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between p-5 transition-all duration-300 hover:-translate-y-1.5"
       style={{
-        width: 320,
-        height: 340,
-        background: hovered
-          ? `linear-gradient(135deg, rgba(13,24,48,0.98) 0%, rgba(8,16,32,0.98) 100%)`
-          : "rgba(8,18,36,0.7)",
-        border: `1px solid ${hovered ? accent.color + "50" : "rgba(255,255,255,0.06)"}`,
-        boxShadow: hovered ? `0 20px 60px ${accent.glow}, 0 0 0 1px ${accent.color}30` : "0 4px 24px rgba(0,0,0,0.4)",
-        backdropFilter: "blur(12px)",
-        display: "block",
+        background: accent.bg,
+        border: `1px solid ${hovered ? accent.color : accent.border}`,
+        boxShadow: hovered
+          ? `0 16px 40px ${accent.glow}, inset 0 0 22px ${accent.color}18`
+          : `0 10px 28px rgba(2, 8, 23, 0.7), 0 0 20px ${accent.glow}`,
+        backdropFilter: "blur(14px)",
         textDecoration: "none",
-        transform: hovered ? "translateY(-6px)" : "translateY(0)",
-        transition: "all 0.35s cubic-bezier(0.22, 1, 0.36, 1)",
+        minHeight: 330,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Top glow line */}
-      <div
-        className="absolute top-0 left-8 right-8 h-[1.5px] rounded-full transition-all duration-400"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)`,
-          opacity: hovered ? 1 : 0,
-          transform: hovered ? "scaleX(1)" : "scaleX(0)",
-          transition: "opacity 0.3s, transform 0.4s",
-          transformOrigin: "center",
-        }}
-      />
-
-      {/* Corner accent */}
-      <div
-        className="absolute top-0 right-0 w-32 h-32 pointer-events-none"
-        style={{
-          background: `radial-gradient(circle at top right, ${accent.color}12 0%, transparent 70%)`,
-          opacity: hovered ? 1 : 0,
-          transition: "opacity 0.3s",
-        }}
-      />
-
-      {/* Content */}
-      <div className="flex flex-col h-full p-7">
-        {/* Icon */}
+      {/* Most Popular Pill */}
+      {isPopular && (
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 transition-all duration-300 shrink-0"
+          className="absolute -top-3 right-4 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold text-slate-950 shadow-lg"
           style={{
-            background: `${accent.color}12`,
-            border: `1px solid ${hovered ? accent.color + "50" : accent.color + "25"}`,
-            boxShadow: hovered ? `0 0 20px ${accent.color}25` : "none",
-            transform: hovered ? "scale(1.1)" : "scale(1)",
-            transition: "all 0.3s ease",
+            background: "linear-gradient(90deg, #2dd4bf, #5eead4)",
+            boxShadow: "0 0 16px rgba(45, 212, 191, 0.55)",
           }}
         >
-          <Icon size={20} style={{ color: accent.color }} />
+          <Star size={10} fill="currentColor" />
+          <span>Most Popular</span>
+        </div>
+      )}
+
+      {/* Top glow flare */}
+      <div
+        className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] rounded-full"
+        style={{ background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)` }}
+      />
+
+      <div>
+        {/* Icon */}
+        <div
+          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110"
+          style={{
+            background: `${accent.color}22`,
+            border: `1px solid ${accent.color}55`,
+            boxShadow: `0 0 18px ${accent.glow}`,
+          }}
+        >
+          <Icon size={22} style={{ color: accent.color }} />
         </div>
 
-        {/* Tags */}
-        {service.tags?.length > 0 && (
-          <div className="mb-3">
-            <span className="text-[10px] tracking-wider uppercase font-bold" style={{ color: accent.color, fontFamily: "JetBrains Mono, monospace" }}>
-              {service.tags.join(" · ")}
-            </span>
-          </div>
-        )}
+        {/* Category Pill */}
+        <div className="mb-3">
+          <span
+            className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
+            style={{
+              background: `${accent.color}24`,
+              color: accent.color,
+              border: `1px solid ${accent.color}40`,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            {tagLabel}
+          </span>
+        </div>
 
         {/* Title */}
-        <h3 className="font-bold mb-3 leading-snug" style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "1.3rem", color: "#e8f4ff", letterSpacing: "-0.01em" }}>
+        <h3
+          className="font-bold text-white mb-2 leading-snug text-base sm:text-[17px]"
+          style={{ fontFamily: "Inter, sans-serif" }}
+        >
           {service.title}
         </h3>
 
         {/* Description */}
-        <p className="text-sm leading-relaxed flex-1 line-clamp-3" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+        <p
+          className="text-xs leading-relaxed mb-4 line-clamp-2"
+          style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+        >
           {service.description}
         </p>
 
-        {/* Footer */}
-        <div className="flex items-center justify-between pt-4 mt-4" style={{ borderTop: `1px solid rgba(255,255,255,0.07)` }}>
-          <span className="flex items-center gap-1.5 text-xs font-medium" style={{ color: hovered ? accent.color : "#4a6080", fontFamily: "JetBrains Mono, monospace", transition: "color 0.3s" }}>
-            <HighlightIcon size={11} style={{ color: accent.color }} />
-            {service.highlightText || "100% Satisfaction"}
-          </span>
-          <span
-            className="flex items-center gap-1.5 text-xs font-bold transition-all duration-300"
-            style={{ color: hovered ? accent.color : "#4a6080", transform: hovered ? "translateX(3px)" : "none" }}
-          >
-            Learn More <ArrowRight size={12} />
-          </span>
-        </div>
+        {/* Checkmark Bullets */}
+        <ul className="space-y-2 mb-4">
+          {bullets.map((b: string) => (
+            <li key={b} className="flex items-center gap-2 text-xs text-slate-200" style={{ fontFamily: "Inter, sans-serif" }}>
+              <CheckCircle2 size={13} style={{ color: accent.color }} className="shrink-0" />
+              <span className="truncate">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom Right Circular Arrow */}
+      <div className="flex justify-end pt-2">
+        <span
+          className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
+          style={{
+            background: `${accent.color}1e`,
+            border: `1px solid ${accent.border}`,
+          }}
+        >
+          <ArrowRight size={14} />
+        </span>
       </div>
     </Link>
   );
@@ -164,41 +182,23 @@ export function Services() {
   const doubled = [...servicesData, ...servicesData];
 
   return (
-    <section id="services" className="py-10 md:py-16 relative overflow-hidden">
-      {/* Marquee CSS */}
-      <style>{`
-        @keyframes svc-marquee {
-          0%   { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
-        }
-        .svc-track { animation: svc-marquee 35s linear infinite; }
-        .svc-track.paused { animation-play-state: paused; }
-        .svc-wrapper {
-          overflow: hidden;
-          mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-          -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-        }
-      `}</style>
-
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.07) 0%, transparent 60%)" }} />
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 30% 100%, rgba(167,139,250,0.05) 0%, transparent 60%)" }} />
-
+    <section id="services" className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70">
       {/* Heading — full width center */}
-      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-8 md:mb-12">
+      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-10 md:mb-12">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          className="inline-flex items-center justify-center gap-3 mb-8"
+          className="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full mb-4"
+          style={{
+            color: "#ffffff",
+            fontFamily: "Inter, sans-serif",
+            background: "rgba(6, 20, 51, 0.85)",
+            border: "1px solid rgba(56, 189, 248, 0.35)",
+          }}
         >
-          <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to right, transparent, var(--primary-accent))" }} />
-          <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase px-5 py-2 rounded-full"
-            style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", background: "rgba(59,130,246,0.07)", border: "1px solid rgba(59,130,246,0.2)" }}>
-            <motion.span className="w-1.5 h-1.5 rounded-full" style={{ background: "var(--primary-accent)" }} animate={{ opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.5 }} />
-            What We Do
-          </span>
-          <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to left, transparent, var(--primary-accent))" }} />
+          <Sparkles size={13} className="text-sky-400" />
+          <span>Our Services</span>
         </motion.div>
 
         {/* Title */}
@@ -206,54 +206,41 @@ export function Services() {
           initial={{ opacity: 0, y: 24 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.1 }}
-          style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2.4rem, 6vw, 4.5rem)", lineHeight: 1.05, letterSpacing: "-0.025em" }}
+          style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4.5vw, 3.35rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}
         >
-          <span style={{ color: "#e8f4ff" }}>Everything You Need to </span>
-          <span style={{
-            background: "linear-gradient(135deg, #3b82f6 0%, #a78bfa 50%, #f472b6 100%)",
-            WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
-            filter: "drop-shadow(0 0 30px rgba(59,130,246,0.4))"
-          }}>
-            Ship & Scale
+          <span style={{ color: "#ffffff" }}>Everything You Need to </span>
+          <span
+            className="block sm:inline"
+            style={{
+              background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a855f7 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
+            Ship &amp; Scale
           </span>
         </motion.h2>
-
-        {/* Animated divider */}
-        <motion.div
-          initial={{ scaleX: 0, opacity: 0 }}
-          animate={headingInView ? { scaleX: 1, opacity: 1 } : {}}
-          transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-5 mb-6 h-[2px] w-24 rounded-full"
-          style={{ background: "linear-gradient(90deg, transparent, #3b82f6, #a78bfa, transparent)", transformOrigin: "center" }}
-        />
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.22 }}
-          className="text-base leading-relaxed max-w-xl mx-auto"
-          style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}
+          transition={{ delay: 0.2 }}
+          className="text-sm leading-relaxed max-w-xl mx-auto mt-4"
+          style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
         >
           Full-spectrum digital services — design, build, launch, and grow. One team, every skill.
         </motion.p>
       </div>
 
-      {/* Marquee — full bleed */}
+      {/* 5-Column Responsive Cards Grid */}
       {servicesData.length > 0 && (
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.35 }}
-          className="svc-wrapper"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          <div ref={trackRef} className={`svc-track flex gap-5 py-4 ${paused ? "paused" : ""}`} style={{ width: "max-content" }}>
-            {doubled.map((s, i) => (
-              <ServiceCard key={`${s.title}-${i}`} service={s} index={i % servicesData.length} />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 pt-3">
+            {servicesData.slice(0, 5).map((s, i) => (
+              <ServiceCard key={`${s.title}-${i}`} service={s} index={i} />
             ))}
           </div>
-        </motion.div>
+        </div>
       )}
 
       {/* CTA */}
@@ -261,33 +248,33 @@ export function Services() {
         initial={{ opacity: 0, y: 24 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ delay: 0.3 }}
-        className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8 md:mt-10 px-6"
+        transition={{ delay: 0.25 }}
+        className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 md:mt-12 px-6"
       >
         <button
           onClick={() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
-          className="group flex items-center gap-2.5 px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 hover:scale-105"
+          className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
           style={{
-            background: "linear-gradient(135deg, #3b82f6, #6366f1)",
-            color: "#fff",
-            fontFamily: "Inter, sans-serif",
-            boxShadow: "0 8px 30px rgba(59,130,246,0.35)",
-          }}
-        >
-          Start a Project <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
-        <button
-          onClick={() => { const el = document.getElementById("work"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
-          className="group flex items-center gap-2 px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 hover:bg-white/10"
-          style={{
-            background: "rgba(255,255,255,0.04)",
-            border: "1px solid rgba(255,255,255,0.1)",
-            color: "#7aa8cc",
+            background: "linear-gradient(90deg, #38bdf8 0%, #8b5cf6 100%)",
+            boxShadow: "0 8px 28px rgba(56, 189, 248, 0.35)",
             fontFamily: "Inter, sans-serif",
           }}
         >
-          View Our Work <ExternalLink size={14} className="opacity-60 group-hover:opacity-100 transition-opacity" />
+          <span>Start a Project</span>
+          <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
         </button>
+        <Link
+          to="/services"
+          className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+          style={{
+            background: "rgba(6, 20, 51, 0.8)",
+            border: "1px solid rgba(56, 189, 248, 0.35)",
+            fontFamily: "Inter, sans-serif",
+          }}
+        >
+          <LayoutGrid size={15} className="text-sky-400" />
+          <span>View All Services</span>
+        </Link>
       </motion.div>
     </section>
   );
