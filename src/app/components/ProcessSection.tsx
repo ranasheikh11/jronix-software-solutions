@@ -117,21 +117,26 @@ export function ProcessSection() {
           style={{
             background: theme.bg,
             border: `1px solid ${theme.border}`,
-            boxShadow: `0 10px 30px rgba(2, 8, 23, 0.7), 0 0 22px ${theme.glow}`,
-            backdropFilter: "blur(14px)",
+            boxShadow: `0 12px 34px rgba(2, 8, 23, 0.75), 0 0 26px ${theme.glow}, inset 0 0 18px ${theme.glow}`,
+            backdropFilter: "blur(16px)",
           }}
         >
+          {/* Top edge light flare */}
+          <div
+            className="pointer-events-none absolute top-0 left-8 right-8 h-[1.5px]"
+            style={{ background: `linear-gradient(90deg, transparent, ${theme.color}, transparent)` }}
+          />
           <div className="flex items-center gap-4">
             {/* Icon Box */}
             <div
-              className="shrink-0 w-12 h-12 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+              className="shrink-0 w-13 h-13 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
               style={{
-                background: `${theme.color}22`,
-                border: `1px solid ${theme.color}55`,
-                boxShadow: `0 0 16px ${theme.glow}`,
+                background: `radial-gradient(circle at 30% 30%, ${theme.color}30, ${theme.color}12)`,
+                border: `1px solid ${theme.color}65`,
+                boxShadow: `0 0 20px ${theme.glow}`,
               }}
             >
-              <IconComponent size={21} style={{ color: theme.color }} />
+              <IconComponent size={23} style={{ color: theme.color }} />
             </div>
 
             {/* Text */}
@@ -143,7 +148,7 @@ export function ProcessSection() {
                 {process.title}
               </h3>
               <p
-                className="text-xs text-slate-300 leading-relaxed line-clamp-2"
+                className="text-xs text-slate-300 leading-relaxed line-clamp-3"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
                 {process.description}
@@ -152,10 +157,11 @@ export function ProcessSection() {
 
             {/* Right Arrow Circle */}
             <span
-              className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white/80 group-hover:text-white transition-transform duration-300 group-hover:translate-x-0.5"
+              className="shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-white/85 group-hover:text-white transition-transform duration-300 group-hover:translate-x-0.5"
               style={{
                 border: `1px solid ${theme.border}`,
-                background: `${theme.color}15`,
+                background: `${theme.color}1c`,
+                boxShadow: `0 0 10px ${theme.glow}`,
               }}
             >
               <ArrowRight size={13} />
@@ -250,22 +256,23 @@ export function ProcessSection() {
           </div>
 
           {/* Center Circular Jronix Orb & Pedestal */}
-          <div className="lg:col-span-4 flex flex-col items-center justify-center py-6 order-1 lg:order-2 relative">
-            {/* Ambient Glow */}
+          <div className="lg:col-span-4 flex flex-col items-center justify-center py-8 order-1 lg:order-2 relative">
+            {/* Multi-layer Ambient Glow */}
             <div
-              className="absolute w-72 h-72 rounded-full blur-3xl opacity-50 pointer-events-none"
-              style={{ background: "radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, rgba(139, 92, 246, 0.25) 60%, transparent 80%)" }}
+              className="absolute w-80 h-80 rounded-full blur-3xl opacity-55 pointer-events-none"
+              style={{ background: "radial-gradient(circle, rgba(56, 189, 248, 0.7) 0%, rgba(139, 92, 246, 0.3) 55%, transparent 80%)" }}
             />
 
             {/* Orbiting Glowing Rings & Circular Orb */}
             <div className="relative flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72">
-              {/* Horizontal Elliptical Orbit Rings */}
+              {/* Tilted Elliptical Orbit Rings */}
               <div
-                className="absolute w-[290px] sm:w-[320px] h-24 rounded-[100%] border border-sky-400/50 pointer-events-none"
-                style={{ boxShadow: "0 0 22px rgba(56, 189, 248, 0.35)" }}
+                className="absolute w-[310px] sm:w-[340px] h-24 rounded-[100%] border border-sky-400/60 -rotate-6 pointer-events-none"
+                style={{ boxShadow: "0 0 26px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.2)" }}
               />
               <div
-                className="absolute w-[270px] sm:w-[300px] h-20 rounded-[100%] border border-indigo-400/35 rotate-12 pointer-events-none"
+                className="absolute w-[290px] sm:w-[320px] h-20 rounded-[100%] border border-indigo-400/45 rotate-12 pointer-events-none"
+                style={{ boxShadow: "0 0 18px rgba(129, 140, 248, 0.35)" }}
               />
 
               {/* Circular Glowing Jronix Orb */}
@@ -273,27 +280,31 @@ export function ProcessSection() {
                 initial={{ opacity: 0, scale: 0.88 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                whileHover={{ scale: 1.04 }}
-                className="relative z-10 w-48 h-48 sm:w-52 sm:h-52 rounded-full flex flex-col items-center justify-center p-5 transition-transform duration-300"
+                whileHover={{ scale: 1.05 }}
+                className="relative z-10 w-52 h-52 sm:w-56 sm:h-56 rounded-full flex flex-col items-center justify-center p-4 transition-transform duration-300 overflow-hidden"
                 style={{
-                  background: "radial-gradient(circle at 50% 35%, rgba(18, 48, 110, 0.96) 0%, rgba(5, 16, 44, 0.98) 72%)",
-                  border: "2px solid rgba(56, 189, 248, 0.75)",
-                  boxShadow: "0 0 48px rgba(56, 189, 248, 0.5), inset 0 0 28px rgba(56, 189, 248, 0.25)",
+                  background: "radial-gradient(circle at 50% 30%, rgba(24, 64, 140, 0.96) 0%, rgba(5, 16, 46, 0.98) 72%)",
+                  border: "2.5px solid rgba(56, 189, 248, 0.85)",
+                  boxShadow: "0 0 55px rgba(56, 189, 248, 0.55), inset 0 0 32px rgba(56, 189, 248, 0.3)",
                 }}
               >
+                <div
+                  className="pointer-events-none absolute top-2 left-1/4 right-1/4 h-[2px] rounded-full"
+                  style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent)" }}
+                />
                 <img
                   src={logoImg}
                   alt="Jronix Logo"
-                  className="w-20 h-20 sm:w-22 sm:h-22 rounded-full object-cover border-2 border-sky-400/55 shadow-lg mb-2"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover border-2 border-sky-300/70 shadow-[0_0_24px_rgba(56,189,248,0.5)] mb-2"
                 />
                 <span
-                  className="text-2xl font-bold text-white tracking-wide leading-none"
+                  className="text-2xl sm:text-3xl font-bold text-white tracking-wide leading-none drop-shadow-[0_0_12px_rgba(56,189,248,0.6)]"
                   style={{ fontFamily: "Rajdhani, sans-serif" }}
                 >
                   Jronix
                 </span>
                 <span
-                  className="text-[9px] text-sky-300 mt-1 tracking-[0.22em] uppercase"
+                  className="text-[9px] text-sky-200 mt-1 tracking-[0.25em] uppercase font-medium"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
                   Software Solutions
@@ -301,20 +312,27 @@ export function ProcessSection() {
               </motion.div>
             </div>
 
-            {/* Layered Glowing Pedestal */}
-            <div className="relative flex flex-col items-center -mt-3">
+            {/* 3-Tier Metallic Glowing Pedestal */}
+            <div className="relative flex flex-col items-center -mt-4 z-10">
               <div
-                className="w-44 h-4 rounded-[100%] border border-sky-400/60"
+                className="w-40 h-3.5 rounded-[100%] border border-sky-300/80"
                 style={{
-                  background: "linear-gradient(90deg, rgba(37, 99, 235, 0.5), rgba(56, 189, 248, 0.85), rgba(168, 85, 247, 0.5))",
-                  boxShadow: "0 0 24px rgba(56, 189, 248, 0.75)",
+                  background: "linear-gradient(90deg, rgba(37, 99, 235, 0.6), rgba(56, 189, 248, 0.95), rgba(168, 85, 247, 0.6))",
+                  boxShadow: "0 0 26px rgba(56, 189, 248, 0.85)",
                 }}
               />
               <div
-                className="w-52 h-3 rounded-[100%] -mt-1 border border-indigo-400/40"
+                className="w-48 h-3.5 rounded-[100%] -mt-1 border border-sky-400/55"
                 style={{
-                  background: "linear-gradient(90deg, rgba(15, 23, 42, 0.9), rgba(56, 189, 248, 0.4), rgba(15, 23, 42, 0.9))",
-                  boxShadow: "0 6px 24px rgba(37, 99, 235, 0.5)",
+                  background: "linear-gradient(90deg, rgba(15, 23, 42, 0.95), rgba(37, 99, 235, 0.65), rgba(15, 23, 42, 0.95))",
+                  boxShadow: "0 4px 20px rgba(56, 189, 248, 0.45)",
+                }}
+              />
+              <div
+                className="w-56 h-3.5 rounded-[100%] -mt-1 border border-indigo-400/40"
+                style={{
+                  background: "linear-gradient(90deg, rgba(10, 15, 35, 0.95), rgba(139, 92, 246, 0.45), rgba(10, 15, 35, 0.95))",
+                  boxShadow: "0 8px 28px rgba(139, 92, 246, 0.45)",
                 }}
               />
             </div>
@@ -338,17 +356,19 @@ export function ProcessSection() {
               const el = document.getElementById("contact");
               if (el) el.scrollIntoView({ behavior: "smooth" });
             }}
-            className="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
+            className="group relative p-[1.5px] rounded-full transition-all duration-300 hover:scale-105"
             style={{
-              background: "rgba(6, 20, 51, 0.88)",
-              border: "1px solid rgba(56, 189, 248, 0.45)",
-              boxShadow: "0 8px 28px rgba(2, 8, 23, 0.7), 0 0 20px rgba(56, 189, 248, 0.2)",
-              backdropFilter: "blur(12px)",
-              fontFamily: "Inter, sans-serif",
+              background: "linear-gradient(90deg, #38bdf8, #8b5cf6)",
+              boxShadow: "0 8px 30px rgba(2, 8, 23, 0.75), 0 0 24px rgba(56, 189, 248, 0.35)",
             }}
           >
-            <span>Let&apos;s Build Something Great</span>
-            <ArrowRight size={15} className="text-sky-400 transition-transform group-hover:translate-x-1" />
+            <span
+              className="flex items-center gap-3 px-7 py-3 rounded-full text-xs sm:text-sm font-semibold text-white bg-[#061433]"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              <span>Let&apos;s Build Something Great</span>
+              <ArrowRight size={15} className="text-sky-400 transition-transform group-hover:translate-x-1" />
+            </span>
           </button>
         </motion.div>
       </div>
