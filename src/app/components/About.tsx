@@ -425,65 +425,66 @@ export function About() {
                 }}
               />
 
-              {/* Bottom-left stat chip */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.35 }}
-                className="absolute bottom-5 left-5 flex items-center gap-3 px-4 py-3 rounded-xl"
-                style={{
-                  background: "rgba(6, 18, 45, 0.82)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  backdropFilter: "blur(12px)",
-                  boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center"
-                  style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
+              {/* Bottom stat chips — responsive row so they never overlap on mobile */}
+              <div className="absolute bottom-3 left-3 right-3 sm:bottom-5 sm:left-5 sm:right-5 flex items-stretch justify-between gap-2.5 sm:gap-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.35 }}
+                  className="flex-1 sm:flex-none flex items-center gap-2 sm:gap-3 px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl min-w-0"
+                  style={{
+                    background: "rgba(6, 18, 45, 0.85)",
+                    border: "1px solid rgba(56, 189, 248, 0.28)",
+                    backdropFilter: "blur(12px)",
+                    boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
+                  }}
                 >
-                  <Rocket size={18} style={{ color: "#38bdf8" }} />
-                </div>
-                <div>
-                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "22px", lineHeight: 1.05, color: "#38bdf8" }}>
-                    {aboutData?.imageStats?.[0]?.value || "50+"}
-                  </p>
-                  <p className="text-[11px]" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
-                    {aboutData?.imageStats?.[0]?.label || "Projects Delivered"}
-                  </p>
-                </div>
-              </motion.div>
+                  <div
+                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
+                  >
+                    <Rocket size={15} className="sm:w-[18px] sm:h-[18px]" style={{ color: "#38bdf8" }} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-lg sm:text-[22px] font-bold leading-none" style={{ fontFamily: "Rajdhani, sans-serif", color: "#38bdf8" }}>
+                      {aboutData?.imageStats?.[0]?.value || "50+"}
+                    </p>
+                    <p className="text-[10px] sm:text-[11px] leading-tight mt-0.5" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
+                      {aboutData?.imageStats?.[0]?.label || "Projects Delivered"}
+                    </p>
+                  </div>
+                </motion.div>
 
-              {/* Bottom-right stat chip */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-                className="absolute bottom-5 right-5 flex items-center gap-3 px-4 py-3 rounded-xl"
-                style={{
-                  background: "rgba(6, 18, 45, 0.82)",
-                  border: "1px solid rgba(56, 189, 248, 0.28)",
-                  backdropFilter: "blur(12px)",
-                  boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
-                }}
-              >
-                <div
-                  className="w-9 h-9 rounded-lg flex items-center justify-center"
-                  style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 }}
+                  className="flex-1 sm:flex-none flex items-center gap-2 sm:gap-3 px-2.5 py-2 sm:px-4 sm:py-3 rounded-xl min-w-0"
+                  style={{
+                    background: "rgba(6, 18, 45, 0.85)",
+                    border: "1px solid rgba(56, 189, 248, 0.28)",
+                    backdropFilter: "blur(12px)",
+                    boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
+                  }}
                 >
-                  <Users size={18} style={{ color: "#38bdf8" }} />
-                </div>
-                <div>
-                  <p style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "22px", lineHeight: 1.05, color: "#38bdf8" }}>
-                    {aboutData?.imageStats?.[1]?.value || "15+"}
-                  </p>
-                  <p className="text-[11px]" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
-                    {aboutData?.imageStats?.[1]?.label || "Clients Satisfied"}
-                  </p>
-                </div>
-              </motion.div>
+                  <div
+                    className="w-7 h-7 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center shrink-0"
+                    style={{ background: "rgba(56, 189, 248, 0.12)", border: "1px solid rgba(56, 189, 248, 0.25)" }}
+                  >
+                    <Users size={15} className="sm:w-[18px] sm:h-[18px]" style={{ color: "#38bdf8" }} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-lg sm:text-[22px] font-bold leading-none" style={{ fontFamily: "Rajdhani, sans-serif", color: "#38bdf8" }}>
+                      {aboutData?.imageStats?.[1]?.value || "15+"}
+                    </p>
+                    <p className="text-[10px] sm:text-[11px] leading-tight mt-0.5" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
+                      {aboutData?.imageStats?.[1]?.label || "Clients Satisfied"}
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
 
