@@ -27,9 +27,9 @@ function BlogCard({ post, index }: { post: any; index: number }) {
   const slot = index % 3;
   const tiltClass =
     slot === 0
-      ? "lg:[transform:perspective(1100px)_rotateY(8deg)] hover:lg:[transform:perspective(1100px)_rotateY(0deg)_translateY(-6px)]"
+      ? "lg:[transform:perspective(900px)_rotateY(16deg)_scale(0.96)] hover:lg:[transform:perspective(900px)_rotateY(0deg)_scale(1)_translateY(-6px)]"
       : slot === 2
-      ? "lg:[transform:perspective(1100px)_rotateY(-8deg)] hover:lg:[transform:perspective(1100px)_rotateY(0deg)_translateY(-6px)]"
+      ? "lg:[transform:perspective(900px)_rotateY(-16deg)_scale(0.96)] hover:lg:[transform:perspective(900px)_rotateY(0deg)_scale(1)_translateY(-6px)]"
       : "hover:-translate-y-1.5";
 
   let youtubeId = getYouTubeVideoId(post.youtubeUrl);
