@@ -279,11 +279,27 @@ export function About() {
   }, []);
 
   return (
-    <section id="about" className="py-10 md:py-16 relative overflow-hidden">
-      {/* Subtle section overlay */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(5,12,26,0.3) 0%, rgba(5,12,26,0.6) 50%, rgba(5,12,26,0.3) 100%)" }} />
+    <>
+      <section id="about" className="py-14 md:py-24 relative overflow-hidden">
+        {/* Full-Width Our Story Background Image */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            backgroundImage: `url(${ourStoryBg})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        {/* Dark Overlay */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            background: "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
+          }}
+        />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* ── Heading ── */}
         <div ref={headingRef} className="text-center mb-10 md:mb-14">
@@ -328,32 +344,7 @@ export function About() {
         </div>
 
         {/* ── Story + Values ── */}
-        <div
-          className="relative rounded-3xl overflow-hidden p-6 sm:p-10 lg:p-12 mb-12 md:mb-16"
-          style={{
-            border: "1px solid rgba(56, 189, 248, 0.2)",
-            boxShadow: "0 20px 60px rgba(2, 8, 26, 0.7)",
-          }}
-        >
-          {/* Our Story Background Image */}
-          <div
-            className="absolute inset-0 z-0 pointer-events-none"
-            style={{
-              backgroundImage: `url(${ourStoryBg})`,
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          />
-          {/* Dark Overlay for contrast */}
-          <div
-            className="absolute inset-0 z-0 pointer-events-none"
-            style={{
-              background: "linear-gradient(135deg, rgba(2, 8, 26, 0.62) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.68) 100%)",
-            }}
-          />
-
-          <div className="relative z-10 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           {/* Left — glowing blue-bordered showcase card */}
           <motion.div
             initial={{ opacity: 0, x: -40 }}
@@ -520,8 +511,15 @@ export function About() {
               {aboutData?.features?.map((v: any, i: number) => <ValueCard key={v.title} v={v} i={i} />)}
             </div>
           </motion.div>
-          </div>
         </div>
+
+        </div>
+      </section>
+
+      {/* ── Journey & Team Section ── */}
+      <section className="py-12 md:py-16 relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none" style={{ background: "linear-gradient(180deg, rgba(5,12,26,0.3) 0%, rgba(5,12,26,0.6) 50%, rgba(5,12,26,0.3) 100%)" }} />
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
 
         {/* ── Timeline ── */}
         <div className="mb-12 md:mb-16">
@@ -878,5 +876,6 @@ export function About() {
 
       </div>
     </section>
+    </>
   );
 }
