@@ -359,6 +359,12 @@ export function Navbar() {
                                     boxShadow: `inset 0 0 18px ${srv.color}0a`
                                   }}
                                 >
+                                  {/* Subtle Tech Logo Watermark Overlay */}
+                                  <Icon
+                                    size={74}
+                                    className="pointer-events-none absolute -bottom-2 -right-2 opacity-[0.09] group-hover:opacity-[0.16] -rotate-12 transition-all duration-300 group-hover:scale-110"
+                                    style={{ color: srv.color }}
+                                  />
                                   <div
                                     className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
                                     style={{
@@ -474,6 +480,12 @@ export function Navbar() {
                                     boxShadow: `inset 0 0 22px ${cat.color}0c`
                                   }}
                                 >
+                                  {/* Subtle Tech Logo Watermark Overlay */}
+                                  <Icon
+                                    size={88}
+                                    className="pointer-events-none absolute -bottom-3 -right-2 opacity-[0.09] group-hover:opacity-[0.16] -rotate-12 transition-all duration-300 group-hover:scale-110"
+                                    style={{ color: cat.color }}
+                                  />
                                   <div>
                                     <div className="flex items-center justify-between mb-3">
                                       <div
