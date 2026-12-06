@@ -957,7 +957,7 @@ export function Portfolio() {
 
         {/* ── Top 3-Column Showcase Row ── */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center mb-12 md:mb-14">
-          {/* Left: Glowing Browser Showcase Mockup */}
+          {/* Left: Glowing Browser Showcase Mockup (3D Angled) */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -965,13 +965,15 @@ export function Portfolio() {
             transition={{ duration: 0.6 }}
             onClick={() => navigate("/projects")}
             className="lg:col-span-5 relative cursor-pointer group"
+            style={{ perspective: "1100px" }}
           >
-            <div
-              className="rounded-2xl overflow-hidden relative"
+            <motion.div
+              className="rounded-2xl overflow-hidden relative transition-transform duration-500 lg:[transform:rotateY(14deg)_rotateX(4deg)] group-hover:lg:[transform:rotateY(4deg)_rotateX(1deg)_scale(1.02)]"
               style={{
                 background: "linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%)",
-                border: "2px solid rgba(56, 189, 248, 0.7)",
-                boxShadow: "0 0 38px rgba(56, 189, 248, 0.3), 0 16px 40px rgba(2, 8, 23, 0.75)",
+                border: "2px solid rgba(56, 189, 248, 0.75)",
+                boxShadow: "-18px 20px 50px rgba(2, 8, 23, 0.85), 0 0 42px rgba(56, 189, 248, 0.35)",
+                transformStyle: "preserve-3d",
               }}
             >
               {/* Browser Top Bar */}
@@ -1033,7 +1035,7 @@ export function Portfolio() {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Floating </> Badge */}
             <div
