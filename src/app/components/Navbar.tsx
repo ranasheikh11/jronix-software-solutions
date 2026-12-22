@@ -29,6 +29,7 @@ interface NavItem {
   name: string;
   path: string;
   dropdownKey?: "work" | "services" | "career";
+  scrollTarget?: string;
 }
 
 const navLinks: NavItem[] = [
@@ -36,6 +37,7 @@ const navLinks: NavItem[] = [
   { name: "About", path: "/about" },
   { name: "Work", path: "/portfolio", dropdownKey: "work" },
   { name: "Services", path: "/services", dropdownKey: "services" },
+  { name: "Review", path: "/#testimonials", scrollTarget: "testimonials" },
   { name: "Career", path: "/career", dropdownKey: "career" },
   { name: "Blog", path: "/blog" },
   { name: "Contact", path: "/contact" }
@@ -258,7 +260,13 @@ export function Navbar() {
               >
                 <Link
                   to={link.path}
-                  onClick={() => closeDropdown()}
+                  onClick={(e) => {
+                    closeDropdown();
+                    if (link.scrollTarget) {
+                      e.preventDefault();
+                      scrollTo(link.scrollTarget);
+                    }
+                  }}
                   className="relative text-[15px] px-4 py-2 rounded-full transition-all duration-300 flex items-center gap-1.5 group text-white"
                   style={{
                     color: "#ffffff",
@@ -780,7 +788,13 @@ export function Navbar() {
                     <Link
                       key={link.name}
                       to={link.path}
-                      onClick={closeMobileMenu}
+                      onClick={(e) => {
+                        closeMobileMenu();
+                        if (link.scrollTarget) {
+                          e.preventDefault();
+                          scrollTo(link.scrollTarget);
+                        }
+                      }}
                       className="w-full text-left py-3 px-3 border-b text-sm font-medium transition-all flex items-center justify-between active:bg-blue-500/15 active:text-white rounded-xl"
                       style={{
                         color: "#a8c4dd",
