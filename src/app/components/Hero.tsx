@@ -268,10 +268,10 @@ export function Hero() {
       </motion.div>
 
       {/* Hanging Jronix Logo from center of "Get a Quote" Button */}
-      <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-[45]">
         <div className="max-w-7xl mx-auto px-6 relative h-full">
           {/* Exact horizontal center of the "Get a Quote" button (~108px from right edge of max-w-7xl) */}
-          <div className="absolute top-[60px] right-[108px] translate-x-1/2">
+          <div className="absolute top-[63px] right-[108px] translate-x-1/2">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
