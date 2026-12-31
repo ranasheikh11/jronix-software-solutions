@@ -88,11 +88,12 @@ function ServiceCard({
   const isPopular = index === 2 || service.isPopular;
   const bullets: string[] =
     service.features?.length > 0
-      ? service.features.slice(0, 3)
+      ? service.features
       : service.tags?.length > 0
-      ? service.tags.slice(0, 3)
+      ? service.tags
       : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
   const tagLabel = service.category || service.tags?.[0] || "Service";
+  const highlightText = service.highlightText?.trim();
   const rawDesc = (service.description || "").trim();
   const isGibberish =
     !rawDesc ||
@@ -110,7 +111,7 @@ function ServiceCard({
       className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-6 sm:p-8 select-none transition-shadow duration-300"
       style={{
         width: cardWidth,
-        minHeight: 440,
+        minHeight: 500,
         background: "linear-gradient(180deg, #ffffff 0%, #f8f7ff 100%)",
         border: `2px solid ${hovered || isCenter ? accent.color : "rgba(255,255,255,0.85)"}`,
         boxShadow:
@@ -172,22 +173,38 @@ function ServiceCard({
 
         {/* Title */}
         <h3
-          className="font-bold mb-3 leading-snug text-lg sm:text-xl"
+          className="font-bold mb-2.5 leading-snug text-lg sm:text-xl"
           style={{ color: "#0f0722", fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
         </h3>
 
-        {/* Description */}
+        {/* Highlight Pill from Admin API */}
+        {highlightText && (
+          <div
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3"
+            style={{
+              background: `${accent.color}14`,
+              color: accent.color,
+              border: `1px solid ${accent.color}38`,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <Zap size={12} />
+            <span>{highlightText}</span>
+          </div>
+        )}
+
+        {/* Description (richer multi-line from Admin API) */}
         <p
-          className="text-xs sm:text-sm leading-relaxed mb-5 line-clamp-3 w-full break-words"
+          className="text-xs sm:text-sm leading-relaxed mb-5 line-clamp-5 w-full break-words"
           style={{ color: "#334155", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
-        {/* Checkmark Bullets */}
-        <ul className="space-y-2.5 mb-5 w-full text-left max-w-[230px] mx-auto">
+        {/* Checkmark Bullets / Tags from Admin API */}
+        <ul className="space-y-2.5 mb-5 w-full text-left max-w-[240px] mx-auto">
           {bullets.map((b: string) => (
             <li
               key={b}
@@ -201,17 +218,23 @@ function ServiceCard({
         </ul>
       </div>
 
-      {/* Bottom Centered Circular Arrow */}
-      <div className="flex justify-center pt-2 w-full">
+      {/* Bottom CTA */}
+      <div className="flex items-center justify-center gap-2.5 pt-3 w-full border-t border-slate-200/80">
         <span
-          className="w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"
+          className="text-xs sm:text-sm font-semibold"
+          style={{ color: "#0f0722", fontFamily: "Inter, sans-serif" }}
+        >
+          Explore Service
+        </span>
+        <span
+          className="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1"
           style={{
             background: `${accent.color}18`,
             border: `1.5px solid ${accent.color}`,
             color: accent.color,
           }}
         >
-          <ArrowRight size={16} />
+          <ArrowRight size={15} />
         </span>
       </div>
     </div>
@@ -450,7 +473,7 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[610px] sm:h-[670px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
+          className="relative w-full h-[670px] sm:h-[730px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
           {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
           {cards.map((service, i) => {
