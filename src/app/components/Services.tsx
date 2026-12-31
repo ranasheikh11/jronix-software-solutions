@@ -107,16 +107,16 @@ function ServiceCard({
       onClick={onSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-6 sm:p-7 select-none transition-shadow duration-300"
+      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-6 sm:p-8 select-none transition-shadow duration-300"
       style={{
         width: cardWidth,
-        minHeight: 350,
-        background: accent.bg,
-        border: `1.5px solid ${hovered || isCenter ? accent.color : accent.border}`,
+        minHeight: 440,
+        background: "linear-gradient(180deg, #ffffff 0%, #f8f7ff 100%)",
+        border: `2px solid ${hovered || isCenter ? accent.color : "rgba(255,255,255,0.85)"}`,
         boxShadow:
           hovered || isCenter
-            ? `0 22px 55px rgba(0,0,0,0.9), 0 0 32px ${accent.glow}`
-            : `0 14px 34px rgba(0,0,0,0.8)`,
+            ? `0 24px 60px rgba(0,0,0,0.65), 0 0 36px ${accent.glow}`
+            : `0 16px 40px rgba(0,0,0,0.55)`,
         WebkitFontSmoothing: "antialiased",
       }}
     >
@@ -172,29 +172,29 @@ function ServiceCard({
 
         {/* Title */}
         <h3
-          className="font-bold text-white mb-2.5 leading-snug text-lg sm:text-xl"
-          style={{ fontFamily: "Inter, sans-serif" }}
+          className="font-bold mb-3 leading-snug text-lg sm:text-xl"
+          style={{ color: "#0f0722", fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
         </h3>
 
         {/* Description */}
         <p
-          className="text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 w-full break-words"
-          style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}
+          className="text-xs sm:text-sm leading-relaxed mb-5 line-clamp-3 w-full break-words"
+          style={{ color: "#334155", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
         {/* Checkmark Bullets */}
-        <ul className="space-y-2 mb-4 w-full text-left max-w-[230px] mx-auto">
+        <ul className="space-y-2.5 mb-5 w-full text-left max-w-[230px] mx-auto">
           {bullets.map((b: string) => (
             <li
               key={b}
-              className="flex items-center gap-2 text-xs sm:text-sm text-slate-100"
-              style={{ fontFamily: "Inter, sans-serif" }}
+              className="flex items-center gap-2 text-xs sm:text-sm font-medium"
+              style={{ color: "#1e293b", fontFamily: "Inter, sans-serif" }}
             >
-              <CheckCircle2 size={14} style={{ color: accent.color }} className="shrink-0" />
+              <CheckCircle2 size={15} style={{ color: accent.color }} className="shrink-0" />
               <span className="truncate">{b}</span>
             </li>
           ))}
@@ -204,13 +204,14 @@ function ServiceCard({
       {/* Bottom Centered Circular Arrow */}
       <div className="flex justify-center pt-2 w-full">
         <span
-          className="w-9 h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
+          className="w-10 h-10 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-0.5"
           style={{
-            background: `${accent.color}26`,
-            border: `1px solid ${accent.border}`,
+            background: `${accent.color}18`,
+            border: `1.5px solid ${accent.color}`,
+            color: accent.color,
           }}
         >
-          <ArrowRight size={15} />
+          <ArrowRight size={16} />
         </span>
       </div>
     </div>
@@ -449,7 +450,7 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[530px] sm:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
+          className="relative w-full h-[610px] sm:h-[670px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
           {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
           {cards.map((service, i) => {
@@ -461,7 +462,7 @@ export function Services() {
             const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
 
             const x = Math.round(diff * stepX);
-            const y = Math.round(Math.pow(absDiff, 1.6) * 44) - 70;
+            const y = Math.round(Math.pow(absDiff, 1.6) * 44) - 75;
             const tiltDeg = diff * 12;
             const isCenter = absDiff < 0.35;
             const zIndex = 30 - Math.round(absDiff * 10);
