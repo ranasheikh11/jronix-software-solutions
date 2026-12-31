@@ -407,29 +407,12 @@ export function Hero() {
             transition={{ duration: 0.75, ease: "easeOut" }}
             className="lg:col-span-7"
           >
-            <div
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs mb-5"
-              style={{
-                background: APP_COLORS.surfaceCard,
-                border: `1px solid ${APP_COLORS.borderSubtle}`,
-                color: APP_COLORS.textSecondary,
-                fontFamily: "Inter, sans-serif",
-                backdropFilter: "blur(10px)",
-              }}
-            >
-              <span
-                className="w-2 h-2 rounded-full animate-pulse"
-                style={{ background: APP_COLORS.primary }}
-              />
-              <span>{heroData?.badge || "Software Solutions"}</span>
-            </div>
-
             <h1
               style={{
                 fontFamily: "Inter, sans-serif",
                 fontWeight: 800,
-                fontSize: "clamp(2.35rem, 5.2vw, 4.4rem)",
-                lineHeight: 1.06,
+                fontSize: "clamp(1.85rem, 3.6vw, 3.1rem)",
+                lineHeight: 1.12,
                 letterSpacing: "-0.025em",
                 color: APP_COLORS.textPrimary,
               }}
@@ -456,7 +439,7 @@ export function Hero() {
             </h1>
 
             <p
-              className="mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed max-w-lg"
+              className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed max-w-md"
               style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
             >
               {heroData?.description ||
