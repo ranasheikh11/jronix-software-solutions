@@ -69,27 +69,29 @@ const cardAccents = [
   },
 ];
 
-function OrbitalServiceCard({
+function ServiceCard({
   service,
   index,
-  isFront,
+  isCenter,
+  cardWidth,
   onSelect,
-  rInner,
-  rOuter,
-  halfAngleDeg,
 }: {
   service: any;
   index: number;
-  isFront: boolean;
+  isCenter: boolean;
+  cardWidth: number;
   onSelect: () => void;
-  rInner: number;
-  rOuter: number;
-  halfAngleDeg: number;
 }) {
   const [hovered, setHovered] = useState(false);
   const Icon = iconMap[service.icon?.toLowerCase()] || Code;
   const accent = cardAccents[index % cardAccents.length];
   const isPopular = index === 2 || service.isPopular;
+  const bullets: string[] =
+    service.features?.length > 0
+      ? service.features.slice(0, 3)
+      : service.tags?.length > 0
+      ? service.tags.slice(0, 3)
+      : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
   const tagLabel = service.category || service.tags?.[0] || "Service";
   const rawDesc = (service.description || "").trim();
   const isGibberish =
@@ -100,121 +102,77 @@ function OrbitalServiceCard({
     ? "Modern, high-performance custom solutions engineered with clean code for your business growth."
     : rawDesc;
 
-  const rad = (halfAngleDeg * Math.PI) / 180;
-  const sinA = Math.sin(rad);
-  const cosA = Math.cos(rad);
-
-  const boxW = Math.ceil(rOuter * sinA * 2 + 24);
-  const cx = boxW / 2;
-  const cy = rOuter + 12;
-  const boxH = Math.ceil(cy - rInner * cosA + 12);
-
-  const xOutL = cx - rOuter * sinA;
-  const yOutL = cy - rOuter * cosA;
-  const xOutR = cx + rOuter * sinA;
-  const yOutR = cy - rOuter * cosA;
-  const xInR = cx + rInner * sinA;
-  const yInR = cy - rInner * cosA;
-  const xInL = cx - rInner * sinA;
-  const yInL = cy - rInner * cosA;
-
-  // Concentric wedge path: curved outer arc, tapered sides, curved inner bottom matching logo radius
-  const wedgePath = [
-    `M ${xOutL.toFixed(2)} ${yOutL.toFixed(2)}`,
-    `A ${rOuter} ${rOuter} 0 0 1 ${xOutR.toFixed(2)} ${yOutR.toFixed(2)}`,
-    `L ${xInR.toFixed(2)} ${yInR.toFixed(2)}`,
-    `A ${rInner} ${rInner} 0 0 0 ${xInL.toFixed(2)} ${yInL.toFixed(2)}`,
-    `Z`,
-  ].join(" ");
-
-  const gradId = `wedge-grad-${index}`;
-
   return (
     <div
       onClick={onSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative cursor-pointer group select-none"
+      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-6 sm:p-7 select-none transition-shadow duration-300"
       style={{
-        width: boxW,
-        height: boxH,
+        width: cardWidth,
+        minHeight: 350,
+        background: accent.bg,
+        border: `1.5px solid ${hovered || isCenter ? accent.color : accent.border}`,
+        boxShadow:
+          hovered || isCenter
+            ? `0 22px 55px rgba(0,0,0,0.9), 0 0 32px ${accent.glow}`
+            : `0 14px 34px rgba(0,0,0,0.8)`,
         WebkitFontSmoothing: "antialiased",
-        filter:
-          hovered || isFront
-            ? `drop-shadow(0 14px 28px rgba(0,0,0,0.85)) drop-shadow(0 0 18px ${accent.glow})`
-            : `drop-shadow(0 8px 18px rgba(0,0,0,0.75))`,
       }}
     >
-      {/* Razor-Sharp Concentric Wedge SVG Background & Border */}
-      <svg
-        width={boxW}
-        height={boxH}
-        viewBox={`0 0 ${boxW} ${boxH}`}
-        className="absolute inset-0 pointer-events-none"
-      >
-        <defs>
-          <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor={accent.color} stopOpacity="0.22" />
-            <stop offset="55%" stopColor="#0f0722" stopOpacity="0.96" />
-            <stop offset="100%" stopColor="#070312" stopOpacity="0.98" />
-          </linearGradient>
-        </defs>
-        <path
-          d={wedgePath}
-          fill={`url(#${gradId})`}
-          stroke={hovered || isFront ? accent.color : accent.border}
-          strokeWidth={hovered || isFront ? "2" : "1.5"}
-          strokeLinejoin="round"
-        />
-      </svg>
-
-      {/* Card Content positioned inside the wider upper-middle sector */}
-      <div
-        className="relative z-10 flex flex-col items-center text-center px-4 pt-7 sm:pt-9"
-        style={{
-          maxWidth: Math.max(165, boxW * 0.56),
-          margin: "0 auto",
-        }}
-      >
-        {isPopular && (
-          <div
-            className="mb-2 inline-flex items-center gap-1 px-3 py-0.5 rounded-full text-[10px] font-bold text-slate-950 shadow"
-            style={{
-              background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
-            }}
-          >
-            <Star size={10} fill="currentColor" />
-            <span>Most Popular</span>
-          </div>
-        )}
-
-        {/* Icon */}
+      {/* Most Popular Pill */}
+      {isPopular && (
         <div
-          className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110"
+          className="absolute -top-3.5 right-5 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold text-slate-950 shadow-lg"
           style={{
-            background: `${accent.color}24`,
-            border: `1px solid ${accent.color}66`,
+            background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
+            boxShadow: "0 0 18px rgba(245, 158, 11, 0.55)",
           }}
         >
-          <Icon size={22} style={{ color: accent.color }} />
+          <Star size={11} fill="currentColor" />
+          <span>Most Popular</span>
+        </div>
+      )}
+
+      {/* Top glow flare */}
+      <div
+        className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] rounded-full"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)`,
+        }}
+      />
+
+      <div className="flex flex-col items-center w-full">
+        {/* Icon */}
+        <div
+          className="w-13 h-13 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 mx-auto"
+          style={{
+            background: `${accent.color}22`,
+            border: `1px solid ${accent.color}66`,
+            boxShadow: `0 0 18px ${accent.glow}`,
+          }}
+        >
+          <Icon size={24} style={{ color: accent.color }} />
         </div>
 
         {/* Category Pill */}
-        <span
-          className="inline-block text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full mb-2"
-          style={{
-            background: `${accent.color}24`,
-            color: accent.color,
-            border: `1px solid ${accent.color}50`,
-            fontFamily: "Inter, sans-serif",
-          }}
-        >
-          {tagLabel}
-        </span>
+        <div className="mb-3">
+          <span
+            className="inline-block text-[11px] font-semibold px-3 py-0.5 rounded-full"
+            style={{
+              background: `${accent.color}24`,
+              color: accent.color,
+              border: `1px solid ${accent.color}50`,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            {tagLabel}
+          </span>
+        </div>
 
         {/* Title */}
         <h3
-          className="font-bold text-white mb-1.5 leading-snug text-sm sm:text-lg line-clamp-2"
+          className="font-bold text-white mb-2.5 leading-snug text-lg sm:text-xl"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
@@ -222,21 +180,37 @@ function OrbitalServiceCard({
 
         {/* Description */}
         <p
-          className="text-[11px] sm:text-xs leading-relaxed mb-3.5 line-clamp-2"
+          className="text-xs sm:text-sm leading-relaxed mb-4 line-clamp-2 w-full break-words"
           style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
-        {/* Bottom Arrow */}
+        {/* Checkmark Bullets */}
+        <ul className="space-y-2 mb-4 w-full text-left max-w-[230px] mx-auto">
+          {bullets.map((b: string) => (
+            <li
+              key={b}
+              className="flex items-center gap-2 text-xs sm:text-sm text-slate-100"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              <CheckCircle2 size={14} style={{ color: accent.color }} className="shrink-0" />
+              <span className="truncate">{b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Bottom Centered Circular Arrow */}
+      <div className="flex justify-center pt-2 w-full">
         <span
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
           style={{
             background: `${accent.color}26`,
             border: `1px solid ${accent.border}`,
           }}
         >
-          <ArrowRight size={14} />
+          <ArrowRight size={15} />
         </span>
       </div>
     </div>
@@ -251,15 +225,15 @@ export function Services() {
   const navigate = useNavigate();
 
   const [servicesData, setServicesData] = useState<any[]>([]);
-  const [rotation, setRotation] = useState(0); // radians
-  const [boardWidth, setBoardWidth] = useState(1100);
+  const [pos, setPos] = useState(1);
+  const [boardWidth, setBoardWidth] = useState(1280);
 
-  const targetRotationRef = useRef(0);
-  const currentRotationRef = useRef(0);
+  const targetPosRef = useRef(1);
+  const currentPosRef = useRef(1);
   const prevScrollProgressRef = useRef<number | null>(null);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
-  const dragStartRotRef = useRef(0);
+  const dragStartPosRef = useRef(1);
   const dragDistanceRef = useRef(0);
 
   const { scrollYProgress } = useScroll({
@@ -274,7 +248,7 @@ export function Services() {
     }
     const delta = latest - prevScrollProgressRef.current;
     prevScrollProgressRef.current = latest;
-    targetRotationRef.current -= delta * Math.PI * 1.5;
+    targetPosRef.current += delta * 3.2;
   });
 
   const defaultData = [
@@ -338,7 +312,6 @@ export function Services() {
     fetchServices();
   }, []);
 
-  // Track board width for responsive 360° orbit radii
   useEffect(() => {
     const updateSize = () => {
       if (boardRef.current) {
@@ -350,14 +323,13 @@ export function Services() {
     return () => window.removeEventListener("resize", updateSize);
   }, []);
 
-  // Smooth spring-like animation loop for rotation
   useEffect(() => {
     let animId = 0;
     const tick = () => {
-      const diff = targetRotationRef.current - currentRotationRef.current;
-      if (Math.abs(diff) > 0.0005) {
-        currentRotationRef.current += diff * 0.12;
-        setRotation(currentRotationRef.current);
+      const diff = targetPosRef.current - currentPosRef.current;
+      if (Math.abs(diff) > 0.001) {
+        currentPosRef.current += diff * 0.14;
+        setPos(currentPosRef.current);
       }
       animId = requestAnimationFrame(tick);
     };
@@ -367,28 +339,15 @@ export function Services() {
 
   const cards = servicesData.slice(0, 6);
   const count = cards.length || 1;
-  const stepAngle = (Math.PI * 2) / count;
 
-  // Start with 2 cards symmetrically framed at the top (-stepAngle/2 and +stepAngle/2)
-  useEffect(() => {
-    const initial = -stepAngle / 2;
-    targetRotationRef.current = initial;
-    currentRotationRef.current = initial;
-    setRotation(initial);
-  }, [stepAngle]);
+  const stepBy = useCallback((dir: number) => {
+    targetPosRef.current = Math.round(targetPosRef.current) + dir;
+  }, []);
 
-  const rotateByStep = useCallback(
-    (dir: number) => {
-      targetRotationRef.current += dir * stepAngle;
-    },
-    [stepAngle]
-  );
-
-  // Pointer drag / swipe left & right
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
-    dragStartRotRef.current = targetRotationRef.current;
+    dragStartPosRef.current = targetPosRef.current;
     dragDistanceRef.current = 0;
   };
 
@@ -396,19 +355,18 @@ export function Services() {
     if (!isDraggingRef.current) return;
     const dx = e.clientX - dragStartXRef.current;
     dragDistanceRef.current = Math.abs(dx);
-    targetRotationRef.current = dragStartRotRef.current + dx * 0.0055;
+    targetPosRef.current = dragStartPosRef.current - dx / 260;
   };
 
   const handlePointerUp = () => {
     isDraggingRef.current = false;
   };
 
-  // Cursor wheel scroll rotates 360° orbit left/right
   const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
     const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     const delta = horizontal ? e.deltaX : e.deltaY;
     if (Math.abs(delta) > 0) {
-      targetRotationRef.current -= delta * 0.0032;
+      targetPosRef.current += delta * 0.0022;
       if (horizontal) {
         e.preventDefault();
       }
@@ -416,10 +374,11 @@ export function Services() {
   };
 
   const isMobile = boardWidth < 640;
-  const rInner = isMobile ? 62 : 94;
-  const rOuter = isMobile ? 275 : 395;
-  const halfAngleDeg = isMobile ? 35 : 37;
-  const pivotY = rOuter + 12;
+  // Full-screen 3-card sizing
+  const cardWidth = isMobile
+    ? Math.min(275, boardWidth - 48)
+    : Math.min(410, Math.max(270, (boardWidth - 110) / 3));
+  const stepX = isMobile ? cardWidth + 24 : cardWidth + 28;
 
   return (
     <section
@@ -428,7 +387,7 @@ export function Services() {
       className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70"
     >
       {/* Heading */}
-      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-6 md:mb-10">
+      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-8 md:mb-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
@@ -476,12 +435,12 @@ export function Services() {
           className="text-sm leading-relaxed max-w-xl mx-auto mt-4"
           style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
         >
-          Swipe or scroll over the 360° board to explore our services around the Jronix core.
+          Scroll or swipe to reveal more services fanned around the Jronix core.
         </motion.p>
       </div>
 
-      {/* 360° Interactive Orbital Board */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+      {/* Full-Width 3-Card Animated Fan around Center Logo */}
+      <div className="w-full px-3 sm:px-6 lg:px-10 relative">
         <div
           ref={boardRef}
           onPointerDown={handlePointerDown}
@@ -490,62 +449,40 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[390px] sm:h-[530px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
+          className="relative w-full h-[520px] sm:h-[550px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
-          {/* Center Jronix Logo Hub anchored at bottom-center of the fan */}
-          <div
-            className="pointer-events-none absolute flex items-center justify-center"
-            style={{ top: "76%", left: "50%", transform: "translate(-50%, -50%)", zIndex: 30 }}
-          >
-            <div
-              className="absolute w-36 h-36 sm:w-48 sm:h-48 rounded-full blur-2xl opacity-70"
-              style={{
-                background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
-              }}
-            />
-            <img
-              src={logoImg}
-              alt="Jronix Center Core"
-              draggable={false}
-              className="relative w-24 h-24 sm:w-36 sm:h-36 rounded-full object-contain mix-blend-screen"
-            />
-          </div>
-
-          {/* Animated Wedge Cards — Only 2 top cards visible at a time, rest reveal on scroll/swipe */}
+          {/* 3 Visible 4-Corner Cards spanning Full Width */}
           {cards.map((service, i) => {
-            const angleRad = rotation + i * stepAngle;
-            const angleDeg = (angleRad * 180) / Math.PI;
-            const cos = Math.cos(angleRad); // +1 = top center, 0 = sides
-            const isFront = cos > 0.55;
+            let diff = (((i - pos) % count) + count) % count;
+            if (diff > count / 2) diff -= count;
 
-            // Smoothly show only the top 2 cards (~cos > 0.28) and hide the rest
-            const rawVis = (cos - 0.24) / 0.34;
-            const opacity = Math.max(0, Math.min(1, rawVis));
-            const isVisible = opacity > 0.02;
-            const zIndex = 20 + Math.round(cos * 15);
+            const absDiff = Math.abs(diff);
+            const isVisible = absDiff <= 1.38;
+            const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
+
+            const x = Math.round(diff * stepX);
+            const y = Math.round(Math.pow(absDiff, 1.5) * 28) - 55;
+            const tiltDeg = diff * 7.5;
+            const isCenter = absDiff < 0.35;
+            const zIndex = 30 - Math.round(absDiff * 10);
 
             return (
               <div
                 key={`${service.title}-${i}`}
                 style={{
                   position: "absolute",
-                  top: "76%",
-                  left: "50%",
-                  transformOrigin: `50% ${pivotY}px`,
-                  transform: `translate(-50%, -${pivotY}px) rotate(${angleDeg}deg)`,
+                  transform: `translate3d(${x}px, ${y}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`,
                   zIndex,
                   opacity,
                   pointerEvents: isVisible ? "auto" : "none",
-                  transition: isDraggingRef.current ? "none" : "opacity 0.2s ease",
+                  transition: isDraggingRef.current ? "none" : "opacity 0.18s ease",
                 }}
               >
-                <OrbitalServiceCard
+                <ServiceCard
                   service={service}
                   index={i}
-                  isFront={isFront}
-                  rInner={rInner}
-                  rOuter={rOuter}
-                  halfAngleDeg={halfAngleDeg}
+                  isCenter={isCenter}
+                  cardWidth={cardWidth}
                   onSelect={() => {
                     if (dragDistanceRef.current < 8 && isVisible) {
                       navigate(`/service/${toSlug(service.title)}`);
@@ -556,12 +493,31 @@ export function Services() {
             );
           })}
 
+          {/* Center Jronix Logo Hub anchored below the 3-card fan */}
+          <div
+            className="pointer-events-none absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center"
+            style={{ zIndex: 35 }}
+          >
+            <div
+              className="absolute w-32 h-32 sm:w-40 sm:h-40 rounded-full blur-2xl opacity-70"
+              style={{
+                background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
+              }}
+            />
+            <img
+              src={logoImg}
+              alt="Jronix Center Core"
+              draggable={false}
+              className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-full object-contain mix-blend-screen"
+            />
+          </div>
+
           {/* Left / Right Swipe Controls */}
           <button
             type="button"
-            onClick={() => rotateByStep(1)}
-            aria-label="Rotate services left"
-            className="hidden sm:flex absolute left-2 md:left-4 z-50 w-11 h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+            onClick={() => stepBy(-1)}
+            aria-label="Previous service"
+            className="flex absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
             style={{
               background: APP_COLORS.surfaceCard,
               border: `1px solid ${APP_COLORS.borderSubtle}`,
@@ -573,9 +529,9 @@ export function Services() {
 
           <button
             type="button"
-            onClick={() => rotateByStep(-1)}
-            aria-label="Rotate services right"
-            className="hidden sm:flex absolute right-2 md:right-4 z-50 w-11 h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+            onClick={() => stepBy(1)}
+            aria-label="Next service"
+            className="flex absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
             style={{
               background: APP_COLORS.surfaceCard,
               border: `1px solid ${APP_COLORS.borderSubtle}`,
@@ -597,7 +553,7 @@ export function Services() {
               fontFamily: "Inter, sans-serif",
             }}
           >
-            <span>Drag Left / Right or Scroll Mouse Wheel to Spin 360°</span>
+            <span>Drag Left / Right or Scroll to Animate Services</span>
           </span>
         </div>
       </div>
