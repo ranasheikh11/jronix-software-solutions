@@ -34,7 +34,7 @@ export function Hero() {
   const pendulumRotate = useTransform(smoothX, [-0.5, 0.5], [8, -8]);
   const pendulumX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
   const pullY = useMotionValue(0);
-  const threadHeight = useTransform(pullY, (v) => 168 + Math.max(0, v));
+  const threadHeight = useTransform(pullY, (v) => 176 + Math.max(0, v));
   const auraX = useTransform(smoothX, [-0.5, 0.5], ["-25%", "25%"]);
   const auraY = useTransform(smoothY, [-0.5, 0.5], ["-25%", "25%"]);
 
@@ -287,7 +287,7 @@ export function Hero() {
                 animate={{ rotate: [-1.4, 1.4, -1.4] }}
                 transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
                 style={{ transformOrigin: "top center" }}
-                className="flex flex-col items-center"
+                className="relative flex flex-col items-center"
               >
                 {/* Realistic Anchor Pin under "Get a Quote" */}
                 <div
@@ -298,10 +298,10 @@ export function Hero() {
                   }}
                 />
 
-                {/* Realistic Long Twisted Thread (stretches when logo is pulled down) */}
+                {/* Realistic Long Twisted Thread (absolute so growing height never double-shifts the logo) */}
                 <motion.div
                   style={{ height: threadHeight }}
-                  className="w-[3px] relative overflow-hidden -mt-0.5"
+                  className="w-[3px] absolute top-[6px] left-1/2 -translate-x-1/2 overflow-hidden pointer-events-none z-0"
                 >
                   <svg
                     width="3"
@@ -351,7 +351,7 @@ export function Hero() {
                     }
                   }}
                   style={{ y: pullY }}
-                  className="group relative flex flex-col items-center cursor-grab active:cursor-grabbing -mt-1"
+                  className="group relative flex flex-col items-center cursor-grab active:cursor-grabbing mt-[168px]"
                 >
                   {/* Small Thread Knot */}
                   <div
