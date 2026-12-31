@@ -31,8 +31,8 @@ export function Hero() {
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
 
-  const cardRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
-  const cardRotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const pendulumRotate = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
+  const pendulumX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
   const auraX = useTransform(smoothX, [-0.5, 0.5], ["-25%", "25%"]);
   const auraY = useTransform(smoothY, [-0.5, 0.5], ["-25%", "25%"]);
 
@@ -265,6 +265,70 @@ export function Hero() {
         />
       </motion.div>
 
+      {/* Hanging Jronix Logo from "Get a Quote" Button */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
+        <div className="max-w-7xl mx-auto px-6 relative h-full">
+          <motion.div
+            initial={{ opacity: 0, y: -30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+            style={{
+              rotate: pendulumRotate,
+              x: pendulumX,
+              transformOrigin: "top center",
+            }}
+            className="pointer-events-auto absolute top-[62px] right-6 flex flex-col items-center"
+          >
+            <motion.div
+              animate={{ rotate: [-1.5, 1.5, -1.5] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              whileHover={{ scale: 1.05, rotate: 6 }}
+              style={{ transformOrigin: "top center" }}
+              className="flex flex-col items-center cursor-pointer"
+            >
+              {/* Top Thread Anchor Dot */}
+              <div
+                className="w-2 h-2 rounded-full"
+                style={{
+                  background: APP_COLORS.highlight,
+                  boxShadow: `0 0 10px ${APP_COLORS.tertiary}`,
+                }}
+              />
+
+              {/* Hanging Thread (Suta) */}
+              <div
+                className="w-[1.5px] h-28 xl:h-32"
+                style={{
+                  background: `linear-gradient(180deg, ${APP_COLORS.highlight} 0%, ${APP_COLORS.secondary} 55%, ${APP_COLORS.primary} 100%)`,
+                  boxShadow: `0 0 8px ${APP_COLORS.secondaryGlow}`,
+                }}
+              />
+
+              {/* Tying Ring on Top of Logo */}
+              <div
+                className="w-6 h-6 rounded-full -mb-2.5 relative z-10"
+                style={{
+                  border: `2.5px solid ${APP_COLORS.highlight}`,
+                  boxShadow: `0 0 12px ${APP_COLORS.tertiaryGlow}, inset 0 0 4px rgba(255,255,255,0.4)`,
+                  background: "transparent",
+                }}
+              />
+
+              {/* Logo Only (No Background Container) */}
+              <img
+                src={logoImg}
+                alt="Jronix Emblem"
+                draggable={false}
+                className="w-64 h-64 xl:w-72 xl:h-72 rounded-full object-contain mix-blend-screen select-none"
+                style={{
+                  filter: `drop-shadow(0 12px 28px ${APP_COLORS.primaryGlow})`,
+                }}
+              />
+            </motion.div>
+          </motion.div>
+        </div>
+      </div>
+
       <div className="max-w-7xl mx-auto px-6 pt-24 sm:pt-28 pb-14 md:pb-16 w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left: Text & Tech Stack */}
@@ -381,65 +445,8 @@ export function Hero() {
             </div>
           </motion.div>
 
-          {/* Right: 3D Skewed Layered Jronix Emblem Card (reacts to cursor) */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-            className="hidden lg:flex lg:col-span-5 justify-center items-center"
-            style={{ perspective: "1100px" }}
-          >
-            <motion.div
-              style={{
-                rotateX: cardRotateX,
-                rotateY: cardRotateY,
-                transformStyle: "preserve-3d",
-              }}
-              className="relative w-[360px] h-[360px] flex items-center justify-center"
-            >
-              {/* Back Skewed Layer */}
-              <div
-                className="absolute w-72 h-72 rounded-3xl -translate-x-10 translate-y-4 -skew-x-12 opacity-55"
-                style={{
-                  background: APP_COLORS.surfaceCardAlt,
-                  border: `1px solid ${APP_COLORS.borderSubtle}`,
-                  boxShadow: `0 0 36px ${APP_COLORS.primaryGlow}`,
-                }}
-              />
-
-              {/* Right Offset Skewed Layer */}
-              <div
-                className="absolute w-72 h-72 rounded-3xl translate-x-10 translate-y-8 -skew-x-12 opacity-65"
-                style={{
-                  background: APP_COLORS.surfaceCardAlt,
-                  border: `1px solid ${APP_COLORS.tertiary}88`,
-                  boxShadow: `0 0 36px ${APP_COLORS.tertiaryGlow}`,
-                }}
-              />
-
-              {/* Main Front Glowing Skewed Card */}
-              <div
-                className="relative z-10 w-80 h-80 rounded-3xl -skew-x-12 p-[2px] flex items-center justify-center"
-                style={{
-                  background: APP_COLORS.primaryGradient,
-                  boxShadow: `0 24px 70px rgba(0,0,0,0.75), 0 0 50px ${APP_COLORS.primaryGlow}, 0 0 40px ${APP_COLORS.tertiaryGlow}`,
-                }}
-              >
-                <div
-                  className="w-full h-full rounded-[22px] flex items-center justify-center overflow-hidden p-5"
-                  style={{
-                    background: "radial-gradient(circle at 50% 45%, rgba(28, 12, 54, 0.96) 0%, rgba(8, 4, 18, 0.98) 80%)",
-                  }}
-                >
-                  <img
-                    src={logoImg}
-                    alt="Jronix Emblem"
-                    className="w-60 h-60 object-contain skew-x-12 mix-blend-screen scale-110"
-                  />
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
+          {/* Spacer column on desktop for hanging logo */}
+          <div className="hidden lg:block lg:col-span-5" />
         </div>
       </div>
     </section>
