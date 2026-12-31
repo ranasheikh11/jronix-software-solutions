@@ -211,9 +211,7 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 transition-all duration-300 w-full ${
-        !scrolled && location.pathname === "/" ? "z-40" : "z-50"
-      }`}
+      className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 w-full"
       style={{
         transform: "translate3d(0, 0, 0)",
         WebkitTransform: "translate3d(0, 0, 0)",
@@ -736,17 +734,34 @@ export function Navbar() {
         {/* Right Controls */}
         <div className="flex items-center gap-3">
           <div className="hidden sm:flex relative items-center">
-            {/* Hanging Ring on the BACKSIDE of "Get a Quote" Button */}
-            <div
-              className="hidden lg:block absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full z-0 pointer-events-none"
-              style={{
-                border: "2.5px solid transparent",
-                backgroundImage: `linear-gradient(${APP_COLORS.bgDeep}, ${APP_COLORS.bgDeep}), linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #b45309 100%)`,
-                backgroundOrigin: "border-box",
-                backgroundClip: "padding-box, border-box",
-                boxShadow: `0 2px 8px rgba(0,0,0,0.8), 0 0 10px ${APP_COLORS.tertiaryGlow}`,
-              }}
-            />
+            {/* Hanging Ring + Cord Stub on the BACKSIDE of "Get a Quote" (hides on scroll) */}
+            {!scrolled && location.pathname === "/" && (
+              <div className="hidden lg:flex flex-col items-center absolute -bottom-[17px] left-1/2 -translate-x-1/2 z-0 pointer-events-none">
+                <div
+                  className="w-5 h-5 rounded-full"
+                  style={{
+                    border: "2.5px solid transparent",
+                    backgroundImage: `linear-gradient(${APP_COLORS.bgDeep}, ${APP_COLORS.bgDeep}), linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #b45309 100%)`,
+                    backgroundOrigin: "border-box",
+                    backgroundClip: "padding-box, border-box",
+                    boxShadow: `0 2px 8px rgba(0,0,0,0.8), 0 0 10px ${APP_COLORS.tertiaryGlow}`,
+                  }}
+                />
+                {/* Tiny Knot + Stub connecting ring down to header edge */}
+                <div
+                  className="w-1.5 h-1.5 rounded-full -mt-1"
+                  style={{
+                    background: "linear-gradient(135deg, #fde047, #d97706)",
+                  }}
+                />
+                <div
+                  className="w-[2px] h-1.5"
+                  style={{
+                    background: `linear-gradient(180deg, ${APP_COLORS.highlight}, ${APP_COLORS.secondary})`,
+                  }}
+                />
+              </div>
+            )}
 
             <motion.button
               whileHover={{ scale: 1.05 }}

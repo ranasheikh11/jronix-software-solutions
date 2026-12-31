@@ -34,7 +34,7 @@ export function Hero() {
   const pendulumRotate = useTransform(smoothX, [-0.5, 0.5], [8, -8]);
   const pendulumX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
   const pullY = useMotionValue(0);
-  const threadHeight = useTransform(pullY, (v) => 176 + Math.max(0, v));
+  const threadHeight = useTransform(pullY, (v) => 162 + Math.max(0, v));
   const auraX = useTransform(smoothX, [-0.5, 0.5], ["-25%", "25%"]);
   const auraY = useTransform(smoothY, [-0.5, 0.5], ["-25%", "25%"]);
 
@@ -268,10 +268,10 @@ export function Hero() {
       </motion.div>
 
       {/* Hanging Jronix Logo from center of "Get a Quote" Button */}
-      <div className="hidden lg:block absolute inset-0 pointer-events-none z-[45]">
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
         <div className="max-w-7xl mx-auto px-6 relative h-full">
           {/* Exact horizontal center of the "Get a Quote" button (~105px from right edge of max-w-7xl) */}
-          <div className="absolute top-[60px] right-[105px] translate-x-1/2">
+          <div className="absolute top-[74px] right-[105px] translate-x-1/2">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -289,19 +289,10 @@ export function Hero() {
                 style={{ transformOrigin: "top center" }}
                 className="relative flex flex-col items-center"
               >
-                {/* Realistic Anchor Pin under "Get a Quote" */}
-                <div
-                  className="w-2.5 h-2.5 rounded-full relative z-20"
-                  style={{
-                    background: "radial-gradient(circle at 35% 35%, #fef08a, #d97706 70%, #78350f 100%)",
-                    boxShadow: `0 2px 6px rgba(0,0,0,0.8), 0 0 10px ${APP_COLORS.tertiaryGlow}`,
-                  }}
-                />
-
                 {/* Realistic Long Twisted Thread (absolute so growing height never double-shifts the logo) */}
                 <motion.div
                   style={{ height: threadHeight }}
-                  className="w-[3px] absolute top-[6px] left-1/2 -translate-x-1/2 overflow-hidden pointer-events-none z-0"
+                  className="w-[3px] absolute top-0 left-1/2 -translate-x-1/2 overflow-hidden pointer-events-none z-0"
                 >
                   <svg
                     width="3"
@@ -351,7 +342,7 @@ export function Hero() {
                     }
                   }}
                   style={{ y: pullY }}
-                  className="group relative flex flex-col items-center cursor-grab active:cursor-grabbing mt-[168px]"
+                  className="group relative flex flex-col items-center cursor-grab active:cursor-grabbing mt-[158px]"
                 >
                   {/* Small Thread Knot */}
                   <div
