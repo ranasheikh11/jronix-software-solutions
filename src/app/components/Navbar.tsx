@@ -21,8 +21,9 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/photo_2026-06-14_20-40-57.jpg";
+import logoImg from "../../imports/logo_horizontal.png";
 import { useJobs } from "../hooks/useJobs";
+import { APP_COLORS } from "../../core/appColor";
 
 // ── Navigation Link Definitions ──────────────────────────────────────────────
 interface NavItem {
@@ -216,30 +217,31 @@ export function Navbar() {
         WebkitTransform: "translate3d(0, 0, 0)",
         WebkitBackfaceVisibility: "hidden",
         backfaceVisibility: "hidden",
-        background: scrolled ? "rgba(5, 12, 26, 0.88)" : "transparent",
+        background: scrolled ? APP_COLORS.surfaceGlass : "transparent",
         backdropFilter: scrolled ? "blur(20px)" : "none",
         WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(59, 130, 246, 0.15)" : "1px solid transparent",
-        boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,0.3)" : "none"
+        borderBottom: scrolled ? `1px solid ${APP_COLORS.borderSubtle}` : "1px solid transparent",
+        boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,0.35)" : "none"
       }}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
         
-        {/* Logo */}
-        <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => scrollTo("home")}>
+        {/* Horizontal Logo */}
+        <div className="flex items-center cursor-pointer shrink-0" onClick={() => scrollTo("home")}>
           <ImageWithFallback
             src={logoImg}
             alt="Jronix Software Solutions logo"
-            className="w-12 h-12 object-contain rounded-full border border-blue-500/20"
+            className="h-10 sm:h-12 w-auto object-contain"
           />
-          <span style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "26px", color: "#e8f4ff", letterSpacing: "0.05em" }}>
-            Jronix
-          </span>
         </div>
 
         {/* Desktop Nav */}
         <nav
-          className="hidden lg:flex items-center gap-1.5 bg-[rgba(4,12,32,0.75)] p-1.5 rounded-full border border-sky-400/20 shadow-inner backdrop-blur-md"
+          className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full shadow-inner backdrop-blur-md"
+          style={{
+            background: APP_COLORS.surfaceCard,
+            border: `1px solid ${APP_COLORS.borderSubtle}`,
+          }}
           onMouseLeave={handleMouseLeave}
         >
           {navLinks.map((link) => {
@@ -292,12 +294,12 @@ export function Navbar() {
                     }`}
                     style={{
                       boxShadow: isDropdownOpen
-                        ? "0 0 18px rgba(56, 189, 248, 0.55), inset 0 0 10px rgba(255, 255, 255, 0.25)"
-                        : "inset 0 0 10px rgba(56, 189, 248, 0.22)",
+                        ? `0 0 18px ${APP_COLORS.primaryGlow}, inset 0 0 10px rgba(255, 255, 255, 0.25)`
+                        : `inset 0 0 10px ${APP_COLORS.primaryGlow}`,
                       background: isDropdownOpen
-                        ? "linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(14, 165, 233, 0.85))"
-                        : "rgba(56, 189, 248, 0.12)",
-                      border: isDropdownOpen ? "1px solid rgba(125, 211, 252, 0.6)" : "1px solid transparent"
+                        ? APP_COLORS.primaryGradient
+                        : `${APP_COLORS.primary}1f`,
+                      border: isDropdownOpen ? `1px solid ${APP_COLORS.borderGlow}` : "1px solid transparent"
                     }}
                   />
                 </Link>
@@ -739,17 +741,17 @@ export function Navbar() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            animate={{ boxShadow: ["0 0 0px rgba(59,130,246,0)", "0 0 20px rgba(59,130,246,0.4)", "0 0 0px rgba(59,130,246,0)"] }}
+            animate={{ boxShadow: [`0 0 0px ${APP_COLORS.primaryGlow}`, `0 0 22px ${APP_COLORS.secondaryGlow}`, `0 0 0px ${APP_COLORS.primaryGlow}`] }}
             transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
             onClick={() => scrollTo("contact")}
             className="hidden sm:flex items-center gap-2 px-7 py-3 rounded-full text-[15px] font-semibold transition-all duration-300 relative overflow-hidden group shadow-lg"
-            style={{ background: "linear-gradient(135deg, #3b82f6, #6366f1)", color: "#fff", fontFamily: "Inter, sans-serif" }}
+            style={{ background: APP_COLORS.primaryGradient, color: APP_COLORS.textPrimary, fontFamily: "Inter, sans-serif" }}
           >
             <span className="relative z-10 flex items-center gap-2">
               <span>Get a Quote</span>
               <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
             </span>
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: "linear-gradient(135deg, #6366f1, #3b82f6)" }} />
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: APP_COLORS.primaryGradientHover }} />
           </motion.button>
 
           <button

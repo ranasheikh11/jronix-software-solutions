@@ -2,6 +2,7 @@ import { motion } from "motion/react";
 import { Network, Cpu, Settings, Code, Lightbulb, PenTool, CheckCircle, Rocket, Wrench, ArrowRight } from "lucide-react";
 import { useProcesses } from "../hooks/useProcesses";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
+import { APP_COLORS } from "../../core/appColor";
 
 const iconMap: { [key: string]: any } = {
   Network,
@@ -82,7 +83,7 @@ export function ProcessSection() {
 
           <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3.5rem)", color: "#e8f4ff", lineHeight: 1.2 }} className="mx-auto drop-shadow-lg mb-4">
             Transforming Ideas Into <br />
-            <span style={{ color: "var(--primary-accent)", textShadow: "0 0 20px rgba(59,130,246,0.3)" }}>Actionable Solutions</span>
+            <span style={{ background: APP_COLORS.textGradient, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Actionable Solutions</span>
           </h2>
 
           <p className="max-w-2xl mx-auto text-[#7aa8cc] text-sm sm:text-base leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>

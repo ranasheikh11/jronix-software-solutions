@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { CheckCircle, Users, Smartphone, Calendar, Star } from "lucide-react";
 import apiClient from "../../api/client";
+import { APP_COLORS } from "../../core/appColor";
 
 const iconMap: Record<string, any> = {
   "check-circle": CheckCircle,
@@ -142,7 +143,7 @@ export function Stats() {
             <span style={{ color: "#ffffff" }}>Delivering </span>
             <span
               style={{
-                background: "linear-gradient(90deg, #38bdf8 0%, #a855f7 100%)",
+                background: APP_COLORS.textGradient,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}

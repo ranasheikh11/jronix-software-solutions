@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Star, Quote, ShieldCheck, CheckCircle2, Plus, X, Upload, User, Briefcase, MessageSquare } from "lucide-react";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
+import { APP_COLORS } from "../../core/appColor";
 
 function ReviewCard({ review }: { review: any }) {
   return (
@@ -325,7 +326,7 @@ export function Testimonials() {
             <span style={{ color: "#ffffff" }}>What Our </span>
             <span
               style={{
-                background: "linear-gradient(90deg, #38bdf8 0%, #a855f7 60%, #ec4899 100%)",
+                background: APP_COLORS.textGradient,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -346,8 +347,8 @@ export function Testimonials() {
               }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
               style={{
-                background: "linear-gradient(90deg, #38bdf8 0%, #8b5cf6 100%)",
-                boxShadow: "0 8px 26px rgba(56, 189, 248, 0.35)",
+                background: APP_COLORS.primaryGradient,
+                boxShadow: `0 8px 26px ${APP_COLORS.primaryGlow}`,
                 fontFamily: "Inter, sans-serif",
               }}
             >
@@ -520,8 +521,8 @@ export function Testimonials() {
                     disabled={submitting || uploading}
                     className="w-full py-3 rounded-full text-sm font-semibold text-white transition-all hover:scale-[1.01] disabled:opacity-50"
                     style={{
-                      background: "linear-gradient(90deg, #38bdf8 0%, #8b5cf6 100%)",
-                      boxShadow: "0 8px 24px rgba(56, 189, 248, 0.35)",
+                      background: APP_COLORS.primaryGradient,
+                      boxShadow: `0 8px 24px ${APP_COLORS.primaryGlow}`,
                     }}
                   >
                     {submitting ? "Submitting..." : "Submit Review"}

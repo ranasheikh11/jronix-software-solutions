@@ -3,6 +3,7 @@ import { motion, useInView } from "motion/react";
 import { Mail, Phone, MapPin, Clock, Send, MessageCircle, CheckCircle2, ArrowRight, User, Settings, Wallet, MessageSquare } from "lucide-react";
 import apiClient from "../../api/client";
 import contactBg from "../../imports/contact_bg.jpg";
+import { APP_COLORS } from "../../core/appColor";
 
 const services = ["App Development", "Web Development", "AI Development", "UI/UX Design", "WordPress", "Other"];
 const budgets = ["< $500", "$500 – $2,000", "$2,000 – $5,000", "$5,000 – $10,000", "$10,000+"];
@@ -108,7 +109,7 @@ export function Contact() {
             <span style={{ color: "#ffffff" }}>Let&apos;s Build </span>
             <span
               style={{
-                background: "linear-gradient(90deg, #38bdf8 0%, #a855f7 100%)",
+                background: APP_COLORS.textGradient,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}
@@ -293,8 +294,8 @@ export function Contact() {
                     whileTap={{ scale: 0.98 }}
                     className="flex items-center justify-center gap-2.5 py-3.5 rounded-full text-sm font-semibold text-white transition-all disabled:opacity-50 mt-1"
                     style={{
-                      background: "linear-gradient(90deg, #38bdf8 0%, #6366f1 50%, #a855f7 100%)",
-                      boxShadow: "0 8px 28px rgba(56, 189, 248, 0.35)",
+                      background: APP_COLORS.primaryGradient,
+                      boxShadow: `0 8px 28px ${APP_COLORS.primaryGlow}`,
                       fontFamily: "Inter, sans-serif",
                     }}
                   >

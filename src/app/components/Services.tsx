@@ -4,6 +4,7 @@ import { Smartphone, Globe, Server, Pen, Upload, Brain, Layout, ArrowRight, Zap,
 import { Link } from "react-router";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
+import { APP_COLORS } from "../../core/appColor";
 
 const iconMap: Record<string, any> = {
   mobile: Smartphone,
@@ -220,7 +221,7 @@ export function Services() {
           <span
             className="block sm:inline"
             style={{
-              background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a855f7 100%)",
+              background: APP_COLORS.textGradient,
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
             }}
@@ -263,8 +264,8 @@ export function Services() {
           onClick={() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
           className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
           style={{
-            background: "linear-gradient(90deg, #38bdf8 0%, #8b5cf6 100%)",
-            boxShadow: "0 8px 28px rgba(56, 189, 248, 0.35)",
+            background: APP_COLORS.primaryGradient,
+            boxShadow: `0 8px 28px ${APP_COLORS.primaryGlow}`,
             fontFamily: "Inter, sans-serif",
           }}
         >

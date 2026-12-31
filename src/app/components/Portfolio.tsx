@@ -24,6 +24,7 @@ import {
 import { useNavigate } from "react-router";
 import apiClient from "../../api/client";
 import ourStoryBg from "../../imports/our_story_bg.jpg";
+import { APP_COLORS } from "../../core/appColor";
 
 // Normalize category names so variations like "WEB" and "Web" or "wordpress" merge seamlessly
 export function normalizeCategory(cat?: string): string {
@@ -934,7 +935,7 @@ export function Portfolio() {
               <span style={{ color: "#ffffff" }}>Featured </span>
               <span
                 style={{
-                  background: "linear-gradient(90deg, #38bdf8 0%, #60a5fa 45%, #a855f7 100%)",
+                  background: APP_COLORS.textGradient,
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                 }}
@@ -1097,8 +1098,8 @@ export function Portfolio() {
               onClick={() => navigate("/projects")}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
               style={{
-                background: "linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%)",
-                boxShadow: "0 8px 24px rgba(59, 130, 246, 0.4)",
+                background: APP_COLORS.primaryGradient,
+                boxShadow: `0 8px 24px ${APP_COLORS.primaryGlow}`,
                 fontFamily: "Inter, sans-serif",
               }}
             >

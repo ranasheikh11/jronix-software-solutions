@@ -20,6 +20,7 @@ import { TermsConditions } from "./pages/TermsConditions";
 import { AllPositions } from "./pages/AllPositions";
 import { SectionPage } from "./pages/SectionPage";
 import { SingleService } from "./pages/SingleService";
+import { APP_COLORS } from "../core/appColor";
 
 const Home = () => (
   <>
@@ -38,21 +39,21 @@ const Home = () => (
 
 export default function App() {
   return (
-    <div className="overflow-x-hidden" style={{ minHeight: "100vh", backgroundColor: "#02081a", position: "relative" }}>
+    <div className="overflow-x-hidden" style={{ minHeight: "100vh", backgroundColor: APP_COLORS.bgBase, position: "relative" }}>
       
-      {/* Global Deep-Blue Atmospheric Mesh, Waves & Precision Dot Matrix */}
+      {/* Global Brand-Matched Atmospheric Mesh & Precision Dot Matrix */}
       <div 
         className="fixed inset-0 z-0 pointer-events-none" 
         style={{
           backgroundImage: `
-            radial-gradient(ellipse 65% 50% at 15% 12%, rgba(29, 78, 216, 0.28) 0%, transparent 65%),
-            radial-gradient(ellipse 55% 45% at 88% 22%, rgba(14, 165, 233, 0.16) 0%, transparent 60%),
-            radial-gradient(ellipse 60% 50% at 22% 85%, rgba(37, 99, 235, 0.20) 0%, transparent 65%),
-            radial-gradient(ellipse 50% 40% at 85% 88%, rgba(56, 189, 248, 0.12) 0%, transparent 60%),
-            radial-gradient(rgba(56, 189, 248, 0.08) 1px, transparent 1px)
+            radial-gradient(ellipse 65% 50% at 15% 12%, ${APP_COLORS.primaryGlow} 0%, transparent 65%),
+            radial-gradient(ellipse 55% 45% at 88% 22%, ${APP_COLORS.secondaryGlow} 0%, transparent 60%),
+            radial-gradient(ellipse 60% 50% at 22% 85%, ${APP_COLORS.primaryGlow} 0%, transparent 65%),
+            radial-gradient(ellipse 50% 40% at 85% 88%, ${APP_COLORS.tertiaryGlow} 0%, transparent 60%),
+            radial-gradient(rgba(236, 72, 153, 0.08) 1px, transparent 1px)
           `,
           backgroundSize: "100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px",
-          backgroundColor: "#02081a"
+          backgroundColor: APP_COLORS.bgBase
         }} 
       />
 

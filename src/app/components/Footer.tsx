@@ -3,10 +3,11 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/photo_2026-06-14_20-40-57.jpg";
+import logoImg from "../../imports/logo_round.jpg";
 import footerBg from "../../imports/footer_bg.png";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
+import { APP_COLORS } from "../../core/appColor";
 
 const iconMap: Record<string, any> = {
   github: Github,
@@ -66,7 +67,7 @@ export function Footer() {
   const copyrightText = footerData?.copyrightText || `© ${new Date().getFullYear()} Jronix Software Solutions. All rights reserved.`;
 
   return (
-    <footer className="relative bg-[#020a16] border-t border-[rgba(59,130,246,0.1)] overflow-hidden">
+    <footer className="relative overflow-hidden" style={{ backgroundColor: APP_COLORS.bgBase, borderTop: `1px solid ${APP_COLORS.borderSubtle}` }}>
       {/* Background Image with Low Opacity */}
       <div 
         className="absolute inset-0 z-0 opacity-[0.07] mix-blend-screen"
@@ -79,8 +80,8 @@ export function Footer() {
       />
       
       {/* Gradients */}
-      <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--primary-accent)] to-transparent opacity-30" />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-[0.04] rounded-full blur-[120px] bg-gradient-to-b from-[#3b82f6] to-transparent z-0" />
+      <div className="absolute top-0 left-0 w-full h-[1px] opacity-50" style={{ background: APP_COLORS.primaryGradient }} />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-[0.08] rounded-full blur-[120px] z-0" style={{ background: APP_COLORS.primaryGradient }} />
 
       <div className="max-w-7xl mx-auto px-6 pt-16 pb-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-12">
@@ -89,16 +90,16 @@ export function Footer() {
           <div className="lg:col-span-4 flex flex-col">
             <div className="flex items-center gap-3 mb-6">
               <div className="relative">
-                <ImageWithFallback src={logoImg} alt="Jronix logo" className="w-12 h-12 object-contain rounded-xl relative z-10" />
-                <div className="absolute inset-0 bg-[var(--primary-accent)] opacity-40 blur-md rounded-full -z-10" />
+                <ImageWithFallback src={logoImg} alt="Jronix logo" className="w-14 h-14 object-cover rounded-full relative z-10" style={{ border: `1.5px solid ${APP_COLORS.borderGlow}` }} />
+                <div className="absolute inset-0 opacity-45 blur-md rounded-full -z-10" style={{ background: APP_COLORS.primaryGradient }} />
               </div>
               <div>
-                <span className="block font-bold text-2xl leading-none" style={{ fontFamily: "Rajdhani, sans-serif", color: "#e8f4ff" }}>Jronix</span>
-                <span className="block text-[10px] tracking-widest font-semibold uppercase mt-0.5" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>Software Solutions</span>
+                <span className="block font-bold text-2xl leading-none" style={{ fontFamily: "Rajdhani, sans-serif", color: APP_COLORS.textPrimary }}>Jronix</span>
+                <span className="block text-[10px] tracking-widest font-semibold uppercase mt-0.5" style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}>Software Solutions</span>
               </div>
             </div>
             
-            <p className="text-sm leading-relaxed mb-8 max-w-sm" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+            <p className="text-sm leading-relaxed mb-8 max-w-sm" style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}>
               {description}
             </p>
             
@@ -113,7 +114,7 @@ export function Footer() {
                     rel="noreferrer" 
                     whileHover={{ y: -4, scale: 1.05 }}
                     className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors duration-300" 
-                    style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)", color: "#e8f4ff" }}
+                    style={{ background: `${APP_COLORS.primary}18`, border: `1px solid ${APP_COLORS.borderSubtle}`, color: APP_COLORS.textPrimary }}
                   >
                     <Icon size={16} />
                   </motion.a>

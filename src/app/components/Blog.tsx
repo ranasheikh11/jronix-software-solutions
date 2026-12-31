@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { motion, useInView } from "motion/react";
 import { Clock, ArrowRight, Play, Video, Calendar, ChevronLeft, ChevronRight, PenTool } from "lucide-react";
 import apiClient from "../../api/client";
+import { APP_COLORS } from "../../core/appColor";
 
 const blogThemes = [
   { color: "#38bdf8", border: "rgba(56, 189, 248, 0.6)", glow: "rgba(56, 189, 248, 0.28)", bg: "linear-gradient(155deg, rgba(14, 165, 233, 0.2) 0%, rgba(6, 18, 48, 0.92) 55%, rgba(4, 12, 32, 0.96) 100%)" },
@@ -287,7 +288,7 @@ export function Blog() {
             <span style={{ color: "#ffffff" }}>From the </span>
             <span
               style={{
-                background: "linear-gradient(90deg, #38bdf8 0%, #a855f7 100%)",
+                background: APP_COLORS.textGradient,
                 WebkitBackgroundClip: "text",
                 WebkitTextFillColor: "transparent",
               }}

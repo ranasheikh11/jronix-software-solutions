@@ -2,9 +2,10 @@ import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import {  Play, Smartphone, Globe, Brain, Pen, Flame, Zap, Cloud, Container } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/photo_2026-06-14_20-40-57.jpg";
+import logoImg from "../../imports/logo_round.jpg";
 import heroBgImg from "../../imports/hero_bg_new.png";
 import apiClient from "../../api/client";
+import { APP_COLORS } from "../../core/appColor";
 
 const techIcons = [
   { name: "Flutter", color: "#54c5f8" },
@@ -90,7 +91,7 @@ export function Hero() {
           className="absolute -top-24 -right-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full blur-3xl opacity-55"
           style={{
             background:
-              "radial-gradient(circle at 35% 35%, rgba(56, 189, 248, 0.55), rgba(37, 99, 235, 0.35) 50%, rgba(99, 102, 241, 0) 78%)",
+              `radial-gradient(circle at 35% 35%, ${APP_COLORS.primary}88, ${APP_COLORS.secondary}55 50%, rgba(99, 102, 241, 0) 78%)`,
           }}
         />
         <motion.div
@@ -103,8 +104,8 @@ export function Hero() {
           className="absolute top-10 right-8 sm:top-14 sm:right-20 w-40 h-40 sm:w-56 sm:h-56 rounded-full blur-xl opacity-65"
           style={{
             background:
-              "radial-gradient(circle at 30% 30%, rgba(34, 211, 238, 0.45), rgba(59, 130, 246, 0.25) 60%, transparent 80%)",
-            border: "1px solid rgba(56, 189, 248, 0.2)",
+              `radial-gradient(circle at 30% 30%, ${APP_COLORS.secondary}70, ${APP_COLORS.primary}40 60%, transparent 80%)`,
+            border: `1px solid ${APP_COLORS.borderSubtle}`,
           }}
         />
         <motion.div
@@ -117,8 +118,8 @@ export function Hero() {
           className="absolute top-36 right-28 sm:top-44 sm:right-56 w-20 h-20 sm:w-28 sm:h-28 rounded-full blur-md opacity-70"
           style={{
             background:
-              "radial-gradient(circle at 35% 35%, rgba(125, 211, 252, 0.5), rgba(37, 99, 235, 0.2) 65%, transparent 85%)",
-            border: "1px solid rgba(125, 211, 252, 0.25)",
+              `radial-gradient(circle at 35% 35%, ${APP_COLORS.tertiary}75, ${APP_COLORS.secondary}35 65%, transparent 85%)`,
+            border: `1px solid ${APP_COLORS.borderGlow}`,
           }}
         />
       </div>
