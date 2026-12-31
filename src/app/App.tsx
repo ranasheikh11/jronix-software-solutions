@@ -61,7 +61,7 @@ export default function App() {
       <Navbar />
 
       {/* ── Page content ── */}
-      <div style={{ position: "relative", zIndex: 2 }}>
+      <div className="relative">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<SectionPage title="About Us"><About /></SectionPage>} />
