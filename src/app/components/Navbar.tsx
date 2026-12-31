@@ -217,11 +217,11 @@ export function Navbar() {
         WebkitTransform: "translate3d(0, 0, 0)",
         WebkitBackfaceVisibility: "hidden",
         backfaceVisibility: "hidden",
-        background: scrolled ? APP_COLORS.surfaceGlass : "transparent",
-        backdropFilter: scrolled ? "blur(20px)" : "none",
-        WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-        borderBottom: scrolled ? `1px solid ${APP_COLORS.borderSubtle}` : "1px solid transparent",
-        boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,0.35)" : "none"
+        background: APP_COLORS.surfaceGlass,
+        backdropFilter: "blur(20px)",
+        WebkitBackdropFilter: "blur(20px)",
+        borderBottom: "none",
+        boxShadow: scrolled ? "0 10px 30px rgba(0,0,0,0.35)" : "0 4px 20px rgba(0,0,0,0.18)"
       }}
     >
       <div className="max-w-7xl mx-auto px-6 py-3.5 flex items-center justify-between">
@@ -237,10 +237,9 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav
-          className="hidden lg:flex items-center gap-1.5 p-1.5 rounded-full shadow-inner backdrop-blur-md"
+          className="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded-full"
           style={{
-            background: APP_COLORS.surfaceCard,
-            border: `1px solid ${APP_COLORS.borderSubtle}`,
+            background: "rgba(255, 255, 255, 0.03)",
           }}
           onMouseLeave={handleMouseLeave}
         >
@@ -299,7 +298,6 @@ export function Navbar() {
                       background: isDropdownOpen
                         ? APP_COLORS.primaryGradient
                         : `${APP_COLORS.primary}1f`,
-                      border: isDropdownOpen ? `1px solid ${APP_COLORS.borderGlow}` : "1px solid transparent"
                     }}
                   />
                 </Link>
@@ -755,7 +753,7 @@ export function Navbar() {
           </motion.button>
 
           <button
-            className="lg:hidden p-2 rounded-lg bg-white/[0.03] border border-white/[0.08]"
+            className="lg:hidden p-2 rounded-lg bg-white/[0.04]"
             style={{ color: "#7aa8cc" }}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label="Toggle navigation menu"
