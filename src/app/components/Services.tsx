@@ -74,22 +74,22 @@ function OrbitalServiceCard({
   index,
   isFront,
   onSelect,
+  rInner,
+  rOuter,
+  halfAngleDeg,
 }: {
   service: any;
   index: number;
   isFront: boolean;
   onSelect: () => void;
+  rInner: number;
+  rOuter: number;
+  halfAngleDeg: number;
 }) {
   const [hovered, setHovered] = useState(false);
   const Icon = iconMap[service.icon?.toLowerCase()] || Code;
   const accent = cardAccents[index % cardAccents.length];
   const isPopular = index === 2 || service.isPopular;
-  const bullets: string[] =
-    service.features?.length > 0
-      ? service.features.slice(0, 3)
-      : service.tags?.length > 0
-      ? service.tags.slice(0, 3)
-      : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
   const tagLabel = service.category || service.tags?.[0] || "Service";
   const rawDesc = (service.description || "").trim();
   const isGibberish =
@@ -100,76 +100,121 @@ function OrbitalServiceCard({
     ? "Modern, high-performance custom solutions engineered with clean code for your business growth."
     : rawDesc;
 
+  const rad = (halfAngleDeg * Math.PI) / 180;
+  const sinA = Math.sin(rad);
+  const cosA = Math.cos(rad);
+
+  const boxW = Math.ceil(rOuter * sinA * 2 + 24);
+  const cx = boxW / 2;
+  const cy = rOuter + 12;
+  const boxH = Math.ceil(cy - rInner * cosA + 12);
+
+  const xOutL = cx - rOuter * sinA;
+  const yOutL = cy - rOuter * cosA;
+  const xOutR = cx + rOuter * sinA;
+  const yOutR = cy - rOuter * cosA;
+  const xInR = cx + rInner * sinA;
+  const yInR = cy - rInner * cosA;
+  const xInL = cx - rInner * sinA;
+  const yInL = cy - rInner * cosA;
+
+  // Concentric wedge path: curved outer arc, tapered sides, curved inner bottom matching logo radius
+  const wedgePath = [
+    `M ${xOutL.toFixed(2)} ${yOutL.toFixed(2)}`,
+    `A ${rOuter} ${rOuter} 0 0 1 ${xOutR.toFixed(2)} ${yOutR.toFixed(2)}`,
+    `L ${xInR.toFixed(2)} ${yInR.toFixed(2)}`,
+    `A ${rInner} ${rInner} 0 0 0 ${xInL.toFixed(2)} ${yInL.toFixed(2)}`,
+    `Z`,
+  ].join(" ");
+
+  const gradId = `wedge-grad-${index}`;
+
   return (
     <div
       onClick={onSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-3.5 sm:p-4 select-none transition-shadow duration-300 w-[185px] sm:w-[220px]"
+      className="relative cursor-pointer group select-none"
       style={{
-        background: accent.bg,
-        border: `1.5px solid ${hovered || isFront ? accent.color : accent.border}`,
-        boxShadow:
-          hovered || isFront
-            ? `0 20px 50px rgba(0,0,0,0.9), 0 0 28px ${accent.glow}`
-            : `0 12px 28px rgba(0,0,0,0.8)`,
-        minHeight: 235,
+        width: boxW,
+        height: boxH,
         WebkitFontSmoothing: "antialiased",
+        filter:
+          hovered || isFront
+            ? `drop-shadow(0 14px 28px rgba(0,0,0,0.85)) drop-shadow(0 0 18px ${accent.glow})`
+            : `drop-shadow(0 8px 18px rgba(0,0,0,0.75))`,
       }}
     >
-      {/* Most Popular Pill */}
-      {isPopular && (
-        <div
-          className="absolute -top-3 right-4 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold text-slate-950 shadow-lg"
-          style={{
-            background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
-            boxShadow: "0 0 16px rgba(245, 158, 11, 0.55)",
-          }}
-        >
-          <Star size={10} fill="currentColor" />
-          <span>Most Popular</span>
-        </div>
-      )}
+      {/* Razor-Sharp Concentric Wedge SVG Background & Border */}
+      <svg
+        width={boxW}
+        height={boxH}
+        viewBox={`0 0 ${boxW} ${boxH}`}
+        className="absolute inset-0 pointer-events-none"
+      >
+        <defs>
+          <linearGradient id={gradId} x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor={accent.color} stopOpacity="0.22" />
+            <stop offset="55%" stopColor="#0f0722" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="#070312" stopOpacity="0.98" />
+          </linearGradient>
+        </defs>
+        <path
+          d={wedgePath}
+          fill={`url(#${gradId})`}
+          stroke={hovered || isFront ? accent.color : accent.border}
+          strokeWidth={hovered || isFront ? "2" : "1.5"}
+          strokeLinejoin="round"
+        />
+      </svg>
 
-      {/* Top glow flare */}
+      {/* Card Content positioned inside the wider upper-middle sector */}
       <div
-        className="pointer-events-none absolute top-0 left-5 right-5 h-[1.5px] rounded-full"
+        className="relative z-10 flex flex-col items-center text-center px-6 pt-6"
         style={{
-          background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)`,
+          maxWidth: Math.max(150, boxW * 0.72),
+          margin: "0 auto",
         }}
-      />
+      >
+        {isPopular && (
+          <div
+            className="mb-1.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[9px] font-bold text-slate-950 shadow"
+            style={{
+              background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
+            }}
+          >
+            <Star size={9} fill="currentColor" />
+            <span>Most Popular</span>
+          </div>
+        )}
 
-      <div className="flex flex-col items-center w-full">
         {/* Icon */}
         <div
-          className="w-10 h-10 rounded-xl flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-110 mx-auto"
+          className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center mb-2 transition-transform duration-300 group-hover:scale-110"
           style={{
-            background: `${accent.color}22`,
+            background: `${accent.color}24`,
             border: `1px solid ${accent.color}66`,
-            boxShadow: `0 0 16px ${accent.glow}`,
           }}
         >
           <Icon size={18} style={{ color: accent.color }} />
         </div>
 
         {/* Category Pill */}
-        <div className="mb-2">
-          <span
-            className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
-            style={{
-              background: `${accent.color}24`,
-              color: accent.color,
-              border: `1px solid ${accent.color}50`,
-              fontFamily: "Inter, sans-serif",
-            }}
-          >
-            {tagLabel}
-          </span>
-        </div>
+        <span
+          className="inline-block text-[9px] sm:text-[10px] font-semibold px-2 py-0.5 rounded-full mb-1.5"
+          style={{
+            background: `${accent.color}24`,
+            color: accent.color,
+            border: `1px solid ${accent.color}50`,
+            fontFamily: "Inter, sans-serif",
+          }}
+        >
+          {tagLabel}
+        </span>
 
         {/* Title */}
         <h3
-          className="font-bold text-white mb-1.5 leading-snug text-sm sm:text-[15px]"
+          className="font-bold text-white mb-1 leading-tight text-xs sm:text-[14px] line-clamp-2"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
@@ -177,37 +222,21 @@ function OrbitalServiceCard({
 
         {/* Description */}
         <p
-          className="text-[11px] leading-relaxed mb-2.5 line-clamp-2 w-full break-words"
+          className="text-[10px] sm:text-[11px] leading-snug mb-2.5 line-clamp-2"
           style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
-        {/* Checkmark Bullets */}
-        <ul className="space-y-1 mb-2 w-full text-left max-w-[170px] mx-auto">
-          {bullets.slice(0, 2).map((b: string) => (
-            <li
-              key={b}
-              className="flex items-center gap-1.5 text-[11px] text-slate-100"
-              style={{ fontFamily: "Inter, sans-serif" }}
-            >
-              <CheckCircle2 size={12} style={{ color: accent.color }} className="shrink-0" />
-              <span className="truncate">{b}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Bottom Centered Circular Arrow */}
-      <div className="flex justify-center pt-1.5 w-full">
+        {/* Bottom Arrow */}
         <span
-          className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
+          className="w-7 h-7 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
           style={{
             background: `${accent.color}26`,
             border: `1px solid ${accent.border}`,
           }}
         >
-          <ArrowRight size={14} />
+          <ArrowRight size={13} />
         </span>
       </div>
     </div>
@@ -362,7 +391,10 @@ export function Services() {
   };
 
   const isMobile = boardWidth < 640;
-  const radius = isMobile ? 155 : 225;
+  const rInner = isMobile ? 58 : 84;
+  const rOuter = isMobile ? 235 : 335;
+  const halfAngleDeg = Math.min(34, (180 / count) * 0.78);
+  const pivotY = rOuter + 12;
 
   return (
     <section
@@ -432,14 +464,14 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[540px] sm:h-[740px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-visible"
+          className="relative w-full h-[520px] sm:h-[720px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-visible"
         >
           {/* Subtle Circular Board Track around the Center Logo */}
           <div
             className="pointer-events-none absolute rounded-full"
             style={{
-              width: radius * 2.9,
-              height: radius * 2.9,
+              width: rOuter * 2.08,
+              height: rOuter * 2.08,
               border: `1px solid ${APP_COLORS.borderSubtle}`,
               boxShadow: `0 0 80px ${APP_COLORS.primaryGlow}, inset 0 0 60px rgba(168, 85, 247, 0.14)`,
               background: `radial-gradient(circle at center, rgba(27, 11, 56, 0.55) 0%, rgba(14, 5, 34, 0.25) 55%, transparent 75%)`,
@@ -448,8 +480,8 @@ export function Services() {
           <div
             className="pointer-events-none absolute rounded-full"
             style={{
-              width: radius * 1.45,
-              height: radius * 1.45,
+              width: rInner * 2.04,
+              height: rInner * 2.04,
               border: `1.5px dashed rgba(245, 158, 11, 0.35)`,
             }}
           />
@@ -460,7 +492,7 @@ export function Services() {
             style={{ zIndex: 30 }}
           >
             <div
-              className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full blur-2xl opacity-65"
+              className="absolute w-32 h-32 sm:w-44 sm:h-44 rounded-full blur-2xl opacity-65"
               style={{
                 background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
               }}
@@ -473,11 +505,11 @@ export function Services() {
             />
           </div>
 
-          {/* 360° Radial Fan Cards around the Center Logo (Teen Patti Sketch Layout) */}
+          {/* 360° Concentric Wedge Cards around the Center Logo */}
           {cards.map((service, i) => {
             const angleRad = rotation + i * stepAngle;
             const angleDeg = (angleRad * 180) / Math.PI;
-            const cos = Math.cos(angleRad); // +1 = top center, -1 = bottom
+            const cos = Math.cos(angleRad);
             const isFront = cos > 0.65;
             const zIndex = cos >= 0 ? 25 + Math.round(cos * 10) : 10 + Math.round((cos + 1) * 5);
             const opacity = cos >= -0.2 ? 1 : 0.72;
@@ -487,7 +519,10 @@ export function Services() {
                 key={`${service.title}-${i}`}
                 style={{
                   position: "absolute",
-                  transform: `rotate(${angleDeg}deg) translate3d(0, -${radius}px, 0)`,
+                  top: "50%",
+                  left: "50%",
+                  transformOrigin: `50% ${pivotY}px`,
+                  transform: `translate(-50%, -${pivotY}px) rotate(${angleDeg}deg)`,
                   zIndex,
                   opacity,
                   transition: isDraggingRef.current ? "none" : "opacity 0.15s ease",
@@ -497,6 +532,9 @@ export function Services() {
                   service={service}
                   index={i}
                   isFront={isFront}
+                  rInner={rInner}
+                  rOuter={rOuter}
+                  halfAngleDeg={halfAngleDeg}
                   onSelect={() => {
                     if (dragDistanceRef.current < 8) {
                       navigate(`/service/${toSlug(service.title)}`);
