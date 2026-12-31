@@ -1,22 +1,19 @@
-import { useEffect, useState } from "react";
-import { motion } from "motion/react";
-import {  Play, Smartphone, Globe, Brain, Pen, Flame, Zap, Cloud, Container } from "lucide-react";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { useEffect, useRef, useState } from "react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { Play, ArrowRight } from "lucide-react";
 import logoImg from "../../imports/logo_round.jpg";
-import heroBgImg from "../../imports/hero_bg_new.png";
 import apiClient from "../../api/client";
 import { APP_COLORS } from "../../core/appColor";
 
 const techIcons = [
-  { name: "Flutter", color: "#54c5f8" },
-  { name: "React", color: "#61dafb" },
-  { name: "Python", color: "#ffd43b" },
-  { name: "Figma", color: "#f24e1e" },
-  { name: "Firebase", color: "#ffca28" },
-  { name: "Next.js", color: "#e8f4ff" },
-  { name: "FastAPI", color: "#009688" },
+  { name: "Flutter", iconUrl: "https://cdn.simpleicons.org/flutter/38bdf8", color: "#38bdf8" },
+  { name: "React", iconUrl: "https://cdn.simpleicons.org/react/61dafb", color: "#61dafb" },
+  { name: "Python", iconUrl: "https://cdn.simpleicons.org/python/ffd43b", color: "#ffd43b" },
+  { name: "Figma", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", color: "#f472b6" },
+  { name: "Firebase", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", color: "#fbbf24" },
+  { name: "Next.js", iconUrl: "https://cdn.simpleicons.org/nextdotjs/ffffff", color: "#e8f4ff" },
+  { name: "FastAPI", iconUrl: "https://cdn.simpleicons.org/fastapi/2dd4bf", color: "#2dd4bf" },
 ];
-
 
 export function Hero() {
   const [heroData, setHeroData] = useState<any>(null);
@@ -24,10 +21,25 @@ export function Hero() {
   const [displayed, setDisplayed] = useState("");
   const [deleting, setDeleting] = useState(false);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const pointerRef = useRef({ x: 0.5, y: 0.5, active: false });
+
+  // Smooth spring motion values for cursor parallax & aura
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
+
+  const cardRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const cardRotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const auraX = useTransform(smoothX, [-0.5, 0.5], ["-25%", "25%"]);
+  const auraY = useTransform(smoothY, [-0.5, 0.5], ["-25%", "25%"]);
+
   useEffect(() => {
     const fetchHeroData = async () => {
       try {
-        const response = await apiClient.get('/hero');
+        const response = await apiClient.get("/hero");
         setHeroData(response.data);
       } catch (error) {
         console.error("Failed to fetch hero data:", error);
@@ -36,7 +48,10 @@ export function Hero() {
     fetchHeroData();
   }, []);
 
-  const typewriterWords = (heroData?.titles?.length > 0) ? heroData.titles.map((t: string) => t.replace(/^We Build /i, '')) : ["Digital Products", "Mobile Apps", "Web Platforms", "AI Solutions"];
+  const typewriterWords =
+    heroData?.titles?.length > 0
+      ? heroData.titles.map((t: string) => t.replace(/^We Build /i, ""))
+      : ["Mobile Apps", "Digital Products", "Web Platforms", "AI Solutions"];
 
   useEffect(() => {
     const word = typewriterWords[wordIndex];
@@ -56,6 +71,167 @@ export function Hero() {
     return () => clearTimeout(timeout);
   }, [displayed, deleting, wordIndex, typewriterWords]);
 
+  // Interactive animated waves + ember particles canvas reacting to cursor
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let animId = 0;
+    let width = 0;
+    let height = 0;
+
+    const particles = Array.from({ length: 48 }, () => ({
+      x: Math.random(),
+      y: Math.random(),
+      vx: (Math.random() - 0.5) * 0.00045,
+      vy: -0.00025 - Math.random() * 0.0005,
+      size: 1.2 + Math.random() * 2.4,
+      hue: Math.random() > 0.45 ? "amber" : "magenta",
+      alpha: 0.35 + Math.random() * 0.55,
+    }));
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width;
+      height = rect.height;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    let t = 0;
+    const draw = () => {
+      t += 0.014;
+      ctx.clearRect(0, 0, width, height);
+
+      const px = (pointerRef.current.x - 0.5) * 45;
+      const py = (pointerRef.current.y - 0.5) * 35;
+
+      // Left / bottom-left flowing purple-magenta wave ribbons
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath();
+        const baseY = height * (0.78 + layer * 0.07);
+        ctx.moveTo(0, height);
+        for (let x = 0; x <= width * 0.72; x += 24) {
+          const norm = x / (width * 0.72);
+          const wave =
+            Math.sin(norm * 4.5 + t * (1.1 + layer * 0.25) + layer) * (24 + layer * 10) +
+            Math.cos(norm * 2.5 - t * 0.7) * 14;
+          const y = baseY - (1 - norm) * height * 0.22 + wave + py * 0.35;
+          ctx.lineTo(x + px * 0.25, y);
+        }
+        ctx.lineTo(width * 0.72, height);
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(0, baseY - 120, width * 0.65, height);
+        grad.addColorStop(0, `rgba(147, 51, 234, ${0.28 - layer * 0.06})`);
+        grad.addColorStop(0.55, `rgba(236, 72, 153, ${0.22 - layer * 0.05})`);
+        grad.addColorStop(1, "rgba(7, 3, 18, 0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Bottom-right / right flowing fiery orange-gold wave ribbons
+      for (let layer = 0; layer < 3; layer++) {
+        ctx.beginPath();
+        const startX = width * 0.3;
+        ctx.moveTo(width, height);
+        ctx.lineTo(startX, height);
+        for (let x = startX; x <= width; x += 24) {
+          const norm = (x - startX) / (width - startX);
+          const wave =
+            Math.sin(norm * 5 - t * (1.2 + layer * 0.2) + layer) * (22 + layer * 9) +
+            Math.cos(norm * 3 + t * 0.8) * 12;
+          const y = height * (0.94 - norm * 0.32) + wave - py * 0.35;
+          ctx.lineTo(x - px * 0.25, y);
+        }
+        ctx.closePath();
+
+        const grad = ctx.createLinearGradient(startX, height, width, height * 0.55);
+        grad.addColorStop(0, "rgba(7, 3, 18, 0)");
+        grad.addColorStop(0.5, `rgba(236, 72, 153, ${0.18 - layer * 0.04})`);
+        grad.addColorStop(1, `rgba(245, 158, 11, ${0.32 - layer * 0.07})`);
+        ctx.fillStyle = grad;
+        ctx.fill();
+      }
+
+      // Glowing ember / star particles with cursor interaction
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -0.05) {
+          p.y = 1.05;
+          p.x = Math.random();
+        }
+        if (p.x < -0.05) p.x = 1.05;
+        if (p.x > 1.05) p.x = -0.05;
+
+        const sx = p.x * width;
+        const sy = p.y * height;
+
+        // Subtle cursor attraction / glow boost
+        const mx = pointerRef.current.x * width;
+        const my = pointerRef.current.y * height;
+        const dx = mx - sx;
+        const dy = my - sy;
+        const dist = Math.hypot(dx, dy);
+        let drawX = sx;
+        let drawY = sy;
+        let radius = p.size;
+        let alpha = p.alpha;
+
+        if (pointerRef.current.active && dist < 180) {
+          const factor = (1 - dist / 180) * 14;
+          drawX += (dx / (dist || 1)) * factor;
+          drawY += (dy / (dist || 1)) * factor;
+          radius += (1 - dist / 180) * 1.4;
+          alpha = Math.min(1, alpha + 0.35);
+        }
+
+        ctx.beginPath();
+        ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
+        ctx.fillStyle =
+          p.hue === "amber"
+            ? `rgba(251, 191, 36, ${alpha})`
+            : `rgba(236, 72, 153, ${alpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.hue === "amber" ? "#f59e0b" : "#ec4899";
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+
+      animId = requestAnimationFrame(draw);
+    };
+
+    animId = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = sectionRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const nx = (e.clientX - rect.left) / rect.width;
+    const ny = (e.clientY - rect.top) / rect.height;
+    pointerRef.current = { x: nx, y: ny, active: true };
+    mouseX.set(nx - 0.5);
+    mouseY.set(ny - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    pointerRef.current.active = false;
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
@@ -63,284 +239,209 @@ export function Hero() {
 
   return (
     <section
+      ref={sectionRef}
       id="home"
-      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden bg-black border-b border-gray-700/70"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden border-b border-white/10"
+      style={{ backgroundColor: APP_COLORS.bgBase }}
     >
-      {/* Background Video */}
-      <video
-        src={`${import.meta.env.BASE_URL}herovideo.mp4`}
-        poster={heroBgImg}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 z-0 w-full h-full object-cover opacity-100"
+      {/* Interactive Animated Canvas Background */}
+      <canvas
+        ref={canvasRef}
+        className="pointer-events-none absolute inset-0 z-0 w-full h-full"
       />
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 z-0 bg-[#020617]/75" />
 
-      {/* Top-Right Animated Gradient Bubbles */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <motion.div
-          animate={{
-            x: [0, -28, 16, 0],
-            y: [0, 24, -14, 0],
-            scale: [1, 1.12, 0.96, 1],
-          }}
-          transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute -top-24 -right-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full blur-3xl opacity-55"
+      {/* Cursor-Reactive Soft Ambient Spotlight */}
+      <motion.div
+        className="pointer-events-none absolute inset-0 z-0 opacity-65"
+        style={{ x: auraX, y: auraY }}
+      >
+        <div
+          className="absolute top-1/4 left-1/3 w-[520px] h-[520px] rounded-full blur-[130px]"
           style={{
-            background:
-              `radial-gradient(circle at 35% 35%, ${APP_COLORS.primary}88, ${APP_COLORS.secondary}55 50%, rgba(99, 102, 241, 0) 78%)`,
+            background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.secondaryGlow} 45%, transparent 75%)`,
           }}
         />
-        <motion.div
-          animate={{
-            x: [0, 22, -18, 0],
-            y: [0, -20, 18, 0],
-            scale: [1, 0.92, 1.08, 1],
-          }}
-          transition={{ duration: 8.5, repeat: Infinity, ease: "easeInOut", delay: 0.6 }}
-          className="absolute top-10 right-8 sm:top-14 sm:right-20 w-40 h-40 sm:w-56 sm:h-56 rounded-full blur-xl opacity-65"
-          style={{
-            background:
-              `radial-gradient(circle at 30% 30%, ${APP_COLORS.secondary}70, ${APP_COLORS.primary}40 60%, transparent 80%)`,
-            border: `1px solid ${APP_COLORS.borderSubtle}`,
-          }}
-        />
-        <motion.div
-          animate={{
-            x: [0, -16, 14, 0],
-            y: [0, 18, -12, 0],
-            scale: [1, 1.15, 0.95, 1],
-          }}
-          transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 1.2 }}
-          className="absolute top-36 right-28 sm:top-44 sm:right-56 w-20 h-20 sm:w-28 sm:h-28 rounded-full blur-md opacity-70"
-          style={{
-            background:
-              `radial-gradient(circle at 35% 35%, ${APP_COLORS.tertiary}75, ${APP_COLORS.secondary}35 65%, transparent 85%)`,
-            border: `1px solid ${APP_COLORS.borderGlow}`,
-          }}
-        />
-      </div>
+      </motion.div>
 
-      <div className="max-w-7xl mx-auto px-6 pt-20 sm:pt-24 pb-8 md:pb-12 w-full relative z-10">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-
-          {/* Left: Text */}
+      <div className="max-w-7xl mx-auto px-6 pt-24 sm:pt-28 pb-14 md:pb-16 w-full relative z-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Left: Text & Tech Stack */}
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            className="lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs mb-4 sm:mb-6" style={{ background: "var(--primary-accent-glow)", border: "1px solid var(--primary-accent)", color: "#fff", fontFamily: "JetBrains Mono, monospace", backdropFilter: "blur(8px)" }}>
-              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "var(--primary-accent)" }} />
-              {heroData?.badge || "Software Solutions"}
+            <div
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs mb-5"
+              style={{
+                background: APP_COLORS.surfaceCard,
+                border: `1px solid ${APP_COLORS.borderSubtle}`,
+                color: APP_COLORS.textSecondary,
+                fontFamily: "Inter, sans-serif",
+                backdropFilter: "blur(10px)",
+              }}
+            >
+              <span
+                className="w-2 h-2 rounded-full animate-pulse"
+                style={{ background: APP_COLORS.primary }}
+              />
+              <span>{heroData?.badge || "Software Solutions"}</span>
             </div>
 
-            <h1 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2.35rem, 5.2vw, 4.75rem)", lineHeight: 1.08, color: "#e8f4ff" }}>
+            <h1
+              style={{
+                fontFamily: "Inter, sans-serif",
+                fontWeight: 800,
+                fontSize: "clamp(2.35rem, 5.2vw, 4.4rem)",
+                lineHeight: 1.06,
+                letterSpacing: "-0.025em",
+                color: APP_COLORS.textPrimary,
+              }}
+            >
               {heroData?.title || "We Build"}
               <br />
-              <span style={{ background: "var(--primary-gradient)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              <span
+                style={{
+                  background: APP_COLORS.textGradient,
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
                 {displayed}
-                <span className="animate-pulse" style={{ WebkitTextFillColor: "var(--primary-accent)" }}>|</span>
+                <span
+                  className="animate-pulse"
+                  style={{ WebkitTextFillColor: APP_COLORS.secondary }}
+                >
+                  |
+                </span>
               </span>
-              <br />{heroData?.subtitle || "That Matter"}
+              <br />
+              {heroData?.subtitle || "That Matters!"}
             </h1>
 
-            <p className="mt-3.5 sm:mt-6 text-[13px] sm:text-[15px] leading-relaxed max-w-lg" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
-              {heroData?.description || "From idea to launch — we craft high-performance apps, platforms, and AI systems that drive real business impact."}
+            <p
+              className="mt-4 sm:mt-6 text-sm sm:text-base leading-relaxed max-w-lg"
+              style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
+            >
+              {heroData?.description ||
+                "From idea to launch — we craft high-performance apps, platforms, and AI systems that drive real business impact."}
             </p>
 
-            <div className="flex flex-wrap gap-3 sm:gap-4 mt-5 sm:mt-8">
+            {/* CTA Buttons */}
+            <div className="flex flex-wrap gap-3.5 sm:gap-4 mt-6 sm:mt-8">
               <button
                 onClick={() => scrollTo(heroData?.primaryButtonLink || "work")}
-                className="px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 hover:opacity-90 active:scale-95"
-                style={{ background: "var(--primary-gradient)", color: "#fff", fontFamily: "Inter, sans-serif" }}
+                className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:scale-105 active:scale-95"
+                style={{
+                  background: APP_COLORS.primaryGradient,
+                  boxShadow: `0 10px 28px ${APP_COLORS.primaryGlow}`,
+                  fontFamily: "Inter, sans-serif",
+                }}
               >
-                {heroData?.primaryButtonText || "View Our Work"}
+                <span>{heroData?.primaryButtonText || "View Our Work"}</span>
+                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
               </button>
+
               <button
                 onClick={() => scrollTo(heroData?.secondaryButtonLink || "contact")}
-                className="flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 hover:bg-white/5"
-                style={{ border: "1px solid var(--primary-accent)", color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", backdropFilter: "blur(8px)" }}
+                className="flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:bg-white/10"
+                style={{
+                  background: APP_COLORS.surfaceCard,
+                  border: `1px solid ${APP_COLORS.borderSubtle}`,
+                  fontFamily: "Inter, sans-serif",
+                  backdropFilter: "blur(8px)",
+                }}
               >
-                <Play size={13} fill="currentColor" /> {heroData?.secondaryButtonText || "Talk to Us"}
+                <Play size={13} fill="currentColor" />
+                <span>{heroData?.secondaryButtonText || "Talk to Us"}</span>
               </button>
             </div>
 
-            <div className="mt-6 sm:mt-12">
-              {/* <p className="text-xs mb-3" style={{ color: "#7aa8cc", fontFamily: "JetBrains Mono, monospace" }}>// tech we use</p> */}
-              <div className="flex flex-wrap gap-2 sm:gap-3">
-                {techIcons.map((t) => (
-                  <span
-                    key={t.name}
-                    className="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg text-[11px] sm:text-xs transition-all duration-200 hover:scale-105"
-                    style={{ background: "var(--primary-accent)", border: "1px solid var(--primary-accent)", color: "#fff", fontFamily: "JetBrains Mono, monospace", backdropFilter: "blur(6px)" }}
-                  >
-                    {t.name}
-                  </span>
-                ))}
-              </div>
-            </div>   {/* Tech stack */}
-
+            {/* Tech Stack Pills */}
+            <div className="mt-8 sm:mt-11 flex flex-wrap gap-2.5">
+              {techIcons.map((t) => (
+                <div
+                  key={t.name}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium text-white transition-all duration-200 hover:-translate-y-0.5"
+                  style={{
+                    background: APP_COLORS.surfaceCard,
+                    border: `1px solid ${APP_COLORS.borderSubtle}`,
+                    boxShadow: "0 4px 16px rgba(0,0,0,0.35)",
+                    fontFamily: "Inter, sans-serif",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <img src={t.iconUrl} alt={t.name} className="w-4 h-4 object-contain" />
+                  <span>{t.name}</span>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
-          {/* Right: Logo orbital */}
+          {/* Right: 3D Skewed Layered Jronix Emblem Card (reacts to cursor) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.85 }}
+            initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.3, ease: "easeOut" }}
-            className="hidden lg:flex justify-center items-center"
+            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+            className="hidden lg:flex lg:col-span-5 justify-center items-center"
+            style={{ perspective: "1100px" }}
           >
-            <div className="relative w-[440px] h-[440px] flex items-center justify-center">
-              <motion.div className="absolute inset-0 rounded-full" style={{ border: "2px dashed var(--primary-accent)" }} animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 24, ease: "linear" }} />
-              <motion.div className="absolute inset-12 rounded-full" style={{ border: "2px solid var(--primary-accent)" }} animate={{ rotate: -360 }} transition={{ repeat: Infinity, duration: 16, ease: "linear" }} />
-              <motion.div className="absolute inset-20 rounded-full" style={{ border: "2px dashed rgba(0,212,255,0.25)" }} animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 10, ease: "linear" }} />
+            <motion.div
+              style={{
+                rotateX: cardRotateX,
+                rotateY: cardRotateY,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative w-[360px] h-[360px] flex items-center justify-center"
+            >
+              {/* Back Skewed Layer */}
+              <div
+                className="absolute w-72 h-72 rounded-3xl -translate-x-10 translate-y-4 -skew-x-12 opacity-55"
+                style={{
+                  background: APP_COLORS.surfaceCardAlt,
+                  border: `1px solid ${APP_COLORS.borderSubtle}`,
+                  boxShadow: `0 0 36px ${APP_COLORS.primaryGlow}`,
+                }}
+              />
 
-              <motion.div
-                className="relative z-10 rounded-full overflow-hidden"
-                style={{ width: 180, height: 180, border: "2px solid var(--primary-accent)", backdropFilter: "blur(20px)", background: "rgba(1,5,21,0.5)" }}
-                animate={{ boxShadow: ["0 0 40px var(--primary-accent)", "0 0 80px rgba(0,212,255,0.35)", "0 0 40px var(--primary-accent)"] }}
-                transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+              {/* Right Offset Skewed Layer */}
+              <div
+                className="absolute w-72 h-72 rounded-3xl translate-x-10 translate-y-8 -skew-x-12 opacity-65"
+                style={{
+                  background: APP_COLORS.surfaceCardAlt,
+                  border: `1px solid ${APP_COLORS.tertiary}88`,
+                  boxShadow: `0 0 36px ${APP_COLORS.tertiaryGlow}`,
+                }}
+              />
+
+              {/* Main Front Glowing Skewed Card */}
+              <div
+                className="relative z-10 w-80 h-80 rounded-3xl -skew-x-12 p-[2px] flex items-center justify-center"
+                style={{
+                  background: APP_COLORS.primaryGradient,
+                  boxShadow: `0 24px 70px rgba(0,0,0,0.75), 0 0 50px ${APP_COLORS.primaryGlow}, 0 0 40px ${APP_COLORS.tertiaryGlow}`,
+                }}
               >
-                <ImageWithFallback src={logoImg} alt="Jronix Software Solutions" className="w-full h-full object-contain" />
-              </motion.div>
-
-              {/* Outer orbit — clockwise, text always upright */}
-              {[
-                { label: "Flutter", color: "#54c5f8", Icon: Smartphone },
-                { label: "React", color: "#61dafb", Icon: Globe },
-                { label: "Python", color: "#ffd43b", Icon: Brain },
-                { label: "Figma", color: "#f24e1e", Icon: Pen },
-                { label: "Firebase", color: "#ffca28", Icon: Flame },
-              ].map((tech, i, arr) => {
-                const startDeg = (i / arr.length) * 360;
-                const STEPS = 72;
-                const duration = 80;
-                const cx = 220, cy = 220, r = 205;
-                const xs = Array.from({ length: STEPS + 1 }, (_, s) => {
-                  const deg = startDeg + (s / STEPS) * 360;
-                  return cx + r * Math.cos((deg * Math.PI) / 180);
-                });
-                const ys = Array.from({ length: STEPS + 1 }, (_, s) => {
-                  const deg = startDeg + (s / STEPS) * 360;
-                  return cy + r * Math.sin((deg * Math.PI) / 180);
-                });
-                return (
-                  <motion.div
-                    key={tech.label}
-                    className="absolute"
-                    style={{ left: 0, top: 0 }}
-                    animate={{ x: xs, y: ys }}
-                    transition={{ repeat: Infinity, duration, ease: "linear" }}
-                  >
-                    <div
-                      className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs"
-                      style={{
-                        transform: "translate(-50%, -50%)",
-                        background: `${tech.color}30`,
-                        border: `1.5px solid ${tech.color}cc`,
-                        color: tech.color,
-                        fontFamily: "JetBrains Mono, monospace",
-                        whiteSpace: "nowrap",
-                        fontWeight: 700,
-                        boxShadow: `0 0 14px ${tech.color}70, inset 0 0 8px ${tech.color}15`,
-                        backdropFilter: "blur(8px)",
-                        textShadow: `0 0 8px ${tech.color}90`,
-                      }}
-                    >
-                      <tech.Icon size={11} />
-                      {tech.label}
-                    </div>
-                  </motion.div>
-                );
-              })}
-
-              {/* Inner orbit — counter-clockwise, text always upright */}
-              {[
-                { label: "Next.js", color: "#e8f4ff", Icon: Zap },
-                { label: "FastAPI", color: "#009688", Icon: Zap },
-                { label: "AWS", color: "#ff9900", Icon: Cloud },
-                { label: "Docker", color: "#2496ed", Icon: Container },
-              ].map((tech, i, arr) => {
-                const startDeg = (i / arr.length) * 360 + 45;
-                const STEPS = 72;
-                const duration = 60;
-                const cx = 220, cy = 220, r = 145;
-                const xs = Array.from({ length: STEPS + 1 }, (_, s) => {
-                  const deg = startDeg - (s / STEPS) * 360; // counter-clockwise
-                  return cx + r * Math.cos((deg * Math.PI) / 180);
-                });
-                const ys = Array.from({ length: STEPS + 1 }, (_, s) => {
-                  const deg = startDeg - (s / STEPS) * 360;
-                  return cy + r * Math.sin((deg * Math.PI) / 180);
-                });
-                return (
-                  <motion.div
-                    key={tech.label}
-                    className="absolute"
-                    style={{ left: 0, top: 0 }}
-                    animate={{ x: xs, y: ys }}
-                    transition={{ repeat: Infinity, duration, ease: "linear" }}
-                  >
-                    <div
-                      className="flex items-center gap-1 px-2 py-1 rounded-full"
-                      style={{
-                        transform: "translate(-50%, -50%)",
-                        background: `${tech.color}28`,
-                        border: `1.5px solid ${tech.color}bb`,
-                        color: tech.color,
-                        fontFamily: "JetBrains Mono, monospace",
-                        whiteSpace: "nowrap",
-                        fontSize: "10px",
-                        fontWeight: 700,
-                        boxShadow: `0 0 12px ${tech.color}65, inset 0 0 6px ${tech.color}12`,
-                        backdropFilter: "blur(8px)",
-                        textShadow: `0 0 6px ${tech.color}80`,
-                      }}
-                    >
-                      <tech.Icon size={10} />
-                      {tech.label}
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+                <div
+                  className="w-full h-full rounded-[22px] flex items-center justify-center overflow-hidden p-5"
+                  style={{
+                    background: "radial-gradient(circle at 50% 45%, rgba(28, 12, 54, 0.96) 0%, rgba(8, 4, 18, 0.98) 80%)",
+                  }}
+                >
+                  <img
+                    src={logoImg}
+                    alt="Jronix Emblem"
+                    className="w-60 h-60 object-contain skew-x-12 mix-blend-screen scale-110"
+                  />
+                </div>
+              </div>
+            </motion.div>
           </motion.div>
         </div>
       </div>
-
-      {/* Scroll indicator */}
-      <motion.div 
-        className="hidden sm:flex absolute bottom-8 md:bottom-10 left-1/2 -translate-x-1/2 flex-col items-center z-10"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 1 }}
-      >
-        <button
-          onClick={() => scrollTo("services")}
-          className="group flex flex-col items-center gap-3 focus:outline-none"
-        >
-          <div 
-            className="w-[22px] h-[36px] rounded-full flex justify-center p-1 transition-all duration-300 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]"
-            style={{ border: "2px solid rgba(122,168,204,0.3)", backgroundColor: "rgba(5,12,26,0.5)", backdropFilter: "blur(4px)" }}
-          >
-            <motion.div 
-              className="w-1 h-1.5 rounded-full"
-              style={{ background: "var(--primary-accent)" }}
-              animate={{ y: [0, 14, 0], opacity: [1, 0.2, 1] }}
-              transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-            />
-          </div>
-          <span 
-            className="text-[9px] font-bold uppercase tracking-[0.3em] transition-colors duration-300 group-hover:text-white" 
-            style={{ color: "#5a8aaa", fontFamily: "Inter, sans-serif" }}
-          >
-            Scroll
-          </span>
-        </button>
-      </motion.div>
     </section>
   );
 }
