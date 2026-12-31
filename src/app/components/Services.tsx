@@ -105,15 +105,15 @@ function OrbitalServiceCard({
       onClick={onSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-4 sm:p-5 select-none transition-shadow duration-300 w-[215px] sm:w-[248px]"
+      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-3.5 sm:p-4 select-none transition-shadow duration-300 w-[185px] sm:w-[220px]"
       style={{
         background: accent.bg,
         border: `1.5px solid ${hovered || isFront ? accent.color : accent.border}`,
         boxShadow:
           hovered || isFront
-            ? `0 20px 50px rgba(0,0,0,0.85), 0 0 28px ${accent.glow}`
-            : `0 12px 30px rgba(0,0,0,0.75)`,
-        minHeight: 300,
+            ? `0 20px 50px rgba(0,0,0,0.9), 0 0 28px ${accent.glow}`
+            : `0 12px 28px rgba(0,0,0,0.8)`,
+        minHeight: 235,
         WebkitFontSmoothing: "antialiased",
       }}
     >
@@ -142,18 +142,18 @@ function OrbitalServiceCard({
       <div className="flex flex-col items-center w-full">
         {/* Icon */}
         <div
-          className="w-11 h-11 rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110 mx-auto"
+          className="w-10 h-10 rounded-xl flex items-center justify-center mb-2.5 transition-transform duration-300 group-hover:scale-110 mx-auto"
           style={{
             background: `${accent.color}22`,
             border: `1px solid ${accent.color}66`,
             boxShadow: `0 0 16px ${accent.glow}`,
           }}
         >
-          <Icon size={20} style={{ color: accent.color }} />
+          <Icon size={18} style={{ color: accent.color }} />
         </div>
 
         {/* Category Pill */}
-        <div className="mb-2.5">
+        <div className="mb-2">
           <span
             className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
             style={{
@@ -169,7 +169,7 @@ function OrbitalServiceCard({
 
         {/* Title */}
         <h3
-          className="font-bold text-white mb-1.5 leading-snug text-[15px] sm:text-base"
+          className="font-bold text-white mb-1.5 leading-snug text-sm sm:text-[15px]"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
@@ -177,21 +177,21 @@ function OrbitalServiceCard({
 
         {/* Description */}
         <p
-          className="text-xs leading-relaxed mb-3.5 line-clamp-2 w-full break-words"
+          className="text-[11px] leading-relaxed mb-2.5 line-clamp-2 w-full break-words"
           style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
         {/* Checkmark Bullets */}
-        <ul className="space-y-1.5 mb-3 w-full text-left max-w-[185px] mx-auto">
-          {bullets.map((b: string) => (
+        <ul className="space-y-1 mb-2 w-full text-left max-w-[170px] mx-auto">
+          {bullets.slice(0, 2).map((b: string) => (
             <li
               key={b}
-              className="flex items-center gap-2 text-xs text-slate-100"
+              className="flex items-center gap-1.5 text-[11px] text-slate-100"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
-              <CheckCircle2 size={13} style={{ color: accent.color }} className="shrink-0" />
+              <CheckCircle2 size={12} style={{ color: accent.color }} className="shrink-0" />
               <span className="truncate">{b}</span>
             </li>
           ))}
@@ -364,8 +364,8 @@ export function Services() {
   const isMobile = boardWidth < 640;
   const radiusX = isMobile
     ? Math.max(115, boardWidth * 0.34)
-    : Math.min(430, boardWidth * 0.36);
-  const radiusY = isMobile ? 85 : 135;
+    : Math.min(430, boardWidth * 0.37);
+  const radiusY = isMobile ? 165 : 210;
 
   return (
     <section
@@ -435,35 +435,44 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[540px] sm:h-[630px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
+          className="relative w-full h-[610px] sm:h-[710px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
         >
-          {/* Orbital Board Rings */}
+          {/* Teen Patti Style Circular/Oval Board */}
           <div
-            className="pointer-events-none absolute rounded-full"
+            className="pointer-events-none absolute rounded-[999px]"
             style={{
-              width: radiusX * 2.05,
+              width: radiusX * 2.15,
               height: radiusY * 2.15,
-              border: `1px solid ${APP_COLORS.borderSubtle}`,
-              boxShadow: `0 0 60px ${APP_COLORS.primaryGlow}, inset 0 0 50px ${APP_COLORS.secondaryGlow}`,
-              background: `radial-gradient(ellipse at center, rgba(168, 85, 247, 0.08) 0%, rgba(7, 3, 18, 0.2) 65%, transparent 100%)`,
+              border: `2px solid ${APP_COLORS.borderGlow}`,
+              boxShadow: `0 0 80px ${APP_COLORS.primaryGlow}, inset 0 0 70px rgba(168, 85, 247, 0.22)`,
+              background: `radial-gradient(ellipse at center, #1b0b38 0%, #0e0522 62%, #070312 100%)`,
+            }}
+          />
+          <div
+            className="pointer-events-none absolute rounded-[999px]"
+            style={{
+              width: radiusX * 1.85,
+              height: radiusY * 1.85,
+              border: `1.5px solid rgba(245, 158, 11, 0.38)`,
             }}
           />
           <div
             className="pointer-events-none absolute rounded-full"
             style={{
-              width: radiusX * 1.45,
-              height: radiusY * 1.5,
-              border: `1px dashed rgba(245, 158, 11, 0.28)`,
+              width: isMobile ? 132 : 176,
+              height: isMobile ? 132 : 176,
+              border: `1.5px dashed rgba(236, 72, 153, 0.45)`,
+              boxShadow: `0 0 40px ${APP_COLORS.secondaryGlow}`,
             }}
           />
 
-          {/* Center Jronix Logo Hub */}
+          {/* Center Jronix Logo Hub (always clear at center of board) */}
           <div
             className="pointer-events-none absolute flex items-center justify-center"
-            style={{ zIndex: 20 }}
+            style={{ zIndex: 25 }}
           >
             <div
-              className="absolute w-40 h-40 sm:w-52 sm:h-52 rounded-full blur-2xl opacity-55"
+              className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full blur-2xl opacity-65"
               style={{
                 background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
               }}
@@ -472,7 +481,7 @@ export function Services() {
               src={logoImg}
               alt="Jronix Center Core"
               draggable={false}
-              className="relative w-28 h-28 sm:w-40 sm:h-40 rounded-full object-contain mix-blend-screen"
+              className="relative w-24 h-24 sm:w-32 sm:h-32 rounded-full object-contain mix-blend-screen"
             />
           </div>
 
@@ -486,7 +495,7 @@ export function Services() {
             const y = Math.round(cos * radiusY);
             const isFront = cos > 0.55;
             const zIndex = cos >= 0 ? 30 + Math.round(cos * 15) : 10 + Math.round((cos + 1) * 5);
-            const opacity = cos >= 0 ? 1 : 0.62 + (cos + 1) * 0.38;
+            const opacity = cos >= 0 ? 1 : 0.85 + (cos + 1) * 0.15;
 
             return (
               <div
