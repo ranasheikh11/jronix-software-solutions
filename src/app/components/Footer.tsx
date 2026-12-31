@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/logo_round.jpg";
+import logoImg from "../../imports/logo_header_footer.jpg";
 import footerBg from "../../imports/footer_bg.png";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
@@ -88,15 +88,12 @@ export function Footer() {
           
           {/* Brand Column (Span 4) */}
           <div className="lg:col-span-4 flex flex-col">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="relative">
-                <ImageWithFallback src={logoImg} alt="Jronix logo" className="w-14 h-14 object-cover rounded-full relative z-10" style={{ border: `1.5px solid ${APP_COLORS.borderGlow}` }} />
-                <div className="absolute inset-0 opacity-45 blur-md rounded-full -z-10" style={{ background: APP_COLORS.primaryGradient }} />
-              </div>
-              <div>
-                <span className="block font-bold text-2xl leading-none" style={{ fontFamily: "Rajdhani, sans-serif", color: APP_COLORS.textPrimary }}>Jronix</span>
-                <span className="block text-[10px] tracking-widest font-semibold uppercase mt-0.5" style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}>Software Solutions</span>
-              </div>
+            <div className="flex items-center mb-6">
+              <ImageWithFallback
+                src={logoImg}
+                alt="Jronix Software Solutions logo"
+                className="h-14 sm:h-16 w-auto object-contain mix-blend-screen"
+              />
             </div>
             
             <p className="text-sm leading-relaxed mb-8 max-w-sm" style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}>

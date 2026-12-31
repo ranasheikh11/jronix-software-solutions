@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/logo_horizontal.png";
+import logoImg from "../../imports/logo_header_footer.jpg";
 import { useJobs } from "../hooks/useJobs";
 import { APP_COLORS } from "../../core/appColor";
 
@@ -231,7 +231,7 @@ export function Navbar() {
           <ImageWithFallback
             src={logoImg}
             alt="Jronix Software Solutions logo"
-            className="h-10 sm:h-12 w-auto object-contain"
+            className="h-10 sm:h-12 w-auto object-contain mix-blend-screen"
           />
         </div>
 
