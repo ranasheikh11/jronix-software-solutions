@@ -355,20 +355,18 @@ export function Hero() {
 
                   {/* Tying Ring on the BACKSIDE of the Logo */}
                   <div
-                    className="w-7 h-7 rounded-full -mb-4 relative z-0"
+                    className="w-8 h-8 rounded-full -mb-3.5 relative z-0"
                     style={{
-                      border: "3px solid transparent",
-                      backgroundImage: `linear-gradient(${APP_COLORS.bgBase}, ${APP_COLORS.bgBase}), linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #b45309 100%)`,
-                      backgroundOrigin: "border-box",
-                      backgroundClip: "padding-box, border-box",
-                      boxShadow: `0 4px 12px rgba(0,0,0,0.75), 0 0 12px ${APP_COLORS.tertiaryGlow}`,
+                      border: `3.5px solid ${APP_COLORS.highlight}`,
+                      boxShadow: `0 0 14px ${APP_COLORS.tertiaryGlow}, inset 0 0 6px rgba(255,255,255,0.45)`,
+                      background: "transparent",
                     }}
                   />
 
                   {/* Logo Only (in front of ring, opaque inner disc hides ring backside) */}
                   <div className="relative z-10 flex items-center justify-center">
                     <div
-                      className="absolute w-[88%] h-[88%] rounded-full"
+                      className="absolute w-[92%] h-[92%] rounded-full"
                       style={{ backgroundColor: APP_COLORS.bgBase }}
                     />
                     <img
