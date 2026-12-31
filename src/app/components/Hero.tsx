@@ -269,8 +269,8 @@ export function Hero() {
 
       {/* Hanging Jronix Logo from center of "Get a Quote" Button */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
-        <div className="max-w-7xl mx-auto px-6 relative h-full">
-          {/* Exact horizontal center of the "Get a Quote" button (~105px from right edge of max-w-7xl) */}
+        <div className="max-w-[1520px] mx-auto px-6 relative h-full">
+          {/* Exact horizontal center of the "Get a Quote" button (~105px from right edge of max-w-[1520px]) */}
           <div className="absolute top-[74px] right-[105px] translate-x-1/2">
             <motion.div
               initial={{ opacity: 0, y: -30 }}
@@ -371,7 +371,7 @@ export function Hero() {
                     />
                     <img
                       src={logoImg}
-                      alt="Jronix Emblem — Pull down for a Quote"
+                      alt="Jronix Emblem â€” Pull down for a Quote"
                       draggable={false}
                       className="relative z-10 w-60 h-60 xl:w-68 xl:h-68 rounded-full object-contain mix-blend-screen select-none pointer-events-none"
                       style={{
@@ -389,7 +389,7 @@ export function Hero() {
                       fontFamily: "Inter, sans-serif",
                     }}
                   >
-                    Pull down for Quote ↓
+                    Pull down for Quote â†“
                   </span>
                 </motion.div>
               </motion.div>
@@ -398,7 +398,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 pt-24 sm:pt-28 pb-14 md:pb-16 w-full relative z-10">
+      <div className="max-w-[1520px] mx-auto px-6 pt-24 sm:pt-28 pb-14 md:pb-16 w-full relative z-10">
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left: Text & Tech Stack */}
           <motion.div
@@ -443,7 +443,7 @@ export function Hero() {
               style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
             >
               {heroData?.description ||
-                "From idea to launch — we craft high-performance apps, platforms, and AI systems that drive real business impact."}
+                "From idea to launch â€” we craft high-performance apps, platforms, and AI systems that drive real business impact."}
             </p>
 
             {/* CTA Buttons */}

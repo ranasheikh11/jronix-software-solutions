@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import centerLogo from "../../imports/image.png";
 
-// ── helpers ─────────────────────────────────────────────────────────────────
+// â”€â”€ helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export function toSlug(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }
@@ -22,7 +22,7 @@ const accentPalette = [
   "#3b82f6", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#22d3ee",
 ];
 
-// ── Per-service static data ──────────────────────────────────────────────────
+// â”€â”€ Per-service static data â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 const serviceDetails: Record<string, {
   tagline: string;
   longDescription: string;
@@ -35,7 +35,7 @@ const serviceDetails: Record<string, {
   "flutter-app-development": {
     tagline: "One codebase. Two stores. Infinite possibilities.",
     longDescription:
-      "We craft beautiful, high-performance Flutter mobile apps that feel native on both iOS and Android. From architecture planning to Play Store / App Store submission — we handle every stage with precision, so you can focus on your vision.",
+      "We craft beautiful, high-performance Flutter mobile apps that feel native on both iOS and Android. From architecture planning to Play Store / App Store submission â€” we handle every stage with precision, so you can focus on your vision.",
     features: [
       { icon: Smartphone, title: "Cross-Platform", desc: "Build once, ship to iOS & Android with pixel-perfect fidelity." },
       { icon: Zap, title: "Blazing Fast", desc: "60fps animations and native-speed performance out of the box." },
@@ -44,7 +44,7 @@ const serviceDetails: Record<string, {
     ],
     process: [
       { icon: Lightbulb, step: "01", title: "Discovery & Scoping", desc: "We map out your users, core features, and tech requirements in a structured kickoff session." },
-      { icon: Pencil, step: "02", title: "UI/UX Wireframing", desc: "Figma prototypes — from low-fi sketches to pixel-perfect, interactive mockups." },
+      { icon: Pencil, step: "02", title: "UI/UX Wireframing", desc: "Figma prototypes â€” from low-fi sketches to pixel-perfect, interactive mockups." },
       { icon: Code2, step: "03", title: "Flutter Development", desc: "Feature-by-feature sprints, daily builds, and continuous client demos." },
       { icon: FlaskConical, step: "04", title: "QA & Testing", desc: "Unit, widget, and integration tests across multiple real devices." },
       { icon: Rocket, step: "05", title: "Store Submission", desc: "ASO-optimized listing, screenshots, privacy policy, and compliance review." },
@@ -53,12 +53,12 @@ const serviceDetails: Record<string, {
     techStack: ["Flutter", "Dart", "Firebase", "Supabase", "GetX / Riverpod", "REST / GraphQL", "Figma"],
     whyUs: [
       { title: "3+ Years Flutter Expertise", desc: "We've shipped 20+ Flutter apps across industries." },
-      { title: "Full-Cycle Delivery", desc: "From wireframe to live app — zero handoff chaos." },
+      { title: "Full-Cycle Delivery", desc: "From wireframe to live app â€” zero handoff chaos." },
       { title: "App Store Approved", desc: "100% approval rate on first submission." },
     ],
     faqs: [
-      { q: "How long does a Flutter app take?", a: "A typical MVP takes 6–10 weeks depending on complexity. We'll give you a precise timeline after scoping." },
-      { q: "Will my app work on both iOS and Android?", a: "Yes — Flutter compiles to native ARM code for both platforms from a single codebase." },
+      { q: "How long does a Flutter app take?", a: "A typical MVP takes 6â€“10 weeks depending on complexity. We'll give you a precise timeline after scoping." },
+      { q: "Will my app work on both iOS and Android?", a: "Yes â€” Flutter compiles to native ARM code for both platforms from a single codebase." },
       { q: "Can you update my existing Flutter app?", a: "Absolutely. We can audit, refactor, and extend any existing Flutter project." },
     ],
   },
@@ -66,7 +66,7 @@ const serviceDetails: Record<string, {
   "wordpress-website-development": {
     tagline: "Beautiful websites. Powerful CMS. Zero friction.",
     longDescription:
-      "We build custom WordPress sites that are fast, secure, and easy for your team to manage. From landing pages to full e-commerce platforms — designed to rank on Google and convert visitors into customers.",
+      "We build custom WordPress sites that are fast, secure, and easy for your team to manage. From landing pages to full e-commerce platforms â€” designed to rank on Google and convert visitors into customers.",
     features: [
       { icon: Globe, title: "Custom Themes", desc: "Pixel-perfect designs built from scratch, not bloated templates." },
       { icon: Zap, title: "SEO Optimized", desc: "Structured data, Core Web Vitals, and on-page SEO baked in." },
@@ -83,25 +83,25 @@ const serviceDetails: Record<string, {
     ],
     techStack: ["WordPress", "PHP", "ACF Pro", "WooCommerce", "Elementor / Gutenberg", "MySQL", "Cloudflare"],
     whyUs: [
-      { title: "Custom, Not Cookie-Cutter", desc: "Every site is hand-coded for your brand — no page builder bloat." },
+      { title: "Custom, Not Cookie-Cutter", desc: "Every site is hand-coded for your brand â€” no page builder bloat." },
       { title: "Speed First", desc: "Average 95+ PageSpeed score on all our WordPress builds." },
       { title: "SEO Ready from Day 1", desc: "Yoast, structured data, and sitemaps configured on launch." },
     ],
     faqs: [
-      { q: "Can you migrate my existing website to WordPress?", a: "Yes — we handle content migration, URL mapping, and SEO preservation." },
+      { q: "Can you migrate my existing website to WordPress?", a: "Yes â€” we handle content migration, URL mapping, and SEO preservation." },
       { q: "Will I be able to edit the site myself?", a: "Absolutely. We train you on the CMS and leave you with full editorial control." },
-      { q: "Do you build WooCommerce stores?", a: "Yes — product catalog, payment gateways, shipping, and inventory management." },
+      { q: "Do you build WooCommerce stores?", a: "Yes â€” product catalog, payment gateways, shipping, and inventory management." },
     ],
   },
 
   "app-publishing": {
-    tagline: "Your app, live in stores — guaranteed approval.",
+    tagline: "Your app, live in stores â€” guaranteed approval.",
     longDescription:
-      "Navigating App Store and Google Play policies is complex and time-consuming. We handle the entire submission pipeline: ASO, screenshots, compliance review, and monitoring — so your app launches fast and stays live.",
+      "Navigating App Store and Google Play policies is complex and time-consuming. We handle the entire submission pipeline: ASO, screenshots, compliance review, and monitoring â€” so your app launches fast and stays live.",
     features: [
       { icon: Upload, title: "End-to-End Submission", desc: "We manage every step from build signing to final approval." },
       { icon: Star, title: "ASO Optimization", desc: "Keyword research, title, description, and screenshots tuned for discovery." },
-      { icon: Shield, title: "Compliance Review", desc: "Privacy policy, data safety form, age ratings — handled correctly." },
+      { icon: Shield, title: "Compliance Review", desc: "Privacy policy, data safety form, age ratings â€” handled correctly." },
       { icon: Clock, title: "Fast Turnaround", desc: "Average store submission completed within 48 hours." },
     ],
     process: [
@@ -114,23 +114,23 @@ const serviceDetails: Record<string, {
     ],
     techStack: ["Apple Developer Portal", "Google Play Console", "Fastlane", "Firebase App Distribution", "ASO Tools"],
     whyUs: [
-      { title: "100% Approval Rate", desc: "Never had a final rejection — we know the rules inside out." },
+      { title: "100% Approval Rate", desc: "Never had a final rejection â€” we know the rules inside out." },
       { title: "Dual-Platform Experts", desc: "We handle iOS and Android simultaneously." },
       { title: "Rejection Resolution", desc: "If your app was rejected elsewhere, we can fix and resubmit it." },
     ],
     faqs: [
-      { q: "My app was rejected — can you help?", a: "Yes. We analyze the rejection reason, fix the issue, and resubmit with a detailed resolution message." },
+      { q: "My app was rejected â€” can you help?", a: "Yes. We analyze the rejection reason, fix the issue, and resubmit with a detailed resolution message." },
       { q: "Do I need a developer account?", a: "You need your own accounts, but we can guide you through setup or manage under your credentials." },
-      { q: "How long does review take?", a: "Apple averages 1–3 days; Google averages a few hours to 3 days. We'll keep you updated throughout." },
+      { q: "How long does review take?", a: "Apple averages 1â€“3 days; Google averages a few hours to 3 days. We'll keep you updated throughout." },
     ],
   },
 
   "backend-api-development": {
     tagline: "Robust APIs that scale with your ambition.",
     longDescription:
-      "We architect and build production-ready REST and GraphQL APIs. Whether you need a microservice for a mobile app, a real-time WebSocket server, or a complete backend system — we deliver secure, documented, and battle-tested solutions.",
+      "We architect and build production-ready REST and GraphQL APIs. Whether you need a microservice for a mobile app, a real-time WebSocket server, or a complete backend system â€” we deliver secure, documented, and battle-tested solutions.",
     features: [
-      { icon: Server, title: "Scalable Architecture", desc: "Microservices or monolith — designed to handle your traffic peaks." },
+      { icon: Server, title: "Scalable Architecture", desc: "Microservices or monolith â€” designed to handle your traffic peaks." },
       { icon: Shield, title: "Security First", desc: "JWT, OAuth2, rate limiting, and full OWASP compliance." },
       { icon: Code2, title: "Full Documentation", desc: "Swagger/OpenAPI docs shipped with every endpoint." },
       { icon: Zap, title: "99.9% Uptime", desc: "Built with redundancy, health checks, and auto-recovery." },
@@ -147,11 +147,11 @@ const serviceDetails: Record<string, {
     whyUs: [
       { title: "Clean Architecture", desc: "Layered design that's easy to onboard new devs and extend." },
       { title: "Developer-Friendly Docs", desc: "Every API ships with Postman collections and Swagger UI." },
-      { title: "DevOps Included", desc: "CI/CD, Docker, and cloud setup — not just the code." },
+      { title: "DevOps Included", desc: "CI/CD, Docker, and cloud setup â€” not just the code." },
     ],
     faqs: [
-      { q: "Can you integrate with my existing frontend?", a: "Yes — we design APIs around your frontend's needs and provide an integration guide." },
-      { q: "Do you offer real-time features like WebSockets?", a: "Yes — chat, notifications, live dashboards, and event-driven systems are in our wheelhouse." },
+      { q: "Can you integrate with my existing frontend?", a: "Yes â€” we design APIs around your frontend's needs and provide an integration guide." },
+      { q: "Do you offer real-time features like WebSockets?", a: "Yes â€” chat, notifications, live dashboards, and event-driven systems are in our wheelhouse." },
       { q: "Can you take over an existing backend?", a: "Absolutely. We start with a codebase audit and create a refactoring + extension plan." },
     ],
   },
@@ -159,7 +159,7 @@ const serviceDetails: Record<string, {
   "ui-ux-design": {
     tagline: "Designs users love. Interfaces that convert.",
     longDescription:
-      "We create pixel-perfect, research-driven digital experiences. From early wireframes to polished design systems — every pixel has a purpose. We bridge the gap between beautiful and functional.",
+      "We create pixel-perfect, research-driven digital experiences. From early wireframes to polished design systems â€” every pixel has a purpose. We bridge the gap between beautiful and functional.",
     features: [
       { icon: Pen, title: "User Research", desc: "Persona mapping, user flows, and competitive analysis before sketching a pixel." },
       { icon: Layout, title: "Design Systems", desc: "Scalable component libraries that keep your product consistent." },
@@ -169,19 +169,19 @@ const serviceDetails: Record<string, {
     process: [
       { icon: Lightbulb, step: "01", title: "Discovery & Research", desc: "User interviews, persona creation, and competitor UX analysis." },
       { icon: Pencil, step: "02", title: "Information Architecture", desc: "Sitemaps, user flows, and low-fidelity wireframes." },
-      { icon: Code2, step: "03", title: "Visual Design", desc: "High-fidelity mockups with your brand identity — color, type, motion." },
+      { icon: Code2, step: "03", title: "Visual Design", desc: "High-fidelity mockups with your brand identity â€” color, type, motion." },
       { icon: FlaskConical, step: "04", title: "Prototyping & Testing", desc: "Clickable Figma prototypes validated with real users." },
       { icon: Rocket, step: "05", title: "Developer Handoff", desc: "Annotated specs, asset exports, and Figma Dev Mode access." },
       { icon: HeartHandshake, step: "06", title: "Design QA", desc: "We review the live implementation to ensure pixel-perfect accuracy." },
     ],
     techStack: ["Figma", "FigJam", "Principle", "Lottie", "Adobe Illustrator", "Maze (user testing)"],
     whyUs: [
-      { title: "Design + Dev Alignment", desc: "We design with developers in mind — no impossible gradients or missing states." },
+      { title: "Design + Dev Alignment", desc: "We design with developers in mind â€” no impossible gradients or missing states." },
       { title: "Brand Consistency", desc: "Every screen follows your design system for a cohesive experience." },
-      { title: "Conversion Focused", desc: "Beautiful isn't enough — we optimize for clicks, sign-ups, and revenue." },
+      { title: "Conversion Focused", desc: "Beautiful isn't enough â€” we optimize for clicks, sign-ups, and revenue." },
     ],
     faqs: [
-      { q: "Do you handle both mobile and web design?", a: "Yes — we design for all platforms: iOS, Android, web, and desktop apps." },
+      { q: "Do you handle both mobile and web design?", a: "Yes â€” we design for all platforms: iOS, Android, web, and desktop apps." },
       { q: "Can you work with our existing brand identity?", a: "Absolutely. We extend your brand into the digital product with consistency." },
       { q: "What if we need design changes after handoff?", a: "We offer revision rounds and post-handoff design support packages." },
     ],
@@ -190,9 +190,9 @@ const serviceDetails: Record<string, {
   "ai-integration": {
     tagline: "Make your product smarter with AI.",
     longDescription:
-      "We integrate cutting-edge AI and ML capabilities into your existing or new products. From GPT-powered chatbots to recommendation engines and custom ML pipelines — we make AI practical, fast to deploy, and genuinely useful.",
+      "We integrate cutting-edge AI and ML capabilities into your existing or new products. From GPT-powered chatbots to recommendation engines and custom ML pipelines â€” we make AI practical, fast to deploy, and genuinely useful.",
     features: [
-      { icon: Brain, title: "LLM Integration", desc: "OpenAI, Gemini, Claude — we pick the right model for your use case." },
+      { icon: Brain, title: "LLM Integration", desc: "OpenAI, Gemini, Claude â€” we pick the right model for your use case." },
       { icon: MessageSquare, title: "Chatbots & Assistants", desc: "Intelligent, context-aware bots that actually understand your users." },
       { icon: Zap, title: "Automation Pipelines", desc: "AI-driven workflows that reduce manual work and speed up operations." },
       { icon: Code2, title: "Custom ML Models", desc: "Fine-tuned or trained-from-scratch models for your specific domain." },
@@ -207,14 +207,14 @@ const serviceDetails: Record<string, {
     ],
     techStack: ["OpenAI API", "Google Gemini", "LangChain", "Pinecone", "Python", "FastAPI", "Hugging Face", "AWS Bedrock"],
     whyUs: [
-      { title: "Practical AI, Not Hype", desc: "We deploy AI that creates real business value — not demos." },
-      { title: "End-to-End Ownership", desc: "From data prep to production deployment — we own the whole pipeline." },
+      { title: "Practical AI, Not Hype", desc: "We deploy AI that creates real business value â€” not demos." },
+      { title: "End-to-End Ownership", desc: "From data prep to production deployment â€” we own the whole pipeline." },
       { title: "Model Agnostic", desc: "We use the best model for your task, not just the most popular one." },
     ],
     faqs: [
       { q: "Do I need a lot of data to use AI?", a: "Not always. Modern LLMs work well with minimal data using prompt engineering and RAG techniques." },
       { q: "How much does AI integration cost?", a: "It depends heavily on the complexity. We'll assess your use case and provide a fixed-price proposal." },
-      { q: "Can you add AI to my existing app?", a: "Yes — we integrate AI as a service layer into your existing tech stack with minimal disruption." },
+      { q: "Can you add AI to my existing app?", a: "Yes â€” we integrate AI as a service layer into your existing tech stack with minimal disruption." },
     ],
   },
 };
@@ -223,12 +223,12 @@ const serviceDetails: Record<string, {
 const defaultDetail = {
   tagline: "World-class software. Delivered on time.",
   longDescription:
-    "Jronix - Software Solutions delivers premium digital products built with the latest technologies and best practices. Our team of expert engineers and designers brings your vision to life — on time, on budget, and beyond expectations.",
+    "Jronix - Software Solutions delivers premium digital products built with the latest technologies and best practices. Our team of expert engineers and designers brings your vision to life â€” on time, on budget, and beyond expectations.",
   features: [
     { icon: Zap, title: "Fast Delivery", desc: "Sprint-based workflow with daily builds and continuous client demos." },
     { icon: Shield, title: "High Quality", desc: "Code reviews, automated tests, and QA at every stage." },
     { icon: HeartHandshake, title: "Dedicated Support", desc: "We're with you from kickoff to post-launch growth." },
-    { icon: Star, title: "Client First", desc: "Transparent communication and on-time delivery — always." },
+    { icon: Star, title: "Client First", desc: "Transparent communication and on-time delivery â€” always." },
   ],
   process: [
     { icon: Lightbulb, step: "01", title: "Discovery", desc: "Understanding your goals, users, and success metrics." },
@@ -240,18 +240,18 @@ const defaultDetail = {
   ],
   techStack: ["React", "Node.js", "TypeScript", "PostgreSQL", "Docker", "AWS"],
   whyUs: [
-    { title: "Expert Team", desc: "Senior engineers with 3–8 years of hands-on experience." },
+    { title: "Expert Team", desc: "Senior engineers with 3â€“8 years of hands-on experience." },
     { title: "Transparent Process", desc: "Daily updates, weekly reports, and full project visibility." },
     { title: "On-Time Delivery", desc: "We've never missed a committed launch date." },
   ],
   faqs: [
     { q: "How do I get started?", a: "Reach out via our contact form and we'll schedule a free 30-minute discovery call." },
     { q: "What is your pricing model?", a: "We offer fixed-price projects and dedicated team engagements. We'll recommend the best fit after scoping." },
-    { q: "Do you sign NDAs?", a: "Absolutely — all projects are covered by a mutual NDA before any discussion of details." },
+    { q: "Do you sign NDAs?", a: "Absolutely â€” all projects are covered by a mutual NDA before any discussion of details." },
   ],
 };
 
-// ── Component ────────────────────────────────────────────────────────────────
+// â”€â”€ Component â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 export function SingleService() {
   const { slug } = useParams<{ slug: string }>();
   const [service, setService] = useState<any>(null);
@@ -280,7 +280,7 @@ export function SingleService() {
   return (
     <div className="min-h-screen pt-24" style={{ background: "#020617" }}>
 
-      {/* ── HERO ── */}
+      {/* â”€â”€ HERO â”€â”€ */}
       <section className="relative py-16 md:py-24 px-6 overflow-hidden">
         {/* Background glows */}
         <div className="absolute inset-0 pointer-events-none">
@@ -333,7 +333,7 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── FEATURES ── */}
+      {/* â”€â”€ FEATURES â”€â”€ */}
       <section className="py-14 px-6">
         <div className="max-w-5xl mx-auto">
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10 text-2xl md:text-3xl font-bold" style={{ fontFamily: "Rajdhani, sans-serif", color: "#e8f4ff" }}>
@@ -356,12 +356,12 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── PROCESS: IDEA TO REALITY (CIRCULAR ORBIT DESIGN) ── */}
+      {/* â”€â”€ PROCESS: IDEA TO REALITY (CIRCULAR ORBIT DESIGN) â”€â”€ */}
       <section className="py-16 px-6 relative overflow-hidden bg-[#030914]">
         {/* Background Radial Glow */}
         <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(circle at 50% 50%, ${accent}10 0%, transparent 70%)` }} />
         
-        <div className="max-w-7xl mx-auto relative z-10">
+        <div className="max-w-[1520px] mx-auto relative z-10">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-12">
             <span className="inline-block text-[11px] font-bold tracking-[0.2em] uppercase px-4 py-2 rounded-full mb-4" style={{ color: accent, background: `${accent}12`, border: `1px solid ${accent}30`, fontFamily: "Inter, sans-serif" }}>
               Our Process
@@ -374,7 +374,7 @@ export function SingleService() {
             </p>
           </motion.div>
 
-          {/* ── DESKTOP CIRCULAR ORBIT LAYOUT (lg and above) ── */}
+          {/* â”€â”€ DESKTOP CIRCULAR ORBIT LAYOUT (lg and above) â”€â”€ */}
           <div className="hidden lg:flex items-center justify-between relative min-h-[640px] px-4">
 
             {/* Central Logo & Orbital Rings */}
@@ -509,7 +509,7 @@ export function SingleService() {
 
           </div>
 
-          {/* ── MOBILE / TABLET LAYOUT (lg:hidden) ── */}
+          {/* â”€â”€ MOBILE / TABLET LAYOUT (lg:hidden) â”€â”€ */}
           <div className="lg:hidden flex flex-col items-center gap-6 relative">
             {/* Mobile Central Orb */}
             <motion.div
@@ -569,7 +569,7 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── TECH STACK ── */}
+      {/* â”€â”€ TECH STACK â”€â”€ */}
       <section className="py-14 px-6">
         <div className="max-w-5xl mx-auto">
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-8 text-2xl md:text-3xl font-bold" style={{ fontFamily: "Rajdhani, sans-serif", color: "#e8f4ff" }}>
@@ -585,7 +585,7 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── WHY US ── */}
+      {/* â”€â”€ WHY US â”€â”€ */}
       <section className="py-14 px-6">
         <div className="max-w-5xl mx-auto">
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10 text-2xl md:text-3xl font-bold" style={{ fontFamily: "Rajdhani, sans-serif", color: "#e8f4ff" }}>
@@ -605,7 +605,7 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── FAQs ── */}
+      {/* â”€â”€ FAQs â”€â”€ */}
       <section className="py-14 px-6">
         <div className="max-w-3xl mx-auto">
           <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-10 text-2xl md:text-3xl font-bold" style={{ fontFamily: "Rajdhani, sans-serif", color: "#e8f4ff" }}>
@@ -625,7 +625,7 @@ export function SingleService() {
         </div>
       </section>
 
-      {/* ── FINAL CTA ── */}
+      {/* â”€â”€ FINAL CTA â”€â”€ */}
       <section className="py-16 px-6">
         <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="max-w-2xl mx-auto text-center p-10 rounded-3xl relative overflow-hidden" style={{ background: `linear-gradient(135deg, ${accent}12 0%, rgba(10,20,40,0.8) 100%)`, border: `1px solid ${accent}30` }}>
           <div className="absolute inset-0 pointer-events-none" style={{ background: `radial-gradient(ellipse at 50% 0%, ${accent}15 0%, transparent 60%)` }} />

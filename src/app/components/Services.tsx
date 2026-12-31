@@ -69,6 +69,92 @@ const cardAccents = [
   },
 ];
 
+function getServiceDetails(service: any): { deliverables: string[]; badge: string } {
+  const title = (service.title || "").toLowerCase();
+  if (title.includes("flutter") || title.includes("mobile") || title.includes("app dev")) {
+    return {
+      badge: "iOS + Android • 60 FPS",
+      deliverables: [
+        "Single Codebase for iOS & Android",
+        "Clean BLoC / Riverpod Architecture",
+        "REST API, Firebase & Payment Sync",
+        "Push Notifications & Offline Cache",
+        "Store-Ready Build & QA Testing",
+      ],
+    };
+  }
+  if (title.includes("publish") || title.includes("store")) {
+    return {
+      badge: "100% Approval Focus",
+      deliverables: [
+        "App Store & Play Console Setup",
+        "Keyword & ASO Metadata Optimization",
+        "Policy Compliance & Pre-Review Audit",
+        "App Signing, Keystore & Bundle Config",
+        "Crash-Free Release & Rollout Support",
+      ],
+    };
+  }
+  if (title.includes("wordpress") || title.includes("worpress")) {
+    return {
+      badge: "95+ PageSpeed • SEO Ready",
+      deliverables: [
+        "Custom Theme & Responsive Layout",
+        "WooCommerce & Payment Integration",
+        "Core Web Vitals Speed Optimization",
+        "On-Page SEO & Schema Markup",
+        "Hardened Security & Cloud Backups",
+      ],
+    };
+  }
+  if (title.includes("ui") || title.includes("ux") || title.includes("design")) {
+    return {
+      badge: "Figma Design System",
+      deliverables: [
+        "User Flows & Interactive Wireframes",
+        "High-Fidelity Figma UI Prototypes",
+        "Reusable Component & Token System",
+        "Conversion-Focused Landing & App UI",
+        "Developer-Ready Handoff Specs",
+      ],
+    };
+  }
+  if (title.includes("backend") || title.includes("api") || title.includes("server")) {
+    return {
+      badge: "99.9% Uptime • Scalable",
+      deliverables: [
+        "REST & GraphQL API Architecture",
+        "JWT / OAuth2 Auth & Rate Limiting",
+        "MongoDB & PostgreSQL Optimization",
+        "Docker, Cloud Deploy & CI/CD",
+        "Real-Time WebSockets & Caching",
+      ],
+    };
+  }
+  if (title.includes("ai") || title.includes("ml")) {
+    return {
+      badge: "Next-Gen AI Automation",
+      deliverables: [
+        "Custom LLM Chatbots & Assistants",
+        "RAG Knowledge Base & Vector Search",
+        "OpenAI, Gemini & Custom Models",
+        "Automated Support & Lead Workflows",
+        "Usage Analytics & Safe Guardrails",
+      ],
+    };
+  }
+  return {
+    badge: "Full-Stack • Production Ready",
+    deliverables: [
+      "Modern React & Next.js Architecture",
+      "Responsive Mobile-First Interface",
+      "Full-Stack API & Database Integration",
+      "Technical SEO & Fast Edge Delivery",
+      "Clean, Maintainable TypeScript Code",
+    ],
+  };
+}
+
 function ServiceCard({
   service,
   index,
@@ -86,14 +172,12 @@ function ServiceCard({
   const Icon = iconMap[service.icon?.toLowerCase()] || Code;
   const accent = cardAccents[index % cardAccents.length];
   const isPopular = index === 2 || service.isPopular;
+  const details = getServiceDetails(service);
   const bullets: string[] =
-    service.features?.length > 0
-      ? service.features
-      : service.tags?.length > 0
-      ? service.tags
-      : ["Custom Solutions", "Scalable Architecture", "24/7 Support"];
-  const tagLabel = service.category || service.tags?.[0] || "Service";
-  const highlightText = service.highlightText?.trim();
+    service.features?.length > 0 ? service.features : details.deliverables;
+  const apiTags: string[] = Array.isArray(service.tags) ? service.tags.filter(Boolean) : [];
+  const tagLabel = service.category || apiTags[0] || "Service";
+  const highlightText = service.highlightText?.trim() || details.badge;
   const rawDesc = (service.description || "").trim();
   const isGibberish =
     !rawDesc ||
@@ -111,13 +195,13 @@ function ServiceCard({
       className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-6 sm:p-8 select-none transition-shadow duration-300"
       style={{
         width: cardWidth,
-        minHeight: 500,
-        background: "linear-gradient(180deg, #ffffff 0%, #f8f7ff 100%)",
-        border: `2px solid ${hovered || isCenter ? accent.color : "rgba(255,255,255,0.85)"}`,
+        minHeight: 560,
+        background: accent.bg,
+        border: "none",
         boxShadow:
           hovered || isCenter
-            ? `0 24px 60px rgba(0,0,0,0.65), 0 0 36px ${accent.glow}`
-            : `0 16px 40px rgba(0,0,0,0.55)`,
+            ? `0 26px 65px rgba(0,0,0,0.88), 0 0 42px ${accent.glow}`
+            : `0 18px 42px rgba(0,0,0,0.75), 0 0 18px rgba(0,0,0,0.5)`,
         WebkitFontSmoothing: "antialiased",
       }}
     >
@@ -134,14 +218,6 @@ function ServiceCard({
           <span>Most Popular</span>
         </div>
       )}
-
-      {/* Top glow flare */}
-      <div
-        className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] rounded-full"
-        style={{
-          background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)`,
-        }}
-      />
 
       <div className="flex flex-col items-center w-full">
         {/* Icon */}
@@ -173,20 +249,20 @@ function ServiceCard({
 
         {/* Title */}
         <h3
-          className="font-bold mb-2.5 leading-snug text-lg sm:text-xl"
-          style={{ color: "#0f0722", fontFamily: "Inter, sans-serif" }}
+          className="font-bold text-white mb-2.5 leading-snug text-lg sm:text-xl"
+          style={{ fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
         </h3>
 
-        {/* Highlight Pill from Admin API */}
+        {/* Highlight Pill from Admin API / Service Spec */}
         {highlightText && (
           <div
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold mb-3.5"
             style={{
-              background: `${accent.color}14`,
+              background: `${accent.color}20`,
               color: accent.color,
-              border: `1px solid ${accent.color}38`,
+              border: `1px solid ${accent.color}48`,
               fontFamily: "Inter, sans-serif",
             }}
           >
@@ -195,43 +271,62 @@ function ServiceCard({
           </div>
         )}
 
-        {/* Description (richer multi-line from Admin API) */}
+        {/* Description from Admin API */}
         <p
-          className="text-xs sm:text-sm leading-relaxed mb-5 line-clamp-5 w-full break-words"
-          style={{ color: "#334155", fontFamily: "Inter, sans-serif" }}
+          className="text-xs sm:text-sm leading-relaxed mb-4 line-clamp-4 w-full break-words"
+          style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
-        {/* Checkmark Bullets / Tags from Admin API */}
-        <ul className="space-y-2.5 mb-5 w-full text-left max-w-[240px] mx-auto">
+        {/* Rich Service Deliverables Checklist */}
+        <ul className="space-y-2.5 mb-4 w-full text-left max-w-[270px] mx-auto">
           {bullets.map((b: string) => (
             <li
               key={b}
-              className="flex items-center gap-2 text-xs sm:text-sm font-medium"
-              style={{ color: "#1e293b", fontFamily: "Inter, sans-serif" }}
+              className="flex items-center gap-2 text-xs sm:text-[13px] font-medium text-slate-100"
+              style={{ fontFamily: "Inter, sans-serif" }}
             >
               <CheckCircle2 size={15} style={{ color: accent.color }} className="shrink-0" />
               <span className="truncate">{b}</span>
             </li>
           ))}
         </ul>
+
+        {/* Admin API Tags */}
+        {apiTags.length > 0 && (
+          <div className="flex flex-wrap justify-center gap-1.5 mb-3">
+            {apiTags.slice(0, 4).map((tag: string) => (
+              <span
+                key={tag}
+                className="text-[10px] font-medium px-2.5 py-0.5 rounded-md"
+                style={{
+                  background: "rgba(255,255,255,0.06)",
+                  color: "#e2e8f0",
+                  border: "1px solid rgba(255,255,255,0.12)",
+                  fontFamily: "Inter, sans-serif",
+                }}
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Bottom CTA */}
-      <div className="flex items-center justify-center gap-2.5 pt-3 w-full border-t border-slate-200/80">
+      <div className="flex items-center justify-center gap-2.5 pt-3.5 w-full border-t border-white/10">
         <span
-          className="text-xs sm:text-sm font-semibold"
-          style={{ color: "#0f0722", fontFamily: "Inter, sans-serif" }}
+          className="text-xs sm:text-sm font-semibold text-white"
+          style={{ fontFamily: "Inter, sans-serif" }}
         >
           Explore Service
         </span>
         <span
-          className="w-8 h-8 rounded-full flex items-center justify-center transition-transform duration-300 group-hover:translate-x-1"
+          className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-1"
           style={{
-            background: `${accent.color}18`,
+            background: `${accent.color}26`,
             border: `1.5px solid ${accent.color}`,
-            color: accent.color,
           }}
         >
           <ArrowRight size={15} />
@@ -254,10 +349,11 @@ export function Services() {
 
   const targetPosRef = useRef(1);
   const currentPosRef = useRef(1);
-  const prevScrollProgressRef = useRef<number | null>(null);
+  const scrollPosRef = useRef(0);
+  const manualOffsetRef = useRef(0);
   const isDraggingRef = useRef(false);
   const dragStartXRef = useRef(0);
-  const dragStartPosRef = useRef(1);
+  const dragStartOffsetRef = useRef(0);
   const dragDistanceRef = useRef(0);
 
   const { scrollYProgress } = useScroll({
@@ -266,13 +362,9 @@ export function Services() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
-    if (prevScrollProgressRef.current === null) {
-      prevScrollProgressRef.current = latest;
-      return;
-    }
-    const delta = latest - prevScrollProgressRef.current;
-    prevScrollProgressRef.current = latest;
-    targetPosRef.current += delta * 3.2;
+    const totalTravel = Math.max(1, Math.min(servicesData.length || 4, 6) - 1);
+    scrollPosRef.current = latest * totalTravel * 0.65;
+    targetPosRef.current = 1 + scrollPosRef.current + manualOffsetRef.current;
   });
 
   const defaultData = [
@@ -365,13 +457,14 @@ export function Services() {
   const count = cards.length || 1;
 
   const stepBy = useCallback((dir: number) => {
-    targetPosRef.current = Math.round(targetPosRef.current) + dir;
+    manualOffsetRef.current = Math.round(manualOffsetRef.current) + dir;
+    targetPosRef.current = 1 + scrollPosRef.current + manualOffsetRef.current;
   }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = true;
     dragStartXRef.current = e.clientX;
-    dragStartPosRef.current = targetPosRef.current;
+    dragStartOffsetRef.current = manualOffsetRef.current;
     dragDistanceRef.current = 0;
   };
 
@@ -379,7 +472,8 @@ export function Services() {
     if (!isDraggingRef.current) return;
     const dx = e.clientX - dragStartXRef.current;
     dragDistanceRef.current = Math.abs(dx);
-    targetPosRef.current = dragStartPosRef.current - dx / 260;
+    manualOffsetRef.current = dragStartOffsetRef.current - dx / 260;
+    targetPosRef.current = 1 + scrollPosRef.current + manualOffsetRef.current;
   };
 
   const handlePointerUp = () => {
@@ -390,7 +484,8 @@ export function Services() {
     const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
     const delta = horizontal ? e.deltaX : e.deltaY;
     if (Math.abs(delta) > 0) {
-      targetPosRef.current += delta * 0.0022;
+      manualOffsetRef.current += delta * 0.0022;
+      targetPosRef.current = 1 + scrollPosRef.current + manualOffsetRef.current;
       if (horizontal) {
         e.preventDefault();
       }
@@ -398,11 +493,11 @@ export function Services() {
   };
 
   const isMobile = boardWidth < 640;
-  // Full-screen 3-card sizing with clean non-overlapping gaps
+  // Full-screen 3-card sizing with generous gap so tilted bottom corners never collide
   const cardWidth = isMobile
     ? Math.min(270, boardWidth - 52)
-    : Math.min(395, Math.max(260, (boardWidth - 150) / 3));
-  const stepX = isMobile ? cardWidth + 28 : cardWidth + 46;
+    : Math.min(375, Math.max(250, (boardWidth - 210) / 3));
+  const stepX = isMobile ? cardWidth + 36 : cardWidth + 72;
 
   return (
     <section
@@ -410,6 +505,7 @@ export function Services() {
       id="services"
       className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70"
     >
+      <div>
       {/* Heading */}
       <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-8 md:mb-10">
         <motion.div
@@ -464,7 +560,7 @@ export function Services() {
       </div>
 
       {/* Full-Width 3-Card Animated Fan around Center Logo */}
-      <div className="w-full px-3 sm:px-6 lg:px-10 relative">
+      <div className="w-full px-3 sm:px-5 relative">
         <div
           ref={boardRef}
           onPointerDown={handlePointerDown}
@@ -473,7 +569,7 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[670px] sm:h-[730px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
+          className="relative w-full h-[650px] sm:h-[700px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
           {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
           {cards.map((service, i) => {
@@ -485,8 +581,8 @@ export function Services() {
             const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
 
             const x = Math.round(diff * stepX);
-            const y = Math.round(Math.pow(absDiff, 1.6) * 44) - 75;
-            const tiltDeg = diff * 12;
+            const y = Math.round(Math.pow(absDiff, 1.6) * 32) - 82;
+            const tiltDeg = diff * 8;
             const isCenter = absDiff < 0.35;
             const zIndex = 30 - Math.round(absDiff * 10);
 
@@ -618,6 +714,7 @@ export function Services() {
           <span>View All Services</span>
         </Link>
       </motion.div>
+      </div>
     </section>
   );
 }

@@ -1,9 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { Mail, Phone, MapPin, Clock, Send, MessageCircle, CheckCircle2, ArrowRight, User, Settings, Wallet, MessageSquare } from "lucide-react";
+import { Mail, Phone, MapPin, Clock, Send, MessageCircle, CheckCircle2, ArrowRight, ArrowUpRight } from "lucide-react";
 import apiClient from "../../api/client";
-import contactBg from "../../imports/contact_bg.jpg";
-import { APP_COLORS } from "../../core/appColor";
 
 const services = ["App Development", "Web Development", "AI Development", "UI/UX Design", "WordPress", "Other"];
 const budgets = ["< $500", "$500 – $2,000", "$2,000 – $5,000", "$5,000 – $10,000", "$10,000+"];
@@ -49,225 +47,222 @@ export function Contact() {
     }
   };
 
-  const infoItems = [
-    { icon: Mail, label: "Email Us", value: contactInfo?.email || "jronix16@gmail.com", color: "#818cf8", hint: "Drop us an email anytime." },
-    { icon: Phone, label: "Call Us", value: contactInfo?.whatsapp || "+8801676-273071", color: "#34d399", hint: "Mon – Sat, 9AM – 8PM" },
-    { icon: MapPin, label: "Our Location", value: contactInfo?.location || "Dhaka, 1219", color: "#ec4899", hint: "Bangladesh" },
-    { icon: Clock, label: "Business Hours", value: contactInfo?.businessHours || "Sat – Thu, 9am – 6pm GMT+6", color: "#fb923c", hint: "" },
-  ];
+  const emailAddress = contactInfo?.email || "jronix16@gmail.com";
+  const phoneDisplay = contactInfo?.whatsapp || "+8801676-273071";
+  const whatsappDigits = phoneDisplay.replace(/\D/g, "");
+  const locationText = contactInfo?.location || "Dhaka 1219, Bangladesh";
+  const businessHours = contactInfo?.businessHours || "Sat – Thu, 9am – 6pm GMT+6";
 
   return (
-    <section id="contact" className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
-      {/* Custom Background Image */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          backgroundImage: `url(${contactBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
-      {/* Subtle Dark Overlay */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(180deg, rgba(2, 8, 26, 0.52) 0%, rgba(3, 12, 34, 0.42) 50%, rgba(2, 8, 26, 0.62) 100%)",
-        }}
-      />
+    <section
+      id="contact"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      style={{ backgroundColor: "#09090b" }}
+    >
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column — Editorial Studio Info */}
+          <div ref={headingRef} className="lg:col-span-5">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={headingInView ? { opacity: 1, y: 0 } : {}}
+              className="text-xs font-semibold tracking-[0.2em] uppercase mb-4"
+              style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+            >
+              Get In Touch
+            </motion.p>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Header */}
-        <div ref={headingRef} className="text-center mb-10 md:mb-12">
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            className="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full mb-4"
-            style={{
-              color: "#7dd3fc",
-              fontFamily: "Inter, sans-serif",
-              background: "rgba(6, 20, 51, 0.85)",
-              border: "1px solid rgba(56, 189, 248, 0.35)",
-            }}
-          >
-            <Send size={12} className="text-sky-400" />
-            <span>Get In Touch</span>
-          </motion.div>
+            <motion.h2
+              initial={{ opacity: 0, y: 16 }}
+              animate={headingInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.06 }}
+              className="text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.12]"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Let&apos;s build something{" "}
+              <span style={{ color: "#f59e0b" }}>meaningful</span> together.
+            </motion.h2>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 24 }}
-            animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            style={{
-              fontFamily: "Inter, sans-serif",
-              fontWeight: 700,
-              fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
-              lineHeight: 1.1,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            <span style={{ color: "#ffffff" }}>Let&apos;s Build </span>
-            <span
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={headingInView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.12 }}
+              className="mt-4 text-sm sm:text-base leading-relaxed text-zinc-400 max-w-md"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Tell us about your product goals, timeline, and scope. A senior engineer or product lead will reply within 24 hours.
+            </motion.p>
+
+            {/* Clean Architectural Contact Directory */}
+            <div className="mt-10 divide-y divide-white/10 border-t border-b border-white/10">
+              <a
+                href={`mailto:${emailAddress}`}
+                className="flex items-center justify-between py-4 group transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Mail size={17} className="text-zinc-400 group-hover:text-white transition-colors shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Email</p>
+                    <p className="text-sm font-medium text-white truncate">{emailAddress}</p>
+                  </div>
+                </div>
+                <ArrowUpRight size={16} className="text-zinc-500 group-hover:text-white transition-colors shrink-0" />
+              </a>
+
+              <a
+                href={`tel:${phoneDisplay.replace(/\s+/g, "")}`}
+                className="flex items-center justify-between py-4 group transition-colors"
+              >
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <Phone size={17} className="text-zinc-400 group-hover:text-white transition-colors shrink-0" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Phone</p>
+                    <p className="text-sm font-medium text-white truncate">{phoneDisplay}</p>
+                  </div>
+                </div>
+                <ArrowUpRight size={16} className="text-zinc-500 group-hover:text-white transition-colors shrink-0" />
+              </a>
+
+              <div className="flex items-center gap-3.5 py-4">
+                <MapPin size={17} className="text-zinc-400 shrink-0" />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Office</p>
+                  <p className="text-sm font-medium text-white">{locationText}</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 py-4">
+                <Clock size={17} className="text-zinc-400 shrink-0" />
+                <div>
+                  <p className="text-[11px] uppercase tracking-wider text-zinc-500 font-medium">Hours</p>
+                  <p className="text-sm font-medium text-white">{businessHours}</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Direct WhatsApp Action */}
+            <a
+              href={`https://wa.me/${whatsappDigits}`}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-7 inline-flex items-center gap-3 px-5 py-3 rounded-xl text-sm font-medium text-white transition-colors hover:bg-white/[0.06]"
               style={{
-                background: APP_COLORS.textGradient,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
+                background: "#111114",
+                border: "1px solid rgba(255, 255, 255, 0.12)",
+                fontFamily: "Inter, sans-serif",
               }}
             >
-              Together
-            </span>
-          </motion.h2>
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>Chat directly on WhatsApp</span>
+              <ArrowRight size={15} className="text-zinc-400" />
+            </a>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={headingInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.18 }}
-            className="mt-3 text-xs sm:text-sm max-w-md mx-auto leading-relaxed"
-            style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
-          >
-            Ready to start your next project? Tell us about it, and we&apos;ll get back to you within 24 hours.
-          </motion.p>
-        </div>
-
-        {/* Content Grid — leaves space on far right on XL screens for the 3D envelope graphic */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-7 items-start">
-          {/* Form — Left */}
+          {/* Right Column — Clean Matte Project Inquiry Form */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-6"
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7"
           >
             <div
-              className="relative rounded-3xl p-5 sm:p-7 overflow-hidden"
+              className="rounded-2xl p-6 sm:p-8 lg:p-10"
               style={{
-                background: "linear-gradient(145deg, rgba(8, 22, 58, 0.86) 0%, rgba(5, 14, 38, 0.92) 100%)",
-                border: "1.5px solid rgba(56, 189, 248, 0.55)",
-                backdropFilter: "blur(18px)",
-                boxShadow: "0 20px 50px rgba(2, 8, 23, 0.75), 0 0 36px rgba(37, 99, 235, 0.28), inset 0 0 24px rgba(56, 189, 248, 0.08)",
+                background: "#111114",
+                border: "1px solid rgba(255, 255, 255, 0.09)",
               }}
             >
-              <div
-                className="pointer-events-none absolute top-0 left-1/4 right-1/4 h-[2px]"
-                style={{ background: "linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.9), transparent)" }}
-              />
-
               {submitted ? (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
+                  initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="flex flex-col items-center justify-center py-14 text-center"
+                  className="flex flex-col items-center justify-center py-16 text-center"
                 >
-                  <div
-                    className="w-16 h-16 rounded-full flex items-center justify-center mb-5"
-                    style={{ background: "rgba(52,211,153,0.12)", border: "2px solid rgba(52,211,153,0.35)" }}
-                  >
-                    <CheckCircle2 size={32} style={{ color: "#34d399" }} />
+                  <div className="w-14 h-14 rounded-full flex items-center justify-center mb-5 bg-emerald-500/10 border border-emerald-500/30">
+                    <CheckCircle2 size={28} className="text-emerald-400" />
                   </div>
                   <h3 className="text-2xl font-bold text-white" style={{ fontFamily: "Inter, sans-serif" }}>
-                    Message Sent!
+                    Message received
                   </h3>
-                  <p className="mt-2 text-xs sm:text-sm max-w-xs text-slate-300" style={{ fontFamily: "Inter, sans-serif" }}>
-                    We&apos;ll review your message and get back to you within 24 hours.
+                  <p className="mt-2 text-sm max-w-sm text-zinc-400" style={{ fontFamily: "Inter, sans-serif" }}>
+                    Thank you for reaching out. We&apos;ll review your project details and get back to you within 24 hours.
                   </p>
                   <button
                     onClick={() => {
                       setSubmitted(false);
                       setForm({ name: "", email: "", phone: "", service: "", budget: "", message: "" });
                     }}
-                    className="mt-6 px-6 py-2.5 rounded-full text-xs font-semibold bg-sky-500/20 border border-sky-400/40 text-sky-300"
+                    className="mt-6 px-5 py-2.5 rounded-lg text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
                   >
                     Send Another Message
                   </button>
                 </motion.div>
               ) : (
-                <form onSubmit={handleSubmit} className="flex flex-col gap-3.5 relative z-10">
-                  <div className="flex items-center gap-3.5 mb-2">
-                    <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center shrink-0"
-                      style={{
-                        background: "linear-gradient(135deg, rgba(139, 92, 246, 0.45), rgba(59, 130, 246, 0.35))",
-                        border: "1px solid rgba(167, 139, 250, 0.55)",
-                        boxShadow: "0 0 18px rgba(139, 92, 246, 0.35)",
-                      }}
-                    >
-                      <MessageSquare size={18} className="text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-white leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
-                        Send us a message
-                      </h3>
-                      <p className="text-xs text-slate-300 mt-0.5" style={{ fontFamily: "Inter, sans-serif" }}>
-                        We&apos;d love to hear about your project and ideas.
-                      </p>
-                    </div>
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                  <div className="pb-4 border-b border-white/10">
+                    <h3 className="text-xl font-semibold text-white" style={{ fontFamily: "Inter, sans-serif" }}>
+                      Project Inquiry
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-400 mt-1" style={{ fontFamily: "Inter, sans-serif" }}>
+                      Share a few details so we can prepare for a productive conversation.
+                    </p>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="relative">
-                      <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
+                        Your Name *
+                      </label>
                       <input
                         required
-                        placeholder="Your Name *"
+                        placeholder="e.g. Alex Rahman"
                         value={form.name}
                         onChange={(e) => setForm({ ...form, name: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white placeholder:text-zinc-500 bg-[#09090b] border border-white/10 focus:border-white/30 focus:outline-none transition-colors"
                       />
                     </div>
-                    <div className="relative">
-                      <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
+                        Email Address *
+                      </label>
                       <input
                         required
                         type="email"
-                        placeholder="Email Address *"
+                        placeholder="you@company.com"
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors"
+                        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white placeholder:text-zinc-500 bg-[#09090b] border border-white/10 focus:border-white/30 focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
 
-                  <div className="relative">
-                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-                    <input
-                      placeholder="Phone (optional)"
-                      value={form.phone}
-                      onChange={(e) => setForm({ ...form, phone: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div className="relative">
-                      <Settings size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
-                      <select
-                        value={form.service}
-                        onChange={(e) => setForm({ ...form, service: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors cursor-pointer"
-                      >
-                        <option value="" disabled className="bg-[#040d24]">
-                          Service Needed
-                        </option>
-                        {services.map((s) => (
-                          <option key={s} value={s} className="bg-[#040d24]">
-                            {s}
-                          </option>
-                        ))}
-                      </select>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
+                        Phone / WhatsApp <span className="text-zinc-500">(optional)</span>
+                      </label>
+                      <input
+                        placeholder="+880 1XXX-XXXXXX"
+                        value={form.phone}
+                        onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white placeholder:text-zinc-500 bg-[#09090b] border border-white/10 focus:border-white/30 focus:outline-none transition-colors"
+                      />
                     </div>
-                    <div className="relative">
-                      <Wallet size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
+                    <div>
+                      <label className="block text-xs font-medium text-zinc-300 mb-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
+                        Estimated Budget
+                      </label>
                       <select
                         value={form.budget}
                         onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                        className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors cursor-pointer"
+                        className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white bg-[#09090b] border border-white/10 focus:border-white/30 focus:outline-none transition-colors cursor-pointer"
                       >
-                        <option value="" disabled className="bg-[#040d24]">
-                          Estimated Budget
+                        <option value="" disabled className="bg-[#09090b]">
+                          Select a range
                         </option>
                         {budgets.map((b) => (
-                          <option key={b} value={b} className="bg-[#040d24]">
+                          <option key={b} value={b} className="bg-[#09090b]">
                             {b}
                           </option>
                         ))}
@@ -275,161 +270,90 @@ export function Contact() {
                     </div>
                   </div>
 
-                  <div className="relative">
-                    <MessageSquare size={15} className="absolute left-3.5 top-3.5 text-slate-400 pointer-events-none" />
+                  {/* Interactive Service Selection Pills */}
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-300 mb-2" style={{ fontFamily: "Inter, sans-serif" }}>
+                      What are you looking to build?
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {services.map((s) => {
+                        const active = form.service === s;
+                        return (
+                          <button
+                            key={s}
+                            type="button"
+                            onClick={() => setForm({ ...form, service: active ? "" : s })}
+                            className="px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors"
+                            style={{
+                              background: active ? "#ffffff" : "#09090b",
+                              color: active ? "#09090b" : "#d4d4d8",
+                              border: active ? "1px solid #ffffff" : "1px solid rgba(255,255,255,0.1)",
+                              fontFamily: "Inter, sans-serif",
+                            }}
+                          >
+                            {s}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1.5" style={{ fontFamily: "Inter, sans-serif" }}>
+                      Project Details *
+                    </label>
                     <textarea
                       required
                       rows={4}
-                      placeholder="Tell us about your project — goals, timeline, tech preferences..."
+                      placeholder="Tell us about your project — goals, timeline, and key features..."
                       value={form.message}
                       onChange={(e) => setForm({ ...form, message: e.target.value })}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/80 border border-sky-400/25 focus:border-sky-400 focus:outline-none transition-colors resize-none"
+                      className="w-full px-3.5 py-2.5 rounded-lg text-sm text-white placeholder:text-zinc-500 bg-[#09090b] border border-white/10 focus:border-white/30 focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
-                  <motion.button
-                    type="submit"
-                    disabled={loading}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="flex items-center justify-center gap-2.5 py-3.5 rounded-full text-sm font-semibold text-white transition-all disabled:opacity-50 mt-1"
-                    style={{
-                      background: APP_COLORS.primaryGradient,
-                      boxShadow: `0 8px 28px ${APP_COLORS.primaryGlow}`,
-                      fontFamily: "Inter, sans-serif",
-                    }}
-                  >
-                    {loading ? (
-                      <>
-                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                        <span>Sending...</span>
-                      </>
-                    ) : (
-                      <>
-                        <Send size={15} />
-                        <span>Send Message</span>
-                        <ArrowRight size={15} />
-                      </>
-                    )}
-                  </motion.button>
+                  <div className="flex items-center justify-between pt-1">
+                    <span className="text-[11px] text-zinc-500 hidden sm:inline" style={{ fontFamily: "Inter, sans-serif" }}>
+                      Typical response time: under 24 hours
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors disabled:opacity-50"
+                      style={{ fontFamily: "Inter, sans-serif" }}
+                    >
+                      {loading ? (
+                        <>
+                          <div className="w-4 h-4 border-2 border-zinc-400 border-t-zinc-950 rounded-full animate-spin" />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Send size={14} />
+                          <span>Send Message</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </form>
               )}
             </div>
-          </motion.div>
-
-          {/* Info Cards — Middle/Right */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="lg:col-span-4 flex flex-col gap-3.5"
-          >
-            {infoItems.map(({ icon: Icon, label, value, color, hint }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.07 }}
-                className="group flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl transition-all duration-300 hover:-translate-y-0.5"
-                style={{
-                  background: "rgba(6, 18, 48, 0.82)",
-                  border: "1px solid rgba(56, 189, 248, 0.25)",
-                  backdropFilter: "blur(14px)",
-                  boxShadow: "0 8px 24px rgba(2, 8, 23, 0.55)",
-                }}
-              >
-                <div className="flex items-center gap-3.5 min-w-0">
-                  <div
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-110"
-                    style={{
-                      background: `${color}20`,
-                      border: `1px solid ${color}50`,
-                      boxShadow: `0 0 14px ${color}25`,
-                    }}
-                  >
-                    <Icon size={19} style={{ color }} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[11px] font-medium text-slate-300" style={{ fontFamily: "Inter, sans-serif" }}>
-                      {label}
-                    </p>
-                    <p className="text-xs sm:text-sm font-bold text-white truncate" style={{ fontFamily: "Inter, sans-serif" }}>
-                      {value}
-                    </p>
-                    {hint && (
-                      <p className="text-[10px] text-slate-400 truncate" style={{ fontFamily: "Inter, sans-serif" }}>
-                        {hint}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <span
-                  className="w-8 h-8 rounded-full flex items-center justify-center text-white/75 group-hover:text-white shrink-0 transition-transform group-hover:translate-x-0.5"
-                  style={{ border: "1px solid rgba(255,255,255,0.18)", background: "rgba(255,255,255,0.04)" }}
-                >
-                  <ArrowRight size={13} />
-                </span>
-              </motion.div>
-            ))}
-
-            {/* Glowing WhatsApp Pill */}
-            <motion.a
-              href={`https://wa.me/${(contactInfo?.whatsapp || "+8801676273071").replace(/\D/g, "")}`}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              className="flex items-center justify-between gap-3 px-4 py-3.5 rounded-full transition-all mt-1"
-              style={{
-                background: "linear-gradient(90deg, rgba(6, 48, 42, 0.9), rgba(6, 28, 38, 0.92))",
-                border: "1.5px solid rgba(52, 211, 153, 0.65)",
-                boxShadow: "0 8px 28px rgba(16, 185, 129, 0.25), inset 0 0 16px rgba(52, 211, 153, 0.12)",
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
-                  style={{
-                    background: "linear-gradient(135deg, #22c55e, #10b981)",
-                    boxShadow: "0 0 16px rgba(34, 197, 94, 0.55)",
-                  }}
-                >
-                  <MessageCircle size={18} className="text-white" />
-                </div>
-                <div>
-                  <div className="text-sm font-bold text-white leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
-                    Chat on WhatsApp
-                  </div>
-                  <div className="text-[11px] text-emerald-200/80" style={{ fontFamily: "Inter, sans-serif" }}>
-                    Quick support on WhatsApp
-                  </div>
-                </div>
-              </div>
-              <ArrowRight size={16} className="text-emerald-300 mr-1" />
-            </motion.a>
           </motion.div>
         </div>
       </div>
 
       {/* WhatsApp floating button */}
       <a
-        href={`https://wa.me/${(contactInfo?.whatsapp || "+8801676273071").replace(/\D/g, "")}`}
+        href={`https://wa.me/${whatsappDigits}`}
         target="_blank"
         rel="noreferrer"
-        className="fixed bottom-6 right-6 w-14 h-14 rounded-full flex items-center justify-center z-40 transition-all duration-300 hover:scale-110"
+        aria-label="Chat on WhatsApp"
+        className="fixed bottom-6 right-6 w-13 h-13 rounded-full flex items-center justify-center z-40 transition-transform duration-200 hover:scale-105 shadow-lg"
         style={{
-          background: "linear-gradient(135deg, #075e54, #25d366)",
-          boxShadow: "0 0 25px rgba(37,211,102,0.4), 0 4px 16px rgba(0,0,0,0.4)",
+          background: "#16a34a",
         }}
       >
-        <MessageCircle size={24} style={{ color: "#fff" }} />
+        <MessageCircle size={22} style={{ color: "#fff" }} />
       </a>
     </section>
   );

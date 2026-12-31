@@ -64,7 +64,7 @@ export function Footer() {
     ? footerData.bottomLinks 
     : ["Privacy Policy", "Terms of Service", "Cookie Policy"].map(name => ({ name }));
     
-  const copyrightText = footerData?.copyrightText || `© ${new Date().getFullYear()} Jronix Software Solutions. All rights reserved.`;
+  const copyrightText = footerData?.copyrightText || `Â© ${new Date().getFullYear()} Jronix Software Solutions. All rights reserved.`;
 
   return (
     <footer className="relative overflow-hidden" style={{ backgroundColor: APP_COLORS.bgBase, borderTop: `1px solid ${APP_COLORS.borderSubtle}` }}>
@@ -83,7 +83,7 @@ export function Footer() {
       <div className="absolute top-0 left-0 w-full h-[1px] opacity-50" style={{ background: APP_COLORS.primaryGradient }} />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-[0.08] rounded-full blur-[120px] z-0" style={{ background: APP_COLORS.primaryGradient }} />
 
-      <div className="max-w-7xl mx-auto px-6 pt-16 pb-6 relative z-10">
+      <div className="max-w-[1520px] mx-auto px-6 pt-16 pb-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-12">
           
           {/* Brand Column (Span 4) */}
@@ -187,7 +187,7 @@ export function Footer() {
             {subscribed ? (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-2 p-3 rounded-xl" style={{ background: "rgba(52,211,153,0.1)", border: "1px solid rgba(52,211,153,0.2)" }}>
                 <div className="w-6 h-6 rounded-full flex items-center justify-center bg-[#34d399]/20">
-                  <span className="text-[#34d399]">✓</span>
+                  <span className="text-[#34d399]">âœ“</span>
                 </div>
                 <p className="text-sm font-medium" style={{ color: "#34d399", fontFamily: "Inter, sans-serif" }}>Subscribed successfully!</p>
               </motion.div>

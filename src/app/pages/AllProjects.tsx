@@ -105,7 +105,7 @@ export function AllProjects() {
         style={{ background: "radial-gradient(circle, #8b5cf6, transparent 70%)" }}
       />
 
-      <div className="max-w-7xl mx-auto px-6 relative z-10">
+      <div className="max-w-[1520px] mx-auto px-6 relative z-10">
 
         {/* Back Button */}
         <motion.button

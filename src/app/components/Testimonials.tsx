@@ -2,32 +2,27 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Star, Quote, ShieldCheck, CheckCircle2, Plus, X, Upload, User, Briefcase, MessageSquare } from "lucide-react";
 import apiClient from "../../api/client";
-import ourStoryBg from "../../imports/our_story_bg.jpg";
-import { APP_COLORS } from "../../core/appColor";
 
 function ReviewCard({ review }: { review: any }) {
   return (
     <div
-      className="relative flex flex-col justify-between p-5 sm:p-6 rounded-2xl w-full h-full"
+      className="relative flex flex-col justify-between p-6 rounded-2xl w-full h-full transition-colors duration-200 hover:border-white/20"
       style={{
-        background: "linear-gradient(135deg, rgba(8, 20, 52, 0.88) 0%, rgba(5, 12, 34, 0.94) 100%)",
-        backdropFilter: "blur(20px)",
-        WebkitBackdropFilter: "blur(20px)",
-        border: "1px solid rgba(139, 92, 246, 0.5)",
-        boxShadow: "0 12px 32px rgba(2, 8, 23, 0.65), 0 0 24px rgba(139, 92, 246, 0.18)",
+        background: "#111114",
+        border: "1px solid rgba(255, 255, 255, 0.09)",
       }}
     >
       <div>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={13} fill="#fbbf24" style={{ color: "#fbbf24" }} />
+              <Star key={j} size={13} fill="#f59e0b" style={{ color: "#f59e0b" }} />
             ))}
           </div>
-          <Quote size={18} className="text-purple-400/60" />
+          <Quote size={16} className="text-zinc-600" />
         </div>
 
-        <p className="text-xs sm:text-sm leading-relaxed mb-5 text-slate-200" style={{ fontFamily: "Inter, sans-serif" }}>
+        <p className="text-xs sm:text-sm leading-relaxed mb-6 text-zinc-300" style={{ fontFamily: "Inter, sans-serif" }}>
           &ldquo;{review.reviewText || review.text}&rdquo;
         </p>
       </div>
@@ -37,16 +32,16 @@ function ReviewCard({ review }: { review: any }) {
           src={
             review.clientImage ||
             review.img ||
-            `https://ui-avatars.com/api/?name=${encodeURIComponent(review.clientName || review.name || "Client")}&background=0d1f3c&color=38bdf8`
+            `https://ui-avatars.com/api/?name=${encodeURIComponent(review.clientName || review.name || "Client")}&background=18181b&color=f59e0b`
           }
           alt={review.clientName || review.name}
-          className="w-10 h-10 rounded-full object-cover shrink-0 ring-2 ring-sky-400/50"
+          className="w-10 h-10 rounded-full object-cover shrink-0 border border-white/15"
         />
         <div className="min-w-0">
-          <p className="text-sm font-bold text-white truncate" style={{ fontFamily: "Inter, sans-serif" }}>
+          <p className="text-sm font-semibold text-white truncate" style={{ fontFamily: "Inter, sans-serif" }}>
             {review.clientName || review.name} {review.flag && <span>{review.flag}</span>}
           </p>
-          <p className="text-[11px] text-slate-300 truncate" style={{ fontFamily: "Inter, sans-serif" }}>
+          <p className="text-[11px] text-zinc-400 truncate" style={{ fontFamily: "Inter, sans-serif" }}>
             {review.clientRole || review.role || "Client"}
           </p>
         </div>
@@ -175,8 +170,8 @@ function TrackWithPause({ loopedReviews, totalWidth }: { loopedReviews: any[]; t
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="hidden sm:block absolute left-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(90deg, rgba(2,8,26,0.9), transparent)" }} />
-      <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-20 z-10 pointer-events-none" style={{ background: "linear-gradient(270deg, rgba(2,8,26,0.9), transparent)" }} />
+      <div className="hidden sm:block absolute left-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(90deg, #09090b, transparent)" }} />
+      <div className="hidden sm:block absolute right-0 top-0 bottom-0 w-24 z-10 pointer-events-none" style={{ background: "linear-gradient(270deg, #09090b, transparent)" }} />
 
       <motion.div
         className="flex gap-5"
@@ -273,46 +268,25 @@ export function Testimonials() {
   const totalWidth = reviewsData.length * (360 + 20);
 
   return (
-    <section id="testimonials" className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
-      {/* Background Image matching 2nd section */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          backgroundImage: `url(${ourStoryBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
-      {/* Overlay matching 2nd section */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        {/* Heading */}
+    <section
+      id="testimonials"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      style={{ backgroundColor: "#09090b" }}
+    >
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
+        {/* Clean Editorial Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-10 md:mb-12"
+          className="text-center mb-12 md:mb-14"
         >
-          <div
-            className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full mb-4"
-            style={{
-              color: "#7dd3fc",
-              fontFamily: "Inter, sans-serif",
-              background: "rgba(6, 20, 51, 0.85)",
-              border: "1px solid rgba(56, 189, 248, 0.35)",
-            }}
+          <p
+            className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
+            style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
           >
-            <Star size={12} className="text-sky-400" fill="currentColor" />
-            <span>Client Reviews</span>
-          </div>
+            Client Reviews
+          </p>
 
           <h2
             style={{
@@ -321,21 +295,13 @@ export function Testimonials() {
               fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
               lineHeight: 1.1,
               letterSpacing: "-0.02em",
+              color: "#ffffff",
             }}
           >
-            <span style={{ color: "#ffffff" }}>What Our </span>
-            <span
-              style={{
-                background: APP_COLORS.textGradient,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Clients Say
-            </span>
+            What Our <span style={{ color: "#f59e0b" }}>Clients Say</span>
           </h2>
 
-          <p className="mt-3 text-xs sm:text-sm max-w-lg mx-auto text-slate-300 leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
+          <p className="mt-3 text-sm max-w-lg mx-auto text-zinc-400 leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
             Direct feedback from founders and tech leaders who partner with JRonix to ship mission-critical software.
           </p>
 
@@ -345,12 +311,8 @@ export function Testimonials() {
                 setSubmitSuccess(false);
                 setModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
-              style={{
-                background: APP_COLORS.primaryGradient,
-                boxShadow: `0 8px 26px ${APP_COLORS.primaryGlow}`,
-                fontFamily: "Inter, sans-serif",
-              }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
+              style={{ fontFamily: "Inter, sans-serif" }}
             >
               <Plus size={16} />
               <span>Submit Your Review</span>
@@ -421,7 +383,7 @@ export function Testimonials() {
                       Submit Your Review
                     </h3>
                     <p className="text-xs text-slate-300 mt-1" style={{ fontFamily: "Inter, sans-serif" }}>
-                      Share your experience with JRonix — it publishes instantly!
+                      Share your experience with JRonix â€” it publishes instantly!
                     </p>
                   </div>
 

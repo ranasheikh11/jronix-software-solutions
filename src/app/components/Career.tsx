@@ -7,177 +7,156 @@ import { JobCard } from "./JobCard";
 import { JobApplyModal } from "./JobApplyModal";
 
 const perks = [
-  { icon: Wifi, label: "Remote Friendly", desc: "Work from anywhere in the world." },
-  { icon: TrendingUp, label: "Growth Opportunities", desc: "Mentorship, courses, and career paths." },
-  { icon: Sparkles, label: "Exciting Projects", desc: "Real-world products that ship globally." },
-  { icon: Heart, label: "Collaborative Culture", desc: "A team that lifts each other up." },
+  { icon: Wifi, label: "Remote Friendly", desc: "Work from anywhere with async-first collaboration." },
+  { icon: TrendingUp, label: "Growth Opportunities", desc: "Mentorship, learning budgets, and clear career paths." },
+  { icon: Sparkles, label: "Exciting Projects", desc: "Real-world products shipped to global markets." },
+  { icon: Heart, label: "Collaborative Culture", desc: "An engineering-first team that lifts each other up." },
 ];
 
 export function Career() {
   const { jobs, loading } = useJobs();
   const [applyJob, setApplyJob] = useState<any | null>(null);
 
-  // Take only the first 6 jobs
   const displayJobs = jobs.slice(0, 6);
 
   return (
-    <section id="career" className="py-10 md:py-16 relative overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 70% 0%, rgba(167,139,250,0.06) 0%, transparent 60%)" }} />
-
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Main title */}
+    <section
+      id="career"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      style={{ backgroundColor: "#09090b" }}
+    >
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
+        {/* Clean Editorial Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-8 md:mb-12"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12"
         >
-          <div className="inline-flex items-center justify-center gap-3 mb-8">
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to right, transparent, #a78bfa)" }} />
-            <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase px-5 py-2 rounded-full"
-              style={{ color: "#a78bfa", fontFamily: "Inter, sans-serif", background: "rgba(167,139,250,0.07)", border: "1px solid rgba(167,139,250,0.2)" }}>
-              <motion.span className="w-1.5 h-1.5 rounded-full" style={{ background: "#a78bfa" }} animate={{ opacity: [1, 0.3, 1] }} transition={{ repeat: Infinity, duration: 1.5 }} />
+          <div>
+            <p
+              className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
+              style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+            >
               Join Our Team
-            </span>
-            <div className="h-[1px] w-12 opacity-60" style={{ background: "linear-gradient(to left, transparent, #a78bfa)" }} />
+            </p>
+
+            <h2
+              className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Build the <span style={{ color: "#f59e0b" }}>Future</span> With Us
+            </h2>
           </div>
 
-          <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(2.4rem, 6vw, 4.5rem)", lineHeight: 1.05, letterSpacing: "-0.025em" }}>
-            <span style={{ color: "#e8f4ff" }}>Build the </span>
-            <span style={{ background: "linear-gradient(135deg, #a78bfa 0%, #f472b6 60%, #fb923c 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text", filter: "drop-shadow(0 0 25px rgba(167,139,250,0.4))" }}>
-              Future
-            </span>
-            <span style={{ color: "#e8f4ff" }}> With Us</span>
-          </h2>
-
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-5 mb-5 h-[2px] w-24 rounded-full"
-            style={{ background: "linear-gradient(90deg, transparent, #a78bfa, #f472b6, transparent)", transformOrigin: "center" }}
-          />
-
-          <p className="text-base max-w-xl mx-auto leading-relaxed" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
-            We're always looking for talented people who love building things that matter.
+          <p
+            className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed"
+            style={{ fontFamily: "Inter, sans-serif" }}
+          >
+            We&apos;re always looking for thoughtful engineers and designers who care deeply about craft.
           </p>
         </motion.div>
 
-        {/* Perks — premium cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10 md:mb-12">
+        {/* Clean Architectural 4-Column Perks Strip */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden divide-y sm:divide-y-0 sm:divide-x divide-white/10 mb-16 md:mb-20"
+          style={{
+            background: "#111114",
+            border: "1px solid rgba(255, 255, 255, 0.09)",
+          }}
+        >
           {perks.map((p, i) => {
             const Icon = p.icon;
-            const accents = [
-              { color: "#3b82f6", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)", glow: "rgba(59,130,246,0.15)" },
-              { color: "#a78bfa", bg: "rgba(167,139,250,0.08)", border: "rgba(167,139,250,0.2)", glow: "rgba(167,139,250,0.15)" },
-              { color: "#34d399", bg: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.2)", glow: "rgba(52,211,153,0.15)" },
-              { color: "#f472b6", bg: "rgba(244,114,182,0.08)", border: "rgba(244,114,182,0.2)", glow: "rgba(244,114,182,0.15)" },
-            ];
-            const a = accents[i % accents.length];
             return (
               <motion.div
                 key={p.label}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="group relative rounded-2xl p-6 text-center overflow-hidden cursor-default"
-                style={{
-                  background: "rgba(8,18,36,0.7)",
-                  border: `1px solid rgba(255,255,255,0.06)`,
-                  backdropFilter: "blur(12px)",
-                  transition: "border-color 0.3s, box-shadow 0.3s",
-                }}
-                onMouseEnter={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = a.border;
-                  (e.currentTarget as HTMLElement).style.boxShadow = `0 20px 50px ${a.glow}`;
-                }}
-                onMouseLeave={e => {
-                  (e.currentTarget as HTMLElement).style.borderColor = "rgba(255,255,255,0.06)";
-                  (e.currentTarget as HTMLElement).style.boxShadow = "none";
-                }}
+                transition={{ delay: i * 0.06 }}
+                className="p-6 sm:p-7 flex flex-col justify-between transition-colors hover:bg-white/[0.02]"
               >
-                {/* Top glow line */}
-                <div className="absolute top-0 left-6 right-6 h-[1.5px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: `linear-gradient(90deg, transparent, ${a.color}, transparent)` }} />
-
-                {/* Radial corner glow */}
-                <div className="absolute top-0 right-0 w-28 h-28 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{ background: `radial-gradient(circle at top right, ${a.color}18 0%, transparent 70%)` }} />
-
-                {/* Number */}
-                <div className="absolute top-4 right-4 text-[10px] font-bold" style={{ color: a.color + "60", fontFamily: "JetBrains Mono, monospace" }}>
-                  0{i + 1}
+                <div className="flex items-center justify-between mb-6">
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/[0.05] border border-white/10">
+                    <Icon size={17} className="text-zinc-200" />
+                  </div>
+                  <span className="text-[11px] font-mono text-zinc-500">0{i + 1}</span>
                 </div>
 
-                {/* Icon */}
-                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-5 transition-all duration-300 group-hover:scale-110"
-                  style={{ background: a.bg, border: `1px solid ${a.border}` }}>
-                  <Icon size={24} style={{ color: a.color }} />
+                <div>
+                  <h3
+                    className="font-semibold text-base text-white mb-1.5"
+                    style={{ fontFamily: "Inter, sans-serif" }}
+                  >
+                    {p.label}
+                  </h3>
+                  <p
+                    className="text-xs sm:text-sm leading-relaxed text-zinc-400"
+                    style={{ fontFamily: "Inter, sans-serif" }}
+                  >
+                    {p.desc}
+                  </p>
                 </div>
-
-                <p className="font-bold mb-2" style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "17px", color: "#e8f4ff" }}>
-                  {p.label}
-                </p>
-                <p className="text-xs leading-relaxed" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
-                  {p.desc}
-                </p>
               </motion.div>
             );
           })}
         </div>
 
-        {/* Job listings title */}
-        <div className="text-center mt-20 mb-12">
-          <div className="inline-flex items-center justify-center gap-3 mb-6">
-            <div className="h-[1px] w-10 opacity-50" style={{ background: "linear-gradient(to right, transparent, var(--primary-accent))" }} />
-            <span className="text-[11px] font-bold tracking-[0.2em] uppercase px-4 py-1.5 rounded-full"
-              style={{ color: "var(--primary-accent)", fontFamily: "Inter, sans-serif", background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.15)" }}>
+        {/* Open Positions Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-5 border-b border-white/10">
+          <div>
+            <p
+              className="text-xs font-semibold tracking-[0.2em] uppercase mb-2"
+              style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+            >
               Careers
-            </span>
-            <div className="h-[1px] w-10 opacity-50" style={{ background: "linear-gradient(to left, transparent, var(--primary-accent))" }} />
+            </p>
+            <h3
+              className="text-2xl sm:text-4xl font-bold text-white tracking-tight"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
+              Explore Open Positions
+            </h3>
           </div>
-          <h3 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "clamp(1.8rem, 3.5vw, 3rem)", color: "#e8f4ff", lineHeight: 1.1 }}>
-            Explore <span style={{ background: "linear-gradient(135deg, var(--primary-accent) 0%, #a78bfa 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Open Positions</span>
-          </h3>
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="w-20 h-[2px] mx-auto mt-4 rounded-full"
-            style={{ background: "linear-gradient(90deg, transparent, var(--primary-accent), #a78bfa, transparent)", transformOrigin: "center" }}
-          />
+
+          <Link
+            to="/open-positions"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-white transition-colors hover:bg-white/[0.06] self-start sm:self-auto"
+            style={{
+              background: "#111114",
+              border: "1px solid rgba(255, 255, 255, 0.12)",
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <span>View All Positions</span>
+            <ArrowRight size={14} />
+          </Link>
         </div>
 
-        
+        {/* Job Listings */}
         {loading ? (
-          <div className="flex justify-center py-10">
-            <div className="w-8 h-8 border-2 border-[var(--primary-accent)] border-t-transparent rounded-full animate-spin"></div>
+          <div className="flex justify-center py-12">
+            <div className="w-7 h-7 border-2 border-white/25 border-t-white rounded-full animate-spin" />
+          </div>
+        ) : displayJobs.length === 0 ? (
+          <div
+            className="rounded-xl p-8 text-center"
+            style={{
+              background: "#111114",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
+            }}
+          >
+            <p className="text-sm text-zinc-300 font-medium" style={{ fontFamily: "Inter, sans-serif" }}>
+              No open positions listed right now — feel free to reach out via our Contact section.
+            </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {displayJobs.map((job, i) => (
               <JobCard key={job._id || job.title} job={job} index={i} onApply={setApplyJob} />
             ))}
           </div>
         )}
-
-        <div className="mt-12 flex justify-center">
-          <Link to="/open-positions">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-3 rounded-full text-sm font-medium flex items-center gap-2 transition-all duration-300 hover:shadow-[0_0_20px_rgba(var(--primary-accent-rgb),0.4)] border border-[var(--primary-accent)] hover:bg-[rgba(var(--primary-accent-rgb),0.1)] text-[#e8f4ff]"
-              style={{ fontFamily: "Inter, sans-serif" }}
-            >
-              View All Positions <ArrowRight size={16} />
-            </motion.button>
-          </Link>
-        </div>
 
         <AnimatePresence>
           {applyJob && <JobApplyModal job={applyJob} onClose={() => setApplyJob(null)} />}

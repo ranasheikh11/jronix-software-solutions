@@ -23,7 +23,7 @@ export function AllPositions() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#020617] via-[#020617]/80 to-transparent" />
         <div className="absolute inset-0 bg-[#020617]/60" />
 
-        <div className="relative h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-16">
+        <div className="relative h-full max-w-[1520px] mx-auto px-6 flex flex-col justify-end pb-16">
           <Link to="/" className="inline-flex items-center gap-2 text-sm text-[#7aa8cc] hover:text-white transition-colors mb-6 w-fit" style={{ fontFamily: "Inter, sans-serif" }}>
             <ArrowLeft size={16} /> Back to Home
           </Link>
@@ -45,7 +45,7 @@ export function AllPositions() {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-[1520px] mx-auto px-6">
         <div className="flex items-center justify-between mb-8">
           <h2 style={{ fontFamily: "Rajdhani, sans-serif", fontWeight: 700, fontSize: "24px", color: "#e8f4ff" }}>All Openings ({jobs.length})</h2>
         </div>

@@ -39,7 +39,7 @@ const Home = () => (
 
 export default function App() {
   return (
-    <div className="overflow-x-hidden" style={{ minHeight: "100vh", backgroundColor: APP_COLORS.bgBase, position: "relative" }}>
+    <div className="overflow-x-clip" style={{ minHeight: "100vh", backgroundColor: APP_COLORS.bgBase, position: "relative" }}>
       
       {/* Global Brand-Matched Atmospheric Mesh & Precision Dot Matrix */}
       <div 
