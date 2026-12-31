@@ -170,9 +170,9 @@ function OrbitalServiceCard({
 
       {/* Card Content positioned inside the wider upper-middle sector */}
       <div
-        className="relative z-10 flex flex-col items-center text-center px-6 pt-7 sm:pt-9"
+        className="relative z-10 flex flex-col items-center text-center px-4 pt-7 sm:pt-9"
         style={{
-          maxWidth: Math.max(180, boxW * 0.7),
+          maxWidth: Math.max(165, boxW * 0.56),
           margin: "0 auto",
         }}
       >
@@ -492,21 +492,6 @@ export function Services() {
           onWheel={handleWheel}
           className="relative w-full h-[390px] sm:h-[530px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
-          {/* Subtle Upper Arc Guide */}
-          <div
-            className="pointer-events-none absolute rounded-full"
-            style={{
-              top: "76%",
-              left: "50%",
-              transform: "translate(-50%, -50%)",
-              width: rOuter * 2.08,
-              height: rOuter * 2.08,
-              border: `1px solid ${APP_COLORS.borderSubtle}`,
-              boxShadow: `0 0 80px ${APP_COLORS.primaryGlow}, inset 0 0 60px rgba(168, 85, 247, 0.14)`,
-              background: `radial-gradient(circle at center, rgba(27, 11, 56, 0.5) 0%, rgba(14, 5, 34, 0.2) 55%, transparent 75%)`,
-            }}
-          />
-
           {/* Center Jronix Logo Hub anchored at bottom-center of the fan */}
           <div
             className="pointer-events-none absolute flex items-center justify-center"
