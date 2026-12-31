@@ -1,10 +1,28 @@
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, useCallback } from "react";
 import { motion, useInView } from "motion/react";
-import { Smartphone, Globe, Server, Pen, Upload, Brain, Layout, ArrowRight, Zap, Code, Sparkles, CheckCircle2, LayoutGrid, Star } from "lucide-react";
-import { Link } from "react-router";
+import {
+  Smartphone,
+  Globe,
+  Server,
+  Pen,
+  Upload,
+  Brain,
+  Layout,
+  ArrowRight,
+  Zap,
+  Code,
+  Sparkles,
+  CheckCircle2,
+  LayoutGrid,
+  Star,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
+import { Link, useNavigate } from "react-router";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
 import { APP_COLORS } from "../../core/appColor";
+import logoImg from "../../imports/logo_round.jpg";
 
 const iconMap: Record<string, any> = {
   mobile: Smartphone,
@@ -19,14 +37,49 @@ const iconMap: Record<string, any> = {
 };
 
 const cardAccents = [
-  { color: "#a855f7", border: "rgba(168, 85, 247, 0.6)", bg: "linear-gradient(155deg, rgba(139, 92, 246, 0.25) 0%, rgba(12, 16, 48, 0.92) 55%, rgba(6, 10, 32, 0.96) 100%)", glow: "rgba(168, 85, 247, 0.28)" },
-  { color: "#38bdf8", border: "rgba(56, 189, 248, 0.6)", bg: "linear-gradient(155deg, rgba(14, 165, 233, 0.24) 0%, rgba(7, 20, 52, 0.92) 55%, rgba(4, 12, 34, 0.96) 100%)", glow: "rgba(56, 189, 248, 0.26)" },
-  { color: "#2dd4bf", border: "rgba(45, 212, 191, 0.65)", bg: "linear-gradient(155deg, rgba(20, 184, 166, 0.26) 0%, rgba(6, 30, 46, 0.92) 55%, rgba(4, 16, 32, 0.96) 100%)", glow: "rgba(45, 212, 191, 0.30)" },
-  { color: "#fb923c", border: "rgba(251, 146, 60, 0.6)", bg: "linear-gradient(155deg, rgba(249, 115, 22, 0.24) 0%, rgba(28, 18, 22, 0.92) 55%, rgba(14, 10, 18, 0.96) 100%)", glow: "rgba(251, 146, 60, 0.26)" },
-  { color: "#60a5fa", border: "rgba(96, 165, 250, 0.6)", bg: "linear-gradient(155deg, rgba(59, 130, 246, 0.24) 0%, rgba(9, 22, 56, 0.92) 55%, rgba(4, 13, 36, 0.96) 100%)", glow: "rgba(59, 130, 246, 0.26)" },
+  {
+    color: "#a855f7",
+    border: "rgba(168, 85, 247, 0.72)",
+    bg: "linear-gradient(160deg, #1b0f38 0%, #0d071e 55%, #070312 100%)",
+    glow: "rgba(168, 85, 247, 0.34)",
+  },
+  {
+    color: "#ec4899",
+    border: "rgba(236, 72, 153, 0.72)",
+    bg: "linear-gradient(160deg, #2a0d2d 0%, #12061c 55%, #070312 100%)",
+    glow: "rgba(236, 72, 153, 0.32)",
+  },
+  {
+    color: "#f59e0b",
+    border: "rgba(245, 158, 11, 0.75)",
+    bg: "linear-gradient(160deg, #29180c 0%, #120a18 55%, #070312 100%)",
+    glow: "rgba(245, 158, 11, 0.32)",
+  },
+  {
+    color: "#38bdf8",
+    border: "rgba(56, 189, 248, 0.72)",
+    bg: "linear-gradient(160deg, #0b1f3a 0%, #080d22 55%, #070312 100%)",
+    glow: "rgba(56, 189, 248, 0.30)",
+  },
+  {
+    color: "#2dd4bf",
+    border: "rgba(45, 212, 191, 0.72)",
+    bg: "linear-gradient(160deg, #09262a 0%, #07101f 55%, #070312 100%)",
+    glow: "rgba(45, 212, 191, 0.30)",
+  },
 ];
 
-function ServiceCard({ service, index }: { service: any; index: number }) {
+function OrbitalServiceCard({
+  service,
+  index,
+  isFront,
+  onSelect,
+}: {
+  service: any;
+  index: number;
+  isFront: boolean;
+  onSelect: () => void;
+}) {
   const [hovered, setHovered] = useState(false);
   const Icon = iconMap[service.icon?.toLowerCase()] || Code;
   const accent = cardAccents[index % cardAccents.length];
@@ -44,33 +97,33 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
     (!rawDesc.includes(" ") && rawDesc.length > 18) ||
     /dfngdkgn|asdf|qwerty|test/i.test(rawDesc);
   const displayDesc = isGibberish
-    ? "Modern, high-performance custom websites engineered with clean code for your business growth."
+    ? "Modern, high-performance custom solutions engineered with clean code for your business growth."
     : rawDesc;
 
   return (
-    <Link
-      to={`/service/${toSlug(service.title)}`}
-      className="relative rounded-2xl overflow-visible cursor-pointer group flex flex-col justify-between items-center text-center p-3.5 sm:p-5 transition-all duration-300 hover:-translate-y-1.5 w-[calc(50%-7px)] lg:w-[calc(33.333%-14px)] xl:w-[calc(20%-16px)]"
-      style={{
-        background: accent.bg,
-        border: `1px solid ${hovered ? accent.color : accent.border}`,
-        boxShadow: hovered
-          ? `0 16px 40px ${accent.glow}, inset 0 0 22px ${accent.color}18`
-          : `0 10px 28px rgba(2, 8, 23, 0.7), 0 0 20px ${accent.glow}`,
-        backdropFilter: "blur(14px)",
-        textDecoration: "none",
-        minHeight: 330,
-      }}
+    <div
+      onClick={onSelect}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
+      className="relative rounded-2xl cursor-pointer group flex flex-col justify-between items-center text-center p-4 sm:p-5 select-none transition-shadow duration-300 w-[215px] sm:w-[248px]"
+      style={{
+        background: accent.bg,
+        border: `1.5px solid ${hovered || isFront ? accent.color : accent.border}`,
+        boxShadow:
+          hovered || isFront
+            ? `0 20px 50px rgba(0,0,0,0.85), 0 0 28px ${accent.glow}`
+            : `0 12px 30px rgba(0,0,0,0.75)`,
+        minHeight: 300,
+        WebkitFontSmoothing: "antialiased",
+      }}
     >
       {/* Most Popular Pill */}
       {isPopular && (
         <div
           className="absolute -top-3 right-4 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[10px] font-bold text-slate-950 shadow-lg"
           style={{
-            background: "linear-gradient(90deg, #2dd4bf, #5eead4)",
-            boxShadow: "0 0 16px rgba(45, 212, 191, 0.55)",
+            background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
+            boxShadow: "0 0 16px rgba(245, 158, 11, 0.55)",
           }}
         >
           <Star size={10} fill="currentColor" />
@@ -80,31 +133,33 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
 
       {/* Top glow flare */}
       <div
-        className="pointer-events-none absolute top-0 left-6 right-6 h-[1.5px] rounded-full"
-        style={{ background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)` }}
+        className="pointer-events-none absolute top-0 left-5 right-5 h-[1.5px] rounded-full"
+        style={{
+          background: `linear-gradient(90deg, transparent, ${accent.color}, transparent)`,
+        }}
       />
 
       <div className="flex flex-col items-center w-full">
         {/* Icon */}
         <div
-          className="w-12 h-12 rounded-xl flex items-center justify-center mb-4 transition-transform duration-300 group-hover:scale-110 mx-auto"
+          className="w-11 h-11 rounded-xl flex items-center justify-center mb-3 transition-transform duration-300 group-hover:scale-110 mx-auto"
           style={{
             background: `${accent.color}22`,
-            border: `1px solid ${accent.color}55`,
-            boxShadow: `0 0 18px ${accent.glow}`,
+            border: `1px solid ${accent.color}66`,
+            boxShadow: `0 0 16px ${accent.glow}`,
           }}
         >
-          <Icon size={22} style={{ color: accent.color }} />
+          <Icon size={20} style={{ color: accent.color }} />
         </div>
 
         {/* Category Pill */}
-        <div className="mb-3">
+        <div className="mb-2.5">
           <span
             className="inline-block text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
             style={{
               background: `${accent.color}24`,
               color: accent.color,
-              border: `1px solid ${accent.color}40`,
+              border: `1px solid ${accent.color}50`,
               fontFamily: "Inter, sans-serif",
             }}
           >
@@ -114,7 +169,7 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
 
         {/* Title */}
         <h3
-          className="font-bold text-white mb-2 leading-snug text-base sm:text-[17px]"
+          className="font-bold text-white mb-1.5 leading-snug text-[15px] sm:text-base"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {service.title}
@@ -122,16 +177,20 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
 
         {/* Description */}
         <p
-          className="text-xs leading-relaxed mb-4 line-clamp-2 w-full break-words"
-          style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+          className="text-xs leading-relaxed mb-3.5 line-clamp-2 w-full break-words"
+          style={{ color: "#e2e8f0", fontFamily: "Inter, sans-serif" }}
         >
           {displayDesc}
         </p>
 
         {/* Checkmark Bullets */}
-        <ul className="space-y-2 mb-4 w-full text-left max-w-[190px] mx-auto">
+        <ul className="space-y-1.5 mb-3 w-full text-left max-w-[185px] mx-auto">
           {bullets.map((b: string) => (
-            <li key={b} className="flex items-center gap-2 text-xs text-slate-200" style={{ fontFamily: "Inter, sans-serif" }}>
+            <li
+              key={b}
+              className="flex items-center gap-2 text-xs text-slate-100"
+              style={{ fontFamily: "Inter, sans-serif" }}
+            >
               <CheckCircle2 size={13} style={{ color: accent.color }} className="shrink-0" />
               <span className="truncate">{b}</span>
             </li>
@@ -140,41 +199,87 @@ function ServiceCard({ service, index }: { service: any; index: number }) {
       </div>
 
       {/* Bottom Centered Circular Arrow */}
-      <div className="flex justify-center pt-2 w-full">
+      <div className="flex justify-center pt-1.5 w-full">
         <span
           className="w-8 h-8 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5"
           style={{
-            background: `${accent.color}1e`,
+            background: `${accent.color}26`,
             border: `1px solid ${accent.border}`,
           }}
         >
           <ArrowRight size={14} />
         </span>
       </div>
-    </Link>
+    </div>
   );
 }
 
 export function Services() {
   const headingRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
   const headingInView = useInView(headingRef, { once: true, margin: "-80px" });
+  const navigate = useNavigate();
+
   const [servicesData, setServicesData] = useState<any[]>([]);
-  const [paused, setPaused] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
+  const [rotation, setRotation] = useState(0); // radians
+  const [boardWidth, setBoardWidth] = useState(1100);
+
+  const targetRotationRef = useRef(0);
+  const currentRotationRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const dragStartXRef = useRef(0);
+  const dragStartRotRef = useRef(0);
+  const dragDistanceRef = useRef(0);
 
   const defaultData = [
-    { title: "App Publishing", description: "End-to-end iOS App Store and Google Play Store deployment, including ASO and compliance checks.", tags: ["APP STORE", "PLAY STORE"], icon: "upload", highlightIcon: "lightning", highlightText: "100% Approval Rate" },
-    { title: "Flutter App Development", description: "Native-feeling, high-performance mobile apps built once and shipped to both stores — faster timelines, one shared codebase.", tags: ["IOS", "ANDROID"], icon: "mobile", highlightIcon: "lightning", highlightText: "Single Codebase" },
-    { title: "WordPress Website Development", description: "Custom admin dashboards that sync straight to your live site — add a service, set its tags, and it appears instantly.", tags: ["WEBSITE", "WORDPRESS"], icon: "globe", highlightIcon: "lightning", highlightText: "Real-Time Sync" },
-    { title: "UI/UX Design", description: "Pixel-perfect, conversion-focused interfaces built with Figma. From wireframes to polished design systems.", tags: ["FIGMA", "DESIGN"], icon: "pen", highlightIcon: "lightning", highlightText: "Premium Quality" },
-    { title: "Backend & API Development", description: "Scalable REST & GraphQL APIs powered by Node.js, FastAPI or Django — secure, documented, and production-ready.", tags: ["API", "SERVER"], icon: "server", highlightIcon: "lightning", highlightText: "99.9% Uptime" },
-    { title: "AI Integration", description: "Integrate OpenAI, Gemini, or custom ML models into your product — chatbots, recommendations, automation.", tags: ["AI", "ML"], icon: "brain", highlightIcon: "lightning", highlightText: "Cutting Edge" },
+    {
+      title: "App Publishing",
+      description:
+        "End-to-end iOS App Store and Google Play Store deployment, including ASO and compliance checks.",
+      tags: ["APP STORE", "PLAY STORE"],
+      icon: "upload",
+    },
+    {
+      title: "Flutter App Development",
+      description:
+        "Native-feeling, high-performance mobile apps built once and shipped to both stores — faster timelines.",
+      tags: ["IOS", "ANDROID"],
+      icon: "mobile",
+    },
+    {
+      title: "WordPress Website Development",
+      description:
+        "Custom admin dashboards that sync straight to your live site — fast, secure, and SEO-ready.",
+      tags: ["WEBSITE", "WORDPRESS"],
+      icon: "globe",
+    },
+    {
+      title: "UI/UX Design",
+      description:
+        "Pixel-perfect, conversion-focused interfaces built with Figma. From wireframes to polished systems.",
+      tags: ["FIGMA", "DESIGN"],
+      icon: "pen",
+    },
+    {
+      title: "Backend & API Development",
+      description:
+        "Scalable REST & GraphQL APIs powered by Node.js, FastAPI or Django — secure and production-ready.",
+      tags: ["API", "SERVER"],
+      icon: "server",
+    },
+    {
+      title: "AI Integration",
+      description:
+        "Integrate OpenAI, Gemini, or custom ML models into your product — chatbots and automation.",
+      tags: ["AI", "ML"],
+      icon: "brain",
+    },
   ];
 
   useEffect(() => {
     const fetchServices = async () => {
       try {
-        const response = await apiClient.get('/services');
+        const response = await apiClient.get("/services");
         if (response.data && response.data.length > 0) {
           setServicesData(response.data);
         } else {
@@ -187,14 +292,88 @@ export function Services() {
     fetchServices();
   }, []);
 
-  // Duplicate for seamless infinite loop
-  const doubled = [...servicesData, ...servicesData];
+  // Track board width for responsive 360° orbit radii
+  useEffect(() => {
+    const updateSize = () => {
+      if (boardRef.current) {
+        setBoardWidth(boardRef.current.clientWidth);
+      }
+    };
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  // Smooth spring-like animation loop for rotation
+  useEffect(() => {
+    let animId = 0;
+    const tick = () => {
+      const diff = targetRotationRef.current - currentRotationRef.current;
+      if (Math.abs(diff) > 0.0005) {
+        currentRotationRef.current += diff * 0.12;
+        setRotation(currentRotationRef.current);
+      }
+      animId = requestAnimationFrame(tick);
+    };
+    animId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(animId);
+  }, []);
+
+  const cards = servicesData.slice(0, 6);
+  const count = cards.length || 1;
+  const stepAngle = (Math.PI * 2) / count;
+
+  const rotateByStep = useCallback(
+    (dir: number) => {
+      targetRotationRef.current += dir * stepAngle;
+    },
+    [stepAngle]
+  );
+
+  // Pointer drag / swipe left & right
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    isDraggingRef.current = true;
+    dragStartXRef.current = e.clientX;
+    dragStartRotRef.current = targetRotationRef.current;
+    dragDistanceRef.current = 0;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (!isDraggingRef.current) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragDistanceRef.current = Math.abs(dx);
+    targetRotationRef.current = dragStartRotRef.current + dx * 0.0055;
+  };
+
+  const handlePointerUp = () => {
+    isDraggingRef.current = false;
+  };
+
+  // Cursor wheel scroll rotates 360° orbit left/right
+  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
+    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+    const delta = horizontal ? e.deltaX : e.deltaY;
+    if (Math.abs(delta) > 0) {
+      targetRotationRef.current -= delta * 0.0032;
+      if (horizontal) {
+        e.preventDefault();
+      }
+    }
+  };
+
+  const isMobile = boardWidth < 640;
+  const radiusX = isMobile
+    ? Math.max(115, boardWidth * 0.34)
+    : Math.min(430, boardWidth * 0.36);
+  const radiusY = isMobile ? 85 : 135;
 
   return (
-    <section id="services" className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70">
-      {/* Heading — full width center */}
-      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-10 md:mb-12">
-        {/* Badge */}
+    <section
+      id="services"
+      className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70"
+    >
+      {/* Heading */}
+      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-6 md:mb-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
@@ -202,20 +381,25 @@ export function Services() {
           style={{
             color: "#ffffff",
             fontFamily: "Inter, sans-serif",
-            background: "rgba(6, 20, 51, 0.85)",
-            border: "1px solid rgba(56, 189, 248, 0.35)",
+            background: APP_COLORS.surfaceCard,
+            border: `1px solid ${APP_COLORS.borderSubtle}`,
           }}
         >
-          <Sparkles size={13} className="text-sky-400" />
+          <Sparkles size={13} style={{ color: APP_COLORS.highlight }} />
           <span>Our Services</span>
         </motion.div>
 
-        {/* Title */}
         <motion.h2
           initial={{ opacity: 0, y: 24 }}
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.1 }}
-          style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4.5vw, 3.35rem)", lineHeight: 1.1, letterSpacing: "-0.02em" }}
+          style={{
+            fontFamily: "Inter, sans-serif",
+            fontWeight: 700,
+            fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+          }}
         >
           <span style={{ color: "#ffffff" }}>Everything You Need to </span>
           <span
@@ -235,22 +419,145 @@ export function Services() {
           animate={headingInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 }}
           className="text-sm leading-relaxed max-w-xl mx-auto mt-4"
-          style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
+          style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
         >
-          Full-spectrum digital services — design, build, launch, and grow. One team, every skill.
+          Swipe or scroll over the 360° board to explore our services around the Jronix core.
         </motion.p>
       </div>
 
-      {/* Centered Responsive Cards Flex-Grid */}
-      {servicesData.length > 0 && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex flex-wrap justify-center gap-3.5 sm:gap-5 pt-3">
-            {servicesData.slice(0, 5).map((s, i) => (
-              <ServiceCard key={`${s.title}-${i}`} service={s} index={i} />
-            ))}
+      {/* 360° Interactive Orbital Board */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 relative">
+        <div
+          ref={boardRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onWheel={handleWheel}
+          className="relative w-full h-[540px] sm:h-[630px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
+        >
+          {/* Orbital Board Rings */}
+          <div
+            className="pointer-events-none absolute rounded-full"
+            style={{
+              width: radiusX * 2.05,
+              height: radiusY * 2.15,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
+              boxShadow: `0 0 60px ${APP_COLORS.primaryGlow}, inset 0 0 50px ${APP_COLORS.secondaryGlow}`,
+              background: `radial-gradient(ellipse at center, rgba(168, 85, 247, 0.08) 0%, rgba(7, 3, 18, 0.2) 65%, transparent 100%)`,
+            }}
+          />
+          <div
+            className="pointer-events-none absolute rounded-full"
+            style={{
+              width: radiusX * 1.45,
+              height: radiusY * 1.5,
+              border: `1px dashed rgba(245, 158, 11, 0.28)`,
+            }}
+          />
+
+          {/* Center Jronix Logo Hub */}
+          <div
+            className="pointer-events-none absolute flex items-center justify-center"
+            style={{ zIndex: 20 }}
+          >
+            <div
+              className="absolute w-40 h-40 sm:w-52 sm:h-52 rounded-full blur-2xl opacity-55"
+              style={{
+                background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
+              }}
+            />
+            <img
+              src={logoImg}
+              alt="Jronix Center Core"
+              draggable={false}
+              className="relative w-28 h-28 sm:w-40 sm:h-40 rounded-full object-contain mix-blend-screen"
+            />
           </div>
+
+          {/* 360° Orbiting Crystal-Sharp Cards */}
+          {cards.map((service, i) => {
+            const angle = rotation + i * stepAngle;
+            const sin = Math.sin(angle);
+            const cos = Math.cos(angle); // +1 = front, -1 = back
+
+            const x = Math.round(sin * radiusX);
+            const y = Math.round(cos * radiusY);
+            const isFront = cos > 0.55;
+            const zIndex = cos >= 0 ? 30 + Math.round(cos * 15) : 10 + Math.round((cos + 1) * 5);
+            const opacity = cos >= 0 ? 1 : 0.62 + (cos + 1) * 0.38;
+
+            return (
+              <div
+                key={`${service.title}-${i}`}
+                style={{
+                  position: "absolute",
+                  transform: `translate3d(${x}px, ${y}px, 0)`,
+                  zIndex,
+                  opacity,
+                  transition: isDraggingRef.current ? "none" : "opacity 0.15s ease",
+                }}
+              >
+                <OrbitalServiceCard
+                  service={service}
+                  index={i}
+                  isFront={isFront}
+                  onSelect={() => {
+                    if (dragDistanceRef.current < 8) {
+                      navigate(`/service/${toSlug(service.title)}`);
+                    }
+                  }}
+                />
+              </div>
+            );
+          })}
+
+          {/* Left / Right Swipe Controls */}
+          <button
+            type="button"
+            onClick={() => rotateByStep(1)}
+            aria-label="Rotate services left"
+            className="hidden sm:flex absolute left-2 md:left-4 z-50 w-11 h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+            style={{
+              background: APP_COLORS.surfaceCard,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
+              boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
+            }}
+          >
+            <ChevronLeft size={20} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => rotateByStep(-1)}
+            aria-label="Rotate services right"
+            className="hidden sm:flex absolute right-2 md:right-4 z-50 w-11 h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+            style={{
+              background: APP_COLORS.surfaceCard,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
+              boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
+            }}
+          >
+            <ChevronRight size={20} />
+          </button>
         </div>
-      )}
+
+        {/* Helper hint */}
+        <div className="text-center mt-2">
+          <span
+            className="inline-flex items-center gap-2 text-xs px-3.5 py-1 rounded-full"
+            style={{
+              color: APP_COLORS.textSecondary,
+              background: APP_COLORS.surfaceCard,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <span>Drag Left / Right or Scroll Mouse Wheel to Spin 360°</span>
+          </span>
+        </div>
+      </div>
 
       {/* CTA */}
       <motion.div
@@ -261,7 +568,10 @@ export function Services() {
         className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 md:mt-12 px-6"
       >
         <button
-          onClick={() => { const el = document.getElementById("contact"); if (el) el.scrollIntoView({ behavior: "smooth" }); }}
+          onClick={() => {
+            const el = document.getElementById("contact");
+            if (el) el.scrollIntoView({ behavior: "smooth" });
+          }}
           className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
           style={{
             background: APP_COLORS.primaryGradient,
@@ -276,12 +586,12 @@ export function Services() {
           to="/services"
           className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
           style={{
-            background: "rgba(6, 20, 51, 0.8)",
-            border: "1px solid rgba(56, 189, 248, 0.35)",
+            background: APP_COLORS.surfaceCard,
+            border: `1px solid ${APP_COLORS.borderSubtle}`,
             fontFamily: "Inter, sans-serif",
           }}
         >
-          <LayoutGrid size={15} className="text-sky-400" />
+          <LayoutGrid size={15} style={{ color: APP_COLORS.highlight }} />
           <span>View All Services</span>
         </Link>
       </motion.div>
