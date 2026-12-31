@@ -355,10 +355,10 @@ export function Hero() {
 
                   {/* Tying Ring on the BACKSIDE of the Logo */}
                   <div
-                    className="w-4 h-4 rounded-full -mb-2 relative z-0"
+                    className="w-6 h-6 rounded-full -mb-2.5 relative z-0"
                     style={{
-                      border: `2px solid ${APP_COLORS.highlight}`,
-                      boxShadow: `0 0 10px ${APP_COLORS.tertiaryGlow}, inset 0 0 4px rgba(255,255,255,0.45)`,
+                      border: `2.5px solid ${APP_COLORS.tertiary}`,
+                      boxShadow: `0 0 12px ${APP_COLORS.tertiaryGlow}, inset 0 0 5px rgba(255,255,255,0.45)`,
                       background: "transparent",
                     }}
                   />
