@@ -733,52 +733,21 @@ export function Navbar() {
 
         {/* Right Controls */}
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex relative items-center">
-            {/* Hanging Ring + Cord Stub on the BACKSIDE of "Get a Quote" (hides on scroll) */}
-            {!scrolled && location.pathname === "/" && (
-              <div className="hidden lg:flex flex-col items-center absolute -bottom-[17px] left-1/2 -translate-x-1/2 z-0 pointer-events-none">
-                <div
-                  className="w-5 h-5 rounded-full"
-                  style={{
-                    border: "2.5px solid transparent",
-                    backgroundImage: `linear-gradient(${APP_COLORS.bgDeep}, ${APP_COLORS.bgDeep}), linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #b45309 100%)`,
-                    backgroundOrigin: "border-box",
-                    backgroundClip: "padding-box, border-box",
-                    boxShadow: `0 2px 8px rgba(0,0,0,0.8), 0 0 10px ${APP_COLORS.tertiaryGlow}`,
-                  }}
-                />
-                {/* Tiny Knot + Stub connecting ring down to header edge */}
-                <div
-                  className="w-1.5 h-1.5 rounded-full -mt-1"
-                  style={{
-                    background: "linear-gradient(135deg, #fde047, #d97706)",
-                  }}
-                />
-                <div
-                  className="w-[2px] h-1.5"
-                  style={{
-                    background: `linear-gradient(180deg, ${APP_COLORS.highlight}, ${APP_COLORS.secondary})`,
-                  }}
-                />
-              </div>
-            )}
-
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              animate={{ boxShadow: [`0 0 0px ${APP_COLORS.primaryGlow}`, `0 0 22px ${APP_COLORS.secondaryGlow}`, `0 0 0px ${APP_COLORS.primaryGlow}`] }}
-              transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
-              onClick={() => scrollTo("contact")}
-              className="flex items-center gap-2 px-7 py-3 rounded-full text-[15px] font-semibold transition-all duration-300 relative z-10 overflow-hidden group shadow-lg"
-              style={{ background: APP_COLORS.primaryGradient, color: APP_COLORS.textPrimary, fontFamily: "Inter, sans-serif" }}
-            >
-              <span className="relative z-10 flex items-center gap-2">
-                <span>Get a Quote</span>
-                <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
-              </span>
-              <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: APP_COLORS.primaryGradientHover }} />
-            </motion.button>
-          </div>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            animate={{ boxShadow: [`0 0 0px ${APP_COLORS.primaryGlow}`, `0 0 22px ${APP_COLORS.secondaryGlow}`, `0 0 0px ${APP_COLORS.primaryGlow}`] }}
+            transition={{ boxShadow: { repeat: Infinity, duration: 2 } }}
+            onClick={() => scrollTo("contact")}
+            className="hidden sm:flex items-center gap-2 px-7 py-3 rounded-full text-[15px] font-semibold transition-all duration-300 relative overflow-hidden group shadow-lg"
+            style={{ background: APP_COLORS.primaryGradient, color: APP_COLORS.textPrimary, fontFamily: "Inter, sans-serif" }}
+          >
+            <span className="relative z-10 flex items-center gap-2">
+              <span>Get a Quote</span>
+              <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+            </span>
+            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: APP_COLORS.primaryGradientHover }} />
+          </motion.button>
 
           <button
             className="lg:hidden p-2 rounded-lg bg-white/[0.04]"
