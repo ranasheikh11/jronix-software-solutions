@@ -374,11 +374,11 @@ export function Services() {
   };
 
   const isMobile = boardWidth < 640;
-  // Full-screen 3-card sizing
+  // Full-screen 3-card sizing with clean non-overlapping gaps
   const cardWidth = isMobile
-    ? Math.min(275, boardWidth - 48)
-    : Math.min(410, Math.max(270, (boardWidth - 110) / 3));
-  const stepX = isMobile ? cardWidth + 24 : cardWidth + 28;
+    ? Math.min(270, boardWidth - 52)
+    : Math.min(395, Math.max(260, (boardWidth - 150) / 3));
+  const stepX = isMobile ? cardWidth + 28 : cardWidth + 46;
 
   return (
     <section
@@ -449,9 +449,9 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[520px] sm:h-[550px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
+          className="relative w-full h-[530px] sm:h-[580px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
         >
-          {/* 3 Visible 4-Corner Cards spanning Full Width */}
+          {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
           {cards.map((service, i) => {
             let diff = (((i - pos) % count) + count) % count;
             if (diff > count / 2) diff -= count;
@@ -461,8 +461,8 @@ export function Services() {
             const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
 
             const x = Math.round(diff * stepX);
-            const y = Math.round(Math.pow(absDiff, 1.5) * 28) - 55;
-            const tiltDeg = diff * 7.5;
+            const y = Math.round(Math.pow(absDiff, 1.6) * 44) - 70;
+            const tiltDeg = diff * 12;
             const isCenter = absDiff < 0.35;
             const zIndex = 30 - Math.round(absDiff * 10);
 
