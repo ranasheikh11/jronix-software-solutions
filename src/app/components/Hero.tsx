@@ -31,8 +31,10 @@ export function Hero() {
   const smoothX = useSpring(mouseX, { stiffness: 120, damping: 24 });
   const smoothY = useSpring(mouseY, { stiffness: 120, damping: 24 });
 
-  const pendulumRotate = useTransform(smoothX, [-0.5, 0.5], [10, -10]);
-  const pendulumX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const pendulumRotate = useTransform(smoothX, [-0.5, 0.5], [8, -8]);
+  const pendulumX = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
+  const pullY = useMotionValue(0);
+  const threadHeight = useTransform(pullY, (v) => 168 + Math.max(0, v));
   const auraX = useTransform(smoothX, [-0.5, 0.5], ["-25%", "25%"]);
   const auraY = useTransform(smoothY, [-0.5, 0.5], ["-25%", "25%"]);
 
@@ -265,67 +267,145 @@ export function Hero() {
         />
       </motion.div>
 
-      {/* Hanging Jronix Logo from "Get a Quote" Button */}
+      {/* Hanging Jronix Logo from center of "Get a Quote" Button */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none z-20">
         <div className="max-w-7xl mx-auto px-6 relative h-full">
-          <motion.div
-            initial={{ opacity: 0, y: -30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-            style={{
-              rotate: pendulumRotate,
-              x: pendulumX,
-              transformOrigin: "top center",
-            }}
-            className="pointer-events-auto absolute top-[62px] right-6 flex flex-col items-center"
-          >
+          {/* Exact horizontal center of the "Get a Quote" button (~108px from right edge of max-w-7xl) */}
+          <div className="absolute top-[60px] right-[108px] translate-x-1/2">
             <motion.div
-              animate={{ rotate: [-1.5, 1.5, -1.5] }}
-              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-              whileHover={{ scale: 1.05, rotate: 6 }}
-              style={{ transformOrigin: "top center" }}
-              className="flex flex-col items-center cursor-pointer"
+              initial={{ opacity: 0, y: -30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+              style={{
+                rotate: pendulumRotate,
+                x: pendulumX,
+                transformOrigin: "top center",
+              }}
+              className="pointer-events-auto flex flex-col items-center"
             >
-              {/* Top Thread Anchor Dot */}
-              <div
-                className="w-2 h-2 rounded-full"
-                style={{
-                  background: APP_COLORS.highlight,
-                  boxShadow: `0 0 10px ${APP_COLORS.tertiary}`,
-                }}
-              />
+              <motion.div
+                animate={{ rotate: [-1.4, 1.4, -1.4] }}
+                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+                style={{ transformOrigin: "top center" }}
+                className="flex flex-col items-center"
+              >
+                {/* Realistic Anchor Pin under "Get a Quote" */}
+                <div
+                  className="w-2.5 h-2.5 rounded-full relative z-20"
+                  style={{
+                    background: "radial-gradient(circle at 35% 35%, #fef08a, #d97706 70%, #78350f 100%)",
+                    boxShadow: `0 2px 6px rgba(0,0,0,0.8), 0 0 10px ${APP_COLORS.tertiaryGlow}`,
+                  }}
+                />
 
-              {/* Hanging Thread (Suta) */}
-              <div
-                className="w-[1.5px] h-28 xl:h-32"
-                style={{
-                  background: `linear-gradient(180deg, ${APP_COLORS.highlight} 0%, ${APP_COLORS.secondary} 55%, ${APP_COLORS.primary} 100%)`,
-                  boxShadow: `0 0 8px ${APP_COLORS.secondaryGlow}`,
-                }}
-              />
+                {/* Realistic Long Twisted Thread (stretches when logo is pulled down) */}
+                <motion.div
+                  style={{ height: threadHeight }}
+                  className="w-[3px] relative overflow-hidden -mt-0.5"
+                >
+                  <svg
+                    width="3"
+                    height="100%"
+                    preserveAspectRatio="none"
+                    className="w-full h-full block"
+                  >
+                    <defs>
+                      <pattern
+                        id="twistedCord"
+                        width="3"
+                        height="8"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <rect width="3" height="8" fill="#5b21b6" opacity="0.55" />
+                        <path
+                          d="M0 0 L3 4 L0 8"
+                          stroke="#fbbf24"
+                          strokeWidth="1.1"
+                          fill="none"
+                          opacity="0.85"
+                        />
+                        <path
+                          d="M3 0 L0 4 L3 8"
+                          stroke="#ec4899"
+                          strokeWidth="0.9"
+                          fill="none"
+                          opacity="0.65"
+                        />
+                      </pattern>
+                    </defs>
+                    <rect width="3" height="100%" fill="url(#twistedCord)" />
+                  </svg>
+                </motion.div>
 
-              {/* Tying Ring on Top of Logo */}
-              <div
-                className="w-6 h-6 rounded-full -mb-2.5 relative z-10"
-                style={{
-                  border: `2.5px solid ${APP_COLORS.highlight}`,
-                  boxShadow: `0 0 12px ${APP_COLORS.tertiaryGlow}, inset 0 0 4px rgba(255,255,255,0.4)`,
-                  background: "transparent",
-                }}
-              />
+                {/* Draggable Ring + Logo (pull down to go to Get a Quote / Contact) */}
+                <motion.div
+                  drag="y"
+                  dragConstraints={{ top: 0, bottom: 110 }}
+                  dragElastic={0.18}
+                  dragSnapToOrigin
+                  whileHover={{ scale: 1.04 }}
+                  whileDrag={{ scale: 1.02 }}
+                  onDragEnd={(_, info) => {
+                    if (info.offset.y > 45) {
+                      scrollTo("contact");
+                    }
+                  }}
+                  style={{ y: pullY }}
+                  className="group relative flex flex-col items-center cursor-grab active:cursor-grabbing -mt-1"
+                >
+                  {/* Small Thread Knot */}
+                  <div
+                    className="w-2 h-2 rounded-full relative z-0 -mb-1"
+                    style={{
+                      background: "linear-gradient(135deg, #fde047, #d97706)",
+                      boxShadow: "0 1px 4px rgba(0,0,0,0.8)",
+                    }}
+                  />
 
-              {/* Logo Only (No Background Container) */}
-              <img
-                src={logoImg}
-                alt="Jronix Emblem"
-                draggable={false}
-                className="w-64 h-64 xl:w-72 xl:h-72 rounded-full object-contain mix-blend-screen select-none"
-                style={{
-                  filter: `drop-shadow(0 12px 28px ${APP_COLORS.primaryGlow})`,
-                }}
-              />
+                  {/* Tying Ring on the BACKSIDE of the Logo */}
+                  <div
+                    className="w-7 h-7 rounded-full -mb-4 relative z-0"
+                    style={{
+                      border: "3px solid transparent",
+                      backgroundImage: `linear-gradient(${APP_COLORS.bgBase}, ${APP_COLORS.bgBase}), linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #b45309 100%)`,
+                      backgroundOrigin: "border-box",
+                      backgroundClip: "padding-box, border-box",
+                      boxShadow: `0 4px 12px rgba(0,0,0,0.75), 0 0 12px ${APP_COLORS.tertiaryGlow}`,
+                    }}
+                  />
+
+                  {/* Logo Only (in front of ring, opaque inner disc hides ring backside) */}
+                  <div className="relative z-10 flex items-center justify-center">
+                    <div
+                      className="absolute w-[88%] h-[88%] rounded-full"
+                      style={{ backgroundColor: APP_COLORS.bgBase }}
+                    />
+                    <img
+                      src={logoImg}
+                      alt="Jronix Emblem — Pull down for a Quote"
+                      draggable={false}
+                      className="relative z-10 w-60 h-60 xl:w-68 xl:h-68 rounded-full object-contain mix-blend-screen select-none pointer-events-none"
+                      style={{
+                        filter: `drop-shadow(0 16px 32px ${APP_COLORS.primaryGlow})`,
+                      }}
+                    />
+                  </div>
+
+                  {/* Subtle Hover Hint */}
+                  <span
+                    className="mt-1 px-3 py-1 rounded-full text-[11px] font-medium tracking-wide opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+                    style={{
+                      background: APP_COLORS.surfaceCard,
+                      color: APP_COLORS.textSecondary,
+                      fontFamily: "Inter, sans-serif",
+                    }}
+                  >
+                    Pull down for Quote ↓
+                  </span>
+                </motion.div>
+              </motion.div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </div>
 
