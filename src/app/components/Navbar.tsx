@@ -237,10 +237,7 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav
-          className="hidden lg:flex items-center gap-1.5 px-2 py-1.5 rounded-full"
-          style={{
-            background: "rgba(255, 255, 255, 0.03)",
-          }}
+          className="hidden lg:flex items-center gap-1.5"
           onMouseLeave={handleMouseLeave}
         >
           {navLinks.map((link) => {
