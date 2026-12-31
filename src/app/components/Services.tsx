@@ -362,10 +362,7 @@ export function Services() {
   };
 
   const isMobile = boardWidth < 640;
-  const radiusX = isMobile
-    ? Math.max(115, boardWidth * 0.34)
-    : Math.min(430, boardWidth * 0.37);
-  const radiusY = isMobile ? 165 : 210;
+  const radius = isMobile ? 155 : 225;
 
   return (
     <section
@@ -435,41 +432,32 @@ export function Services() {
           onPointerLeave={handlePointerUp}
           onPointerCancel={handlePointerUp}
           onWheel={handleWheel}
-          className="relative w-full h-[610px] sm:h-[710px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
+          className="relative w-full h-[540px] sm:h-[740px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-visible"
         >
-          {/* Teen Patti Style Circular/Oval Board */}
+          {/* Subtle Circular Board Track around the Center Logo */}
           <div
-            className="pointer-events-none absolute rounded-[999px]"
+            className="pointer-events-none absolute rounded-full"
             style={{
-              width: radiusX * 2.15,
-              height: radiusY * 2.15,
-              border: `2px solid ${APP_COLORS.borderGlow}`,
-              boxShadow: `0 0 80px ${APP_COLORS.primaryGlow}, inset 0 0 70px rgba(168, 85, 247, 0.22)`,
-              background: `radial-gradient(ellipse at center, #1b0b38 0%, #0e0522 62%, #070312 100%)`,
-            }}
-          />
-          <div
-            className="pointer-events-none absolute rounded-[999px]"
-            style={{
-              width: radiusX * 1.85,
-              height: radiusY * 1.85,
-              border: `1.5px solid rgba(245, 158, 11, 0.38)`,
+              width: radius * 2.9,
+              height: radius * 2.9,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
+              boxShadow: `0 0 80px ${APP_COLORS.primaryGlow}, inset 0 0 60px rgba(168, 85, 247, 0.14)`,
+              background: `radial-gradient(circle at center, rgba(27, 11, 56, 0.55) 0%, rgba(14, 5, 34, 0.25) 55%, transparent 75%)`,
             }}
           />
           <div
             className="pointer-events-none absolute rounded-full"
             style={{
-              width: isMobile ? 132 : 176,
-              height: isMobile ? 132 : 176,
-              border: `1.5px dashed rgba(236, 72, 153, 0.45)`,
-              boxShadow: `0 0 40px ${APP_COLORS.secondaryGlow}`,
+              width: radius * 1.45,
+              height: radius * 1.45,
+              border: `1.5px dashed rgba(245, 158, 11, 0.35)`,
             }}
           />
 
-          {/* Center Jronix Logo Hub (always clear at center of board) */}
+          {/* Center Jronix Logo Hub */}
           <div
             className="pointer-events-none absolute flex items-center justify-center"
-            style={{ zIndex: 25 }}
+            style={{ zIndex: 30 }}
           >
             <div
               className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full blur-2xl opacity-65"
@@ -485,24 +473,21 @@ export function Services() {
             />
           </div>
 
-          {/* 360° Orbiting Crystal-Sharp Cards */}
+          {/* 360° Radial Fan Cards around the Center Logo (Teen Patti Sketch Layout) */}
           {cards.map((service, i) => {
-            const angle = rotation + i * stepAngle;
-            const sin = Math.sin(angle);
-            const cos = Math.cos(angle); // +1 = front, -1 = back
-
-            const x = Math.round(sin * radiusX);
-            const y = Math.round(cos * radiusY);
-            const isFront = cos > 0.55;
-            const zIndex = cos >= 0 ? 30 + Math.round(cos * 15) : 10 + Math.round((cos + 1) * 5);
-            const opacity = cos >= 0 ? 1 : 0.85 + (cos + 1) * 0.15;
+            const angleRad = rotation + i * stepAngle;
+            const angleDeg = (angleRad * 180) / Math.PI;
+            const cos = Math.cos(angleRad); // +1 = top center, -1 = bottom
+            const isFront = cos > 0.65;
+            const zIndex = cos >= 0 ? 25 + Math.round(cos * 10) : 10 + Math.round((cos + 1) * 5);
+            const opacity = cos >= -0.2 ? 1 : 0.72;
 
             return (
               <div
                 key={`${service.title}-${i}`}
                 style={{
                   position: "absolute",
-                  transform: `translate3d(${x}px, ${y}px, 0)`,
+                  transform: `rotate(${angleDeg}deg) translate3d(0, -${radius}px, 0)`,
                   zIndex,
                   opacity,
                   transition: isDraggingRef.current ? "none" : "opacity 0.15s ease",
