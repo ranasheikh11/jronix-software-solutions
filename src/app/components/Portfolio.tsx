@@ -38,7 +38,7 @@ export function normalizeCategory(cat?: string): string {
 
 export const categoryMeta: Record<string, { color: string; glow: string; icon: any; label: string }> = {
   All: {
-    color: "#22d3ee",
+    color: "#ff7a00",
     glow: "rgba(255, 255, 255, 0.14)",
     icon: Sparkles,
     label: "All Works",
@@ -56,19 +56,19 @@ export const categoryMeta: Record<string, { color: string; glow: string; icon: a
     label: "Mobile Apps",
   },
   "WordPress & CMS": {
-    color: "#60a5fa",
+    color: "#ec4899",
     glow: "rgba(96, 165, 250, 0.25)",
     icon: Layers,
     label: "WordPress & CMS",
   },
   "UI/UX Design": {
-    color: "#22d3ee",
+    color: "#ff7a00",
     glow: "rgba(244, 114, 182, 0.25)",
     icon: Box,
     label: "UI/UX Design",
   },
   default: {
-    color: "#22d3ee",
+    color: "#ff7a00",
     glow: "rgba(255, 255, 255, 0.14)",
     icon: Code2,
     label: "Custom Software",
@@ -138,7 +138,7 @@ export function ProjectQuickViewModal({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
-        className="relative w-full max-w-4xl rounded-3xl overflow-hidden border border-white/10 shadow-2xl my-8"
+        className="relative w-full max-w-4xl rounded-3xl overflow-hidden border border-pink-500/20 shadow-2xl my-8"
         style={{
           background: "linear-gradient(135deg, rgba(8, 18, 36, 0.98) 0%, rgba(5, 12, 26, 0.98) 100%)",
           boxShadow: `0 25px 80px -15px ${meta.glow}, 0 0 0 1px rgba(255, 255, 255, 0.08)`,
@@ -146,7 +146,7 @@ export function ProjectQuickViewModal({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header bar */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-white/[0.02]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-pink-500/20 bg-white/[0.02]">
           <div className="flex items-center gap-3">
             <span
               className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold"
@@ -161,7 +161,7 @@ export function ProjectQuickViewModal({
               {normalizeCategory(project.category)}
             </span>
             {project.isFeatured && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-cyan-300">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-pink-300">
                 <Star size={10} fill="currentColor" /> Featured
               </span>
             )}
@@ -185,12 +185,12 @@ export function ProjectQuickViewModal({
         {/* Modal Body */}
         <div className="p-6 sm:p-8 max-h-[80vh] overflow-y-auto">
           {/* Mockup Frame */}
-          <div className="rounded-2xl overflow-hidden border border-white/10 bg-[#070f1e] shadow-xl mb-6">
+          <div className="rounded-2xl overflow-hidden border border-pink-500/20 bg-[#070f1e] shadow-xl mb-6">
             {/* Browser top chrome */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-black/40 border-b border-white/5">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-pink-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.05] text-[11px] text-slate-400 font-mono">
@@ -225,7 +225,7 @@ export function ProjectQuickViewModal({
                   <button
                     key={idx}
                     onClick={() => setSelectedImg(img)}
-                    className={`shrink-0 w-16 h-10 rounded-lg overflow-hidden border transition-all ${selectedImg === img ? "border-zinc-400 scale-105" : "border-white/10 opacity-60 hover:opacity-100"
+                    className={`shrink-0 w-16 h-10 rounded-lg overflow-hidden border transition-all ${selectedImg === img ? "border-zinc-400 scale-105" : "border-pink-500/20 opacity-60 hover:opacity-100"
                       }`}
                   >
                     <img src={img} alt={`Thumb ${idx}`} className="w-full h-full object-cover" />
@@ -261,7 +261,7 @@ export function ProjectQuickViewModal({
                     {(project.techStack || project.tags || []).map((tech: string) => (
                       <span
                         key={tech}
-                        className="text-xs font-medium px-3 py-1 rounded-lg bg-white/[0.05] border border-white/10 text-slate-200"
+                        className="text-xs font-medium px-3 py-1 rounded-lg bg-white/[0.05] border border-pink-500/20 text-slate-200"
                         style={{ fontFamily: "Inter, sans-serif" }}
                       >
                         {tech}
@@ -273,7 +273,7 @@ export function ProjectQuickViewModal({
             </div>
 
             {/* Action Card */}
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-col gap-3">
+            <div className="p-5 rounded-2xl bg-white/[0.03] border border-pink-500/20 flex flex-col gap-3">
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 font-mono mb-1">
                 Project Actions
               </h4>
@@ -300,7 +300,7 @@ export function ProjectQuickViewModal({
                   href={playStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-white border border-pink-500/20 transition-all"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
                   <Smartphone size={15} className="text-emerald-400" />
@@ -313,7 +313,7 @@ export function ProjectQuickViewModal({
                   href={appStore}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 transition-all"
+                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-white border border-pink-500/20 transition-all"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
                   <Smartphone size={15} className="text-zinc-400" />
@@ -323,7 +323,7 @@ export function ProjectQuickViewModal({
 
               <button
                 onClick={() => onViewCaseStudy(project._id || project.id)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-zinc-300 border border-sky-500/30 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-pink-500/10 hover:bg-pink-500/20 text-zinc-300 border border-pink-500/30 transition-all"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
                 <span>Full Case Study</span>
@@ -412,7 +412,7 @@ export function ProjectCard({
       >
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-pink-500/70" />
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
         </div>
 
@@ -481,7 +481,7 @@ export function ProjectCard({
             {normalizedCat}
           </span>
           {project.isFeatured && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md bg-zinc-500/20 border border-zinc-400/40 text-cyan-300">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md bg-zinc-500/20 border border-zinc-400/40 text-pink-300">
               <Star size={9} fill="currentColor" /> Featured
             </span>
           )}
@@ -500,7 +500,7 @@ export function ProjectCard({
               onClick={(e) => e.stopPropagation()}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-white shadow-lg backdrop-blur-md transition-all hover:scale-105"
               style={{
-                background: "linear-gradient(135deg, rgba(37,99,235,0.9), rgba(59,130,246,0.9))",
+                background: "linear-gradient(135deg, rgba(37,99,235,0.9), rgba(236, 72, 153,0.9))",
                 border: "1px solid rgba(255,255,255,0.2)"
               }}
             >
@@ -610,7 +610,7 @@ function ProjectSpotlightCard({
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className="relative rounded-3xl overflow-hidden border border-white/10 p-1 sm:p-2 mb-10 group"
+      className="relative rounded-3xl overflow-hidden border border-pink-500/20 p-1 sm:p-2 mb-10 group"
       style={{
         background: "linear-gradient(135deg, rgba(14,28,54,0.85) 0%, rgba(6,14,30,0.95) 100%)",
         boxShadow: `0 20px 70px -15px ${color}20, 0 0 0 1px ${color}20`,
@@ -632,13 +632,13 @@ function ProjectSpotlightCard({
         <div className="lg:col-span-7">
           <div
             onClick={onClick}
-            className="rounded-2xl overflow-hidden border border-white/10 bg-[#070f1e] shadow-2xl cursor-pointer group/mockup relative"
+            className="rounded-2xl overflow-hidden border border-pink-500/20 bg-[#070f1e] shadow-2xl cursor-pointer group/mockup relative"
           >
             {/* Browser top chrome */}
             <div className="flex items-center justify-between px-4 py-2.5 bg-black/40 border-b border-white/5">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-pink-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-[11px] text-slate-300 font-mono">
@@ -670,7 +670,7 @@ function ProjectSpotlightCard({
 
               {/* View Overlay Button */}
               <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/mockup:opacity-100 transition-opacity duration-300 bg-black/40 backdrop-blur-xs">
-                <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-blue-600/90 shadow-xl border border-white/20">
+                <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold text-white bg-violet-600/90 shadow-xl border border-white/20">
                   <Eye size={14} />
                   <span>Inspect Case Study</span>
                 </span>
@@ -686,9 +686,9 @@ function ProjectSpotlightCard({
             <span
               className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
               style={{
-                background: "rgba(6, 182, 212, 0.15)",
-                border: "1px solid rgba(6, 182, 212, 0.4)",
-                color: "#06b6d4",
+                background: "rgba(236, 72, 153, 0.15)",
+                border: "1px solid rgba(236, 72, 153, 0.4)",
+                color: "#ec4899",
                 fontFamily: "Inter, sans-serif"
               }}
             >
@@ -696,7 +696,7 @@ function ProjectSpotlightCard({
               Flagship Showcase
             </span>
             <span
-              className="text-xs font-semibold px-2.5 py-1 rounded-full text-slate-300 bg-white/[0.05] border border-white/10"
+              className="text-xs font-semibold px-2.5 py-1 rounded-full text-slate-300 bg-white/[0.05] border border-pink-500/20"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
               {normalizeCategory(project.category)}
@@ -727,7 +727,7 @@ function ProjectSpotlightCard({
                 {(project.techStack || project.tags || []).map((t: string) => (
                   <span
                     key={t}
-                    className="text-xs font-medium px-3 py-1 rounded-lg bg-white/[0.06] border border-white/10 text-slate-200"
+                    className="text-xs font-medium px-3 py-1 rounded-lg bg-white/[0.06] border border-pink-500/20 text-slate-200"
                     style={{ fontFamily: "Inter, sans-serif" }}
                   >
                     {t}
@@ -921,12 +921,12 @@ function ParallaxProjectCard({
               <div className="flex items-center justify-between gap-3 mb-3">
                 <span
                   className="text-[11px] font-semibold uppercase tracking-[0.18em]"
-                  style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+                  style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
                 >
                   Featured Case Study
                 </span>
                 {project.isFeatured && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-cyan-300">
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-pink-300">
                     <Star size={10} fill="currentColor" /> Featured
                   </span>
                 )}
@@ -966,7 +966,7 @@ function ParallaxProjectCard({
               )}
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-white/10">
+            <div className="flex items-center justify-between pt-4 border-t border-pink-500/20">
               <span
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform duration-300 group-hover:scale-105"
                 style={{
@@ -1074,21 +1074,21 @@ function Interactive3DShowcase({
           <div className="px-4 py-2.5 flex items-center justify-between bg-[#111114]/90 border-b border-zinc-400/20">
             <div className="flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
-              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-pink-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-pink-400" />
             </div>
             <div className="text-[10px] font-mono text-zinc-200/80 bg-zinc-500/10 px-2.5 py-0.5 rounded-full border border-zinc-400/20">
               jronix.agency
             </div>
             <div className="flex gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-zinc-400/70" />
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/70" />
+              <span className="w-1.5 h-1.5 rounded-full bg-pink-400/70" />
             </div>
           </div>
 
           {/* Mini Mockup Body */}
           <div className="p-4 sm:p-5 text-white relative">
-            <div className="flex items-center justify-between text-[10px] text-slate-300 mb-4 pb-2 border-b border-white/10">
+            <div className="flex items-center justify-between text-[10px] text-slate-300 mb-4 pb-2 border-b border-pink-500/20">
               <span className="font-bold text-white flex items-center gap-1.5">
                 <span
                   className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[9px] text-white font-bold"
@@ -1254,7 +1254,7 @@ export function Portfolio() {
   }, [projectsData, active]);
 
   return (
-    <section id="work" className="py-16 md:py-24 relative overflow-x-clip border-t border-b border-white/10" style={{ backgroundColor: "transparent" }}>
+    <section id="work" className="py-16 md:py-24 relative overflow-x-clip border-t border-b border-pink-500/20" style={{ backgroundColor: "transparent" }}>
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
 
         {/* â”€â”€ Section Header â”€â”€ */}
@@ -1313,7 +1313,7 @@ export function Portfolio() {
           <div
             className="mx-auto mt-4 h-[2px] w-16 rounded-full"
             style={{
-              background: "linear-gradient(90deg, transparent, #22d3ee, transparent)",
+              background: "linear-gradient(90deg, transparent, #ff7a00, transparent)",
               boxShadow: "0 0 12px rgba(255, 255, 255, 0.14)",
             }}
           />
@@ -1395,9 +1395,9 @@ export function Portfolio() {
             className="lg:col-span-3 flex flex-col gap-3"
           >
             {[
-              { title: "Mobile Apps", sub: "iOS & Android", filterKey: "Mobile App", icon: Smartphone, color: "#22d3ee" },
-              { title: "Web Platforms", sub: "Modern & Scalable", filterKey: "Web", icon: Globe, color: "#60a5fa" },
-              { title: "WordPress", sub: "Custom Solutions", filterKey: "WordPress & CMS", icon: Layers, color: "#22d3ee" },
+              { title: "Mobile Apps", sub: "iOS & Android", filterKey: "Mobile App", icon: Smartphone, color: "#ff7a00" },
+              { title: "Web Platforms", sub: "Modern & Scalable", filterKey: "Web", icon: Globe, color: "#ec4899" },
+              { title: "WordPress", sub: "Custom Solutions", filterKey: "WordPress & CMS", icon: Layers, color: "#ff7a00" },
               { title: "Web Development", sub: "Full Stack Expertise", filterKey: "All", icon: Code2, color: "#818cf8" },
             ].map((pill) => {
               const PillIcon = pill.icon;

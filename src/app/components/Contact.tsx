@@ -91,16 +91,16 @@ export function Contact() {
   const businessHours = contactInfo?.businessHours || "Sat – Thu, 9am – 6pm GMT+6";
 
   const infoItems = [
-    { key: "email", label: "EMAIL", value: emailAddress, icon: Mail, color: "#06b6d4", href: `mailto:${emailAddress}` },
-    { key: "phone", label: "PHONE", value: phoneDisplay, icon: Phone, color: "#06b6d4", href: `tel:${phoneDisplay.replace(/\s+/g, "")}` },
-    { key: "office", label: "OFFICE", value: locationText, icon: MapPin, color: "#06b6d4" },
-    { key: "hours", label: "HOURS", value: businessHours, icon: Clock, color: "#22d3ee" },
+    { key: "email", label: "EMAIL", value: emailAddress, icon: Mail, color: "#ec4899", href: `mailto:${emailAddress}` },
+    { key: "phone", label: "PHONE", value: phoneDisplay, icon: Phone, color: "#ec4899", href: `tel:${phoneDisplay.replace(/\s+/g, "")}` },
+    { key: "office", label: "OFFICE", value: locationText, icon: MapPin, color: "#ec4899" },
+    { key: "hours", label: "HOURS", value: businessHours, icon: Clock, color: "#ff7a00" },
   ];
 
   return (
     <section
       id="contact"
-      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-pink-500/20"
       style={{ backgroundColor: APP_COLORS.bgBase }}
     >
       {/* Background Image */}
@@ -286,7 +286,7 @@ export function Contact() {
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-                  <div className="flex items-center gap-3.5 pb-4 border-b border-white/10">
+                  <div className="flex items-center gap-3.5 pb-4 border-b border-pink-500/20">
                     <div
                       className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0"
                       style={{
@@ -426,7 +426,7 @@ export function Contact() {
 
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
                     <span className="inline-flex items-center gap-1.5 text-xs text-slate-300" style={{ fontFamily: "Inter, sans-serif" }}>
-                      <Zap size={13} className="text-cyan-400" />
+                      <Zap size={13} className="text-pink-400" />
                       Typical response time: under 24 hours
                     </span>
                     <button

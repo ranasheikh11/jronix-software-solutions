@@ -29,7 +29,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
   liveUrl,
   fallbackImage,
   projectTitle,
-  accentColor = "#3b82f6",
+  accentColor = "#ec4899",
 }) => {
   // Sanitize live URL (handles cases like "#https://velvet-amber.vercel.app/")
   const sanitizeUrl = (raw?: string) => {
@@ -103,7 +103,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
       }`}
     >
       {/* ── Top Control Bar ── */}
-      <div className="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-6 px-3 py-2.5 rounded-2xl bg-[#081224]/80 border border-white/10 backdrop-blur-xl shadow-2xl shadow-black/40">
+      <div className="w-full max-w-4xl flex flex-wrap items-center justify-between gap-3 mb-6 px-3 py-2.5 rounded-2xl bg-[#081224]/80 border border-pink-500/20 backdrop-blur-xl shadow-2xl shadow-black/40">
         {/* Device Mode Switcher */}
         <div className="flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.06]">
           <button
@@ -180,12 +180,12 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                   onClick={() => setViewMode("screenshot")}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                     viewMode === "screenshot"
-                      ? "bg-white/15 text-white shadow-md shadow-black/40 border border-white/10"
+                      ? "bg-white/15 text-white shadow-md shadow-black/40 border border-pink-500/20"
                       : "text-slate-400 hover:text-slate-200"
                   }`}
                   title="High-resolution verified design preview"
                 >
-                  <ImageIcon size={13} className={viewMode === "screenshot" ? "text-cyan-400" : ""} />
+                  <ImageIcon size={13} className={viewMode === "screenshot" ? "text-pink-400" : ""} />
                   <span>Design View</span>
                 </button>
               )}
@@ -195,7 +195,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                 onClick={() => setViewMode("live")}
                 className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
                   viewMode === "live"
-                    ? "bg-white/15 text-white shadow-md shadow-black/40 border border-white/10"
+                    ? "bg-white/15 text-white shadow-md shadow-black/40 border border-pink-500/20"
                     : "text-slate-400 hover:text-slate-200"
                 }`}
                 title="Interactive live website"
@@ -261,7 +261,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                 {/* Metallic bezel border & camera notch */}
                 <div className="absolute top-1 sm:top-1.5 left-1/2 -translate-x-1/2 w-24 h-4 bg-[#0b0e17] rounded-b-lg flex items-center justify-center gap-1.5 z-30">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#1e293b] border border-slate-700 flex items-center justify-center">
-                    <div className="w-0.5 h-0.5 rounded-full bg-cyan-400/80" />
+                    <div className="w-0.5 h-0.5 rounded-full bg-pink-400/80" />
                   </div>
                 </div>
 
@@ -285,7 +285,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                     {/* Status Badge */}
                     <div className="flex items-center gap-1 text-[10px] text-slate-400">
                       {viewMode === "screenshot" ? (
-                        <span className="px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-400 font-medium">Design</span>
+                        <span className="px-1.5 py-0.5 rounded bg-pink-500/10 text-pink-400 font-medium">Design</span>
                       ) : (
                         <>
                           <ShieldCheck size={11} className="text-emerald-400" />
@@ -326,9 +326,9 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
 
                     {/* WAF Anti-bot notice prompt */}
                     {showWafHint && viewMode === "live" && (
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-lg w-[92%] p-3 rounded-xl bg-[#091122]/95 border border-cyan-500/40 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-3 text-xs text-slate-200">
+                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-lg w-[92%] p-3 rounded-xl bg-[#091122]/95 border border-pink-500/40 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-3 text-xs text-slate-200">
                         <div className="flex items-center gap-2">
-                          <ShieldAlert size={16} className="text-cyan-400 shrink-0" />
+                          <ShieldAlert size={16} className="text-pink-400 shrink-0" />
                           <span className="text-[11px] leading-tight">
                             Website has Bot/DDoS Protection.
                           </span>
@@ -338,7 +338,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                             <button
                               type="button"
                               onClick={() => setViewMode("screenshot")}
-                              className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium text-[11px] transition-colors"
+                              className="px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-medium text-[11px] transition-colors"
                             >
                               View Design
                             </button>
@@ -363,7 +363,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                 <div className="w-[102%] sm:w-[103%] h-3 sm:h-4 bg-gradient-to-b from-[#2d3748] via-[#1a202c] to-[#171923] rounded-b-lg border-b border-x border-slate-700/60 shadow-md relative flex justify-center">
                   <div className="w-20 sm:w-28 h-1.5 bg-[#0a0d14] rounded-b-md mx-auto" />
                 </div>
-                <div className="w-[90%] h-4 bg-blue-500/10 blur-xl -mt-1 rounded-full pointer-events-none" />
+                <div className="w-[90%] h-4 bg-violet-500/10 blur-xl -mt-1 rounded-full pointer-events-none" />
               </div>
             </motion.div>
           )}
@@ -380,7 +380,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
             >
               <div className="w-full rounded-[32px] bg-[#141926] p-4 sm:p-5 border border-slate-700/80 shadow-[0_25px_70px_rgba(0,0,0,0.85)] relative">
                 <div className="absolute top-2.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#0a0d14] border border-slate-700/80 flex items-center justify-center">
-                  <div className="w-0.5 h-0.5 rounded-full bg-cyan-400/80" />
+                  <div className="w-0.5 h-0.5 rounded-full bg-pink-400/80" />
                 </div>
 
                 <div className="w-full rounded-2xl overflow-hidden bg-[#050b14] border border-slate-800 flex flex-col">
@@ -428,7 +428,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                 </div>
               </div>
 
-              <div className="w-[80%] h-4 bg-blue-500/10 blur-xl mt-1 rounded-full pointer-events-none" />
+              <div className="w-[80%] h-4 bg-violet-500/10 blur-xl mt-1 rounded-full pointer-events-none" />
             </motion.div>
           )}
 
@@ -452,7 +452,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                     <span className="text-[11px] font-semibold text-white/90">9:41</span>
                     <div className="w-24 h-5 bg-black rounded-full mx-auto flex items-center justify-end px-2 gap-1 border border-white/5">
                       <div className="w-2 h-2 rounded-full bg-[#111827] flex items-center justify-center">
-                        <div className="w-1 h-1 rounded-full bg-blue-500/80" />
+                        <div className="w-1 h-1 rounded-full bg-violet-500/80" />
                       </div>
                     </div>
                     <div className="w-4 h-2 rounded-sm border border-white/60 relative">
@@ -500,7 +500,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
                 </div>
               </div>
 
-              <div className="w-[60%] h-4 bg-blue-500/10 blur-xl mt-1 rounded-full pointer-events-none" />
+              <div className="w-[60%] h-4 bg-violet-500/10 blur-xl mt-1 rounded-full pointer-events-none" />
             </motion.div>
           )}
         </AnimatePresence>
@@ -508,14 +508,14 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
 
       {/* Helpful Hint Notice */}
       <div className="flex items-center gap-2 mt-4 px-4 py-2 rounded-xl bg-white/[0.02] border border-white/[0.05] text-[11px] text-slate-400 text-center">
-        <AlertCircle size={13} className="text-blue-400 shrink-0" />
+        <AlertCircle size={13} className="text-violet-400 shrink-0" />
         <span>
           Viewing responsive mockup presentation. Click{" "}
           <a
             href={cleanLiveUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-blue-400 hover:underline font-medium inline-flex items-center gap-0.5"
+            className="text-violet-400 hover:underline font-medium inline-flex items-center gap-0.5"
           >
             Open New Tab <ExternalLink size={10} />
           </a>{" "}

@@ -104,7 +104,7 @@ export function SingleBlog() {
           {blog.title}
         </h1>
         
-        <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-white/10 text-sm" style={{ color: "#cbd5e1" }}>
+        <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-pink-500/20 text-sm" style={{ color: "#cbd5e1" }}>
           <div className="flex items-center gap-3">
             {blog.authorImage && (
               <img src={blog.authorImage} alt={blog.authorName} className="w-10 h-10 rounded-full object-cover border border-[var(--primary-accent)]/30" />

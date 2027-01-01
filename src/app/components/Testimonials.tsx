@@ -16,7 +16,7 @@ function ReviewCard({ review }: { review: any }) {
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={13} fill="#06b6d4" style={{ color: "#06b6d4" }} />
+              <Star key={j} size={13} fill="#ec4899" style={{ color: "#ec4899" }} />
             ))}
           </div>
           <Quote size={16} className="text-zinc-600" />
@@ -27,7 +27,7 @@ function ReviewCard({ review }: { review: any }) {
         </p>
       </div>
 
-      <div className="pt-4 border-t border-white/10 flex items-center gap-3">
+      <div className="pt-4 border-t border-pink-500/20 flex items-center gap-3">
         <img
           src={
             review.clientImage ||
@@ -80,7 +80,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
       <div
         className="hidden sm:flex absolute -top-5 -right-3 w-12 h-12 rounded-2xl items-center justify-center shadow-xl z-20"
         style={{
-          background: "linear-gradient(135deg, #06b6d4, #6366f1)",
+          background: "linear-gradient(135deg, #ec4899, #6366f1)",
           boxShadow: "0 0 24px rgba(255, 255, 255, 0.14)",
         }}
       >
@@ -91,7 +91,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={18} fill="#22d3ee" style={{ color: "#22d3ee" }} />
+              <Star key={j} size={18} fill="#ff7a00" style={{ color: "#ff7a00" }} />
             ))}
           </div>
           <span className="text-xs sm:text-sm font-semibold text-white ml-2" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -122,7 +122,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
         </p>
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-6 border-t border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pt-6 border-t border-pink-500/20">
         <div className="flex items-center gap-3.5">
           <img
             src={
@@ -131,7 +131,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
               `https://ui-avatars.com/api/?name=${encodeURIComponent(review.clientName || review.name || "Client")}&background=0d1f3c&color=38bdf8`
             }
             alt={review.clientName || review.name}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-cyan-400/40"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-pink-400/40"
           />
           <div>
             <h4
@@ -270,7 +270,7 @@ export function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-pink-500/20"
       style={{ backgroundColor: "transparent" }}
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
@@ -283,7 +283,7 @@ export function Testimonials() {
         >
           <p
             className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-            style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
           >
             Client Reviews
           </p>
@@ -298,7 +298,7 @@ export function Testimonials() {
               color: "#ffffff",
             }}
           >
-            What Our <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Clients Say</span>
+            What Our <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Clients Say</span>
           </h2>
 
           <p className="mt-3 text-sm max-w-lg mx-auto text-zinc-400 leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -312,7 +312,7 @@ export function Testimonials() {
                 setModalOpen(true);
               }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
-              style={{ background: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)", boxShadow: "0 10px 30px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
+              style={{ background: "linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ff7a00 100%)", boxShadow: "0 10px 30px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
             >
               <Plus size={16} />
               <span>Submit Your Review</span>
@@ -400,8 +400,8 @@ export function Testimonials() {
                         >
                           <Star
                             size={22}
-                            fill={star <= form.rating ? "#22d3ee" : "transparent"}
-                            style={{ color: star <= form.rating ? "#22d3ee" : "#475569" }}
+                            fill={star <= form.rating ? "#ff7a00" : "transparent"}
+                            style={{ color: star <= form.rating ? "#ff7a00" : "#475569" }}
                           />
                         </button>
                       ))}
@@ -442,7 +442,7 @@ export function Testimonials() {
                           className="w-10 h-10 rounded-full object-cover border border-zinc-400/50 shrink-0"
                         />
                       )}
-                      <label className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-zinc-300 bg-sky-500/15 border border-zinc-400/35 hover:bg-sky-500/25 cursor-pointer transition-colors">
+                      <label className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-zinc-300 bg-pink-500/15 border border-zinc-400/35 hover:bg-pink-500/25 cursor-pointer transition-colors">
                         <Upload size={14} />
                         <span>{uploading ? "Uploading..." : "Upload Photo"}</span>
                         <input

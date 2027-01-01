@@ -39,22 +39,22 @@ const iconMap: Record<string, any> = {
 
 const cardAccents = [
   {
-    color: "#06b6d4",
+    color: "#ec4899",
     border: "rgba(255, 255, 255, 0.14)",
     bg: "linear-gradient(160deg, #1b0f38 0%, #0d071e 55%, #09090b 100%)",
     glow: "rgba(255, 255, 255, 0.14)",
   },
   {
-    color: "#06b6d4",
+    color: "#ec4899",
     border: "rgba(255, 255, 255, 0.14)",
     bg: "linear-gradient(160deg, #2a0d2d 0%, #12061c 55%, #09090b 100%)",
     glow: "rgba(255, 255, 255, 0.14)",
   },
   {
-    color: "#06b6d4",
-    border: "rgba(6, 182, 212, 0.75)",
+    color: "#ec4899",
+    border: "rgba(236, 72, 153, 0.75)",
     bg: "linear-gradient(160deg, #29180c 0%, #120a18 55%, #09090b 100%)",
-    glow: "rgba(6, 182, 212, 0.32)",
+    glow: "rgba(236, 72, 153, 0.32)",
   },
   {
     color: "#38bdf8",
@@ -211,8 +211,8 @@ function ServiceCard({
         <div
           className="absolute -top-3.5 right-5 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold text-slate-950 shadow-lg"
           style={{
-            background: "linear-gradient(90deg, #22d3ee, #06b6d4)",
-            boxShadow: "0 0 18px rgba(6, 182, 212, 0.55)",
+            background: "linear-gradient(90deg, #7c3aed, #ec4899, #ff7a00)",
+            boxShadow: "0 0 18px rgba(236, 72, 153, 0.55)",
           }}
         >
           <Star size={11} fill="currentColor" />
@@ -316,7 +316,7 @@ function ServiceCard({
       </div>
 
       {/* Bottom CTA */}
-      <div className="flex items-center justify-center gap-2.5 pt-3.5 w-full border-t border-white/10">
+      <div className="flex items-center justify-center gap-2.5 pt-3.5 w-full border-t border-pink-500/20">
         <span
           className="text-xs sm:text-sm font-semibold text-white"
           style={{ fontFamily: "Inter, sans-serif" }}

@@ -21,7 +21,7 @@ function TeamCard({ member, index }: { member: any; index: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
 
-  const accentColors = ["var(--primary-accent)", "#e4e4e7", "#34d399", "#22d3ee"];
+  const accentColors = ["var(--primary-accent)", "#e4e4e7", "#34d399", "#ff7a00"];
   const color = accentColors[index % accentColors.length];
   const isCeo = /ceo|founder/i.test(member.role || "") || index === 0;
   const memberImage = isCeo
@@ -257,7 +257,7 @@ function HangingIdCard({ member, index }: { member: any; index: number }) {
           style={{
             background: "linear-gradient(170deg, #141418 0%, #09090b 52%, #18181b 100%)",
             border: isExecutive
-              ? "1.5px solid rgba(6, 182, 212, 0.55)"
+              ? "1.5px solid rgba(236, 72, 153, 0.55)"
               : "1px solid rgba(255, 255, 255, 0.14)",
             borderRadius: "1rem",
           }}
@@ -271,20 +271,20 @@ function HangingIdCard({ member, index }: { member: any; index: number }) {
         >
           <defs>
             <linearGradient id={`waveTop-${index}`} x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.85" />
-              <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.5" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.7" />
+              <stop offset="0%" stopColor="#ec4899" stopOpacity="0.85" />
+              <stop offset="50%" stopColor="#ec4899" stopOpacity="0.5" />
+              <stop offset="100%" stopColor="#ec4899" stopOpacity="0.7" />
             </linearGradient>
             <linearGradient id={`waveBot-${index}`} x1="0%" y1="100%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0.9" />
-              <stop offset="55%" stopColor="#06b6d4" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#06b6d4" stopOpacity="0.9" />
+              <stop offset="0%" stopColor="#ec4899" stopOpacity="0.9" />
+              <stop offset="55%" stopColor="#ec4899" stopOpacity="0.75" />
+              <stop offset="100%" stopColor="#ec4899" stopOpacity="0.9" />
             </linearGradient>
           </defs>
           {/* Top-left purple wave */}
           <path d="M0,0 L120,0 C75,35 35,55 0,95 Z" fill={`url(#waveTop-${index})`} opacity="0.65" />
           {/* Top-right gold/magenta accent */}
-          <path d="M210,0 L300,0 L300,85 C265,45 245,22 210,0 Z" fill="#06b6d4" opacity="0.55" />
+          <path d="M210,0 L300,0 L300,85 C265,45 245,22 210,0 Z" fill="#ec4899" opacity="0.55" />
           {/* Bottom sweeping wave */}
           <path d="M0,385 C95,365 185,435 300,390 L300,455 L0,455 Z" fill={`url(#waveBot-${index})`} opacity="0.82" />
           <path d="M0,410 C110,395 205,445 300,415 L300,455 L0,455 Z" fill="#09090b" opacity="0.45" />
@@ -305,7 +305,7 @@ function HangingIdCard({ member, index }: { member: any; index: number }) {
           <div
             className="p-[2.5px] rounded-2xl shadow-lg"
             style={{
-              background: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)",
+              background: "linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ff7a00 100%)",
             }}
           >
             <div className="w-32 h-32 rounded-[13px] overflow-hidden bg-zinc-200">
@@ -337,7 +337,7 @@ function HangingIdCard({ member, index }: { member: any; index: number }) {
           <div
             className="mx-auto mt-3 h-[1.5px] w-full rounded-full"
             style={{
-              background: "linear-gradient(90deg, #06b6d4, #22d3ee)",
+              background: "linear-gradient(90deg, #7c3aed, #ec4899, #ff7a00)",
             }}
           />
         </div>
@@ -412,7 +412,7 @@ function ValueCard({ v, i }: { v: any; i: number }) {
           border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
         }}
       >
-        <Icon size={17} style={{ color: "#06b6d4" }} />
+        <Icon size={17} style={{ color: "#ec4899" }} />
       </div>
       <div>
         <h4
@@ -490,7 +490,7 @@ export function About() {
     <>
       <section
         id="about"
-        className="py-20 md:py-28 relative overflow-hidden border-b border-white/10"
+        className="py-20 md:py-28 relative overflow-hidden border-b border-pink-500/20"
         style={{ backgroundColor: "transparent" }}
       >
         <div className="max-w-[1520px] mx-auto px-6 relative z-10">
@@ -501,7 +501,7 @@ export function About() {
               initial={{ opacity: 0, y: 10 }}
               animate={headingInView ? { opacity: 1, y: 0 } : {}}
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
             >
               {aboutData?.badge || "Who We Are"}
             </motion.p>
@@ -520,7 +520,7 @@ export function About() {
               }}
             >
               Built by Builders,{" "}
-              <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>For Builders</span>
+              <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>For Builders</span>
             </motion.h2>
 
             <motion.p
@@ -571,7 +571,7 @@ export function About() {
                   border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                 }}
               >
-                <div className="px-4 py-3.5 border-r border-white/10">
+                <div className="px-4 py-3.5 border-r border-pink-500/20">
                   <p className="text-lg sm:text-xl font-bold text-white leading-none" style={{ fontFamily: "Inter, sans-serif" }}>
                     {aboutData?.imageStats?.[0]?.value || "50+"}
                   </p>
@@ -579,7 +579,7 @@ export function About() {
                     {aboutData?.imageStats?.[0]?.label || "Projects Delivered"}
                   </p>
                 </div>
-                <div className="px-4 py-3.5 border-r border-white/10">
+                <div className="px-4 py-3.5 border-r border-pink-500/20">
                   <p className="text-lg sm:text-xl font-bold text-white leading-none" style={{ fontFamily: "Inter, sans-serif" }}>
                     {aboutData?.imageStats?.[1]?.value || "15+"}
                   </p>
@@ -588,7 +588,7 @@ export function About() {
                   </p>
                 </div>
                 <div className="px-4 py-3.5 flex items-center gap-2">
-                  <Award size={16} className="shrink-0" style={{ color: "#06b6d4" }} />
+                  <Award size={16} className="shrink-0" style={{ color: "#ec4899" }} />
                   <p className="text-[11px] font-medium text-white/90 leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
                     Trusted Agency 2026
                   </p>
@@ -620,7 +620,7 @@ export function About() {
                       <span
                         key={idx}
                         style={{
-                          color: "#06b6d4",
+                          color: "#ec4899",
                           fontWeight: 700,
                         }}
                       >
@@ -668,7 +668,7 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-                style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+                style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
               >
                 Our Milestones
               </motion.p>
@@ -680,7 +680,7 @@ export function About() {
                 className="text-center"
                 style={{ fontFamily: "Inter, sans-serif", fontWeight: 700, fontSize: "clamp(2rem, 4vw, 3rem)", color: "#ffffff", lineHeight: 1.12 }}
               >
-                Our <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Journey</span>
+                Our <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Journey</span>
               </motion.h3>
 
               <motion.p
@@ -727,9 +727,9 @@ export function About() {
                         style={{
                           background: isLatest ? "#1c1608" : "#141418",
                           border: isLatest
-                            ? "1px solid rgba(6, 182, 212, 0.55)"
+                            ? "1px solid rgba(236, 72, 153, 0.55)"
                             : "1px solid rgba(255, 255, 255, 0.16)",
-                          color: isLatest ? "#22d3ee" : "#ffffff",
+                          color: isLatest ? "#ff7a00" : "#ffffff",
                           fontFamily: "Inter, sans-serif",
                         }}
                       >
@@ -748,14 +748,14 @@ export function About() {
                           style={{
                             height: threadH,
                             background: isLatest
-                              ? "rgba(6, 182, 212, 0.45)"
+                              ? "rgba(236, 72, 153, 0.45)"
                               : "rgba(255, 255, 255, 0.22)",
                           }}
                         />
                         <div
                           className="w-2 h-2 rounded-full -mb-1 relative z-20"
                           style={{
-                            background: isLatest ? "#06b6d4" : "#a1a1aa",
+                            background: isLatest ? "#ec4899" : "#a1a1aa",
                           }}
                         />
 
@@ -765,7 +765,7 @@ export function About() {
                           style={{
                             background: isLatest ? "#14120e" : "#141418",
                             border: isLatest
-                              ? "1px solid rgba(6, 182, 212, 0.35)"
+                              ? "1px solid rgba(236, 72, 153, 0.35)"
                               : "1px solid rgba(255, 255, 255, 0.09)",
                             minHeight: "205px",
                           }}
@@ -776,14 +776,14 @@ export function About() {
                                 className="w-9 h-9 rounded-lg flex items-center justify-center"
                                 style={{
                                   background: isLatest
-                                    ? "rgba(6, 182, 212, 0.12)"
+                                    ? "rgba(236, 72, 153, 0.12)"
                                     : "rgba(255, 255, 255, 0.05)",
                                   border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                                 }}
                               >
                                 <Icon
                                   size={17}
-                                  style={{ color: isLatest ? "#06b6d4" : "#d4d4d8" }}
+                                  style={{ color: isLatest ? "#ec4899" : "#d4d4d8" }}
                                 />
                               </div>
                               <span className="text-[11px] font-mono text-zinc-500">
@@ -805,11 +805,11 @@ export function About() {
                             </p>
                           </div>
 
-                          <div className="pt-3 mt-4 border-t border-white/10 flex items-center justify-between">
+                          <div className="pt-3 mt-4 border-t border-pink-500/20 flex items-center justify-between">
                             <span
                               className="text-[11px] font-medium"
                               style={{
-                                color: isLatest ? "#06b6d4" : "#71717a",
+                                color: isLatest ? "#ec4899" : "#71717a",
                                 fontFamily: "Inter, sans-serif",
                               }}
                             >
@@ -817,7 +817,7 @@ export function About() {
                             </span>
                             <ArrowRight
                               size={13}
-                              style={{ color: isLatest ? "#06b6d4" : "#71717a" }}
+                              style={{ color: isLatest ? "#ec4899" : "#71717a" }}
                             />
                           </div>
                         </div>
@@ -847,7 +847,7 @@ export function About() {
                         style={{
                           background: isLatest ? "#1c1608" : "#141418",
                           border: isLatest
-                            ? "1px solid rgba(6, 182, 212, 0.55)"
+                            ? "1px solid rgba(236, 72, 153, 0.55)"
                             : "1px solid rgba(255, 255, 255, 0.16)",
                         }}
                       >
@@ -856,7 +856,7 @@ export function About() {
                             fontFamily: "Inter, sans-serif",
                             fontWeight: 700,
                             fontSize: "12px",
-                            color: isLatest ? "#22d3ee" : "#ffffff",
+                            color: isLatest ? "#ff7a00" : "#ffffff",
                           }}
                         >
                           {m.year}
@@ -868,7 +868,7 @@ export function About() {
                         style={{
                           background: isLatest ? "#14120e" : "#141418",
                           border: isLatest
-                            ? "1px solid rgba(6, 182, 212, 0.35)"
+                            ? "1px solid rgba(236, 72, 153, 0.35)"
                             : "1px solid rgba(255, 255, 255, 0.09)",
                         }}
                       >
@@ -890,7 +890,7 @@ export function About() {
       </section>
 
       {/* ── Leadership / The Minds Behind JRonix (Clean Hanging ID Card System) ── */}
-      <section className="py-16 md:py-24 relative overflow-hidden border-t border-b border-white/10" style={{ backgroundColor: "transparent" }}>
+      <section className="py-16 md:py-24 relative overflow-hidden border-t border-b border-pink-500/20" style={{ backgroundColor: "transparent" }}>
 
         <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
           <motion.div
@@ -901,7 +901,7 @@ export function About() {
           >
             <p
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
             >
               Our Leadership
             </p>
@@ -915,7 +915,7 @@ export function About() {
                 lineHeight: 1.15,
               }}
             >
-              The <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Minds</span> Behind JRonix
+              The <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Minds</span> Behind JRonix
             </h3>
             <p
               className="mt-3 text-sm max-w-xl mx-auto leading-relaxed"
@@ -930,7 +930,7 @@ export function About() {
             <div
               className="w-full h-[3px] rounded-full relative z-10"
               style={{
-                background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 10%, rgba(34, 211, 238,0.5) 50%, rgba(255,255,255,0.22) 90%, transparent 100%)",
+                background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.22) 10%, rgba(255, 122, 0,0.5) 50%, rgba(255,255,255,0.22) 90%, transparent 100%)",
               }}
             />
 
@@ -988,7 +988,7 @@ export function About() {
             >
               <p
                 className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-                style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+                style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
               >
                 {techData?.badge || "Technologies We Master"}
               </p>
@@ -1002,7 +1002,7 @@ export function About() {
                   lineHeight: 1.15,
                 }}
               >
-                Our <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tech Arsenal</span>
+                Our <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Tech Arsenal</span>
               </h3>
               <p
                 className="mt-3 text-sm max-w-md mx-auto leading-relaxed text-zinc-400"
@@ -1120,7 +1120,7 @@ export function About() {
                   return (
                     <div
                       key={stat.label}
-                      className={`flex items-center justify-center gap-3 px-2 py-1 ${idx > 0 ? "lg:border-l lg:border-white/10" : ""
+                      className={`flex items-center justify-center gap-3 px-2 py-1 ${idx > 0 ? "lg:border-l lg:border-pink-500/20" : ""
                         }`}
                     >
                       <StatIcon size={17} className="text-zinc-400 shrink-0" />

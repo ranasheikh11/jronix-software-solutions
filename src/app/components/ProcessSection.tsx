@@ -34,7 +34,7 @@ export function ProcessSection() {
   if (loading) {
     return (
       <div className="py-24 flex justify-center">
-        <div className="w-8 h-8 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-pink-400 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -44,7 +44,7 @@ export function ProcessSection() {
   return (
     <section
       id="process"
-      className="py-16 md:py-24 relative border-t border-b border-white/10"
+      className="py-16 md:py-24 relative border-t border-b border-pink-500/20"
       style={{ backgroundColor: "transparent" }}
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
@@ -92,7 +92,7 @@ export function ProcessSection() {
         </div>
 
         {/* Interactive Step Selector Bar (Desktop & Tablet) */}
-        <div className="hidden md:flex items-center justify-between gap-2 mb-8 p-2 rounded-2xl border border-white/10 bg-[#141418]">
+        <div className="hidden md:flex items-center justify-between gap-2 mb-8 p-2 rounded-2xl border border-pink-500/20 bg-[#141418]">
           {processes.map((process: any, i: number) => {
             const isActive = activeIndex === i;
             const stepLabel = String(process.stepNumber ?? i + 1).padStart(2, "0");
@@ -103,9 +103,9 @@ export function ProcessSection() {
                 onClick={() => setActiveIndex(i)}
                 className="flex-1 flex items-center justify-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors"
                 style={{
-                  background: isActive ? "rgba(6, 182, 212, 0.14)" : "transparent",
-                  color: isActive ? "#22d3ee" : "#a1a1aa",
-                  border: isActive ? "1px solid rgba(6, 182, 212, 0.35)" : "1px solid transparent",
+                  background: isActive ? "rgba(236, 72, 153, 0.14)" : "transparent",
+                  color: isActive ? "#ff7a00" : "#a1a1aa",
+                  border: isActive ? "1px solid rgba(236, 72, 153, 0.35)" : "1px solid transparent",
                   fontFamily: "Inter, sans-serif",
                 }}
               >
@@ -136,7 +136,7 @@ export function ProcessSection() {
                 style={{
                   background: APP_COLORS.surfaceCard,
                   border: isActive
-                    ? "1px solid rgba(6, 182, 212, 0.45)"
+                    ? "1px solid rgba(236, 72, 153, 0.45)"
                     : `1px solid ${APP_COLORS.borderSubtle}`,
                 }}
               >
@@ -145,10 +145,10 @@ export function ProcessSection() {
                   <span
                     className="text-xs font-bold font-mono px-3 py-1 rounded-full"
                     style={{
-                      background: isActive ? "rgba(6, 182, 212, 0.16)" : "rgba(255, 255, 255, 0.05)",
-                      color: isActive ? "#22d3ee" : "#d4d4d8",
+                      background: isActive ? "rgba(236, 72, 153, 0.16)" : "rgba(255, 255, 255, 0.05)",
+                      color: isActive ? "#ff7a00" : "#d4d4d8",
                       border: isActive
-                        ? "1px solid rgba(6, 182, 212, 0.35)"
+                        ? "1px solid rgba(236, 72, 153, 0.35)"
                         : "1px solid rgba(255, 255, 255, 0.08)",
                     }}
                   >
@@ -158,13 +158,13 @@ export function ProcessSection() {
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center transition-colors"
                     style={{
-                      background: isActive ? "rgba(6, 182, 212, 0.14)" : "rgba(255, 255, 255, 0.04)",
+                      background: isActive ? "rgba(236, 72, 153, 0.14)" : "rgba(255, 255, 255, 0.04)",
                       border: "1px solid rgba(255, 255, 255, 0.08)",
                     }}
                   >
                     <IconComponent
                       size={18}
-                      style={{ color: isActive ? "#22d3ee" : "#d4d4d8" }}
+                      style={{ color: isActive ? "#ff7a00" : "#d4d4d8" }}
                     />
                   </div>
                 </div>
@@ -204,14 +204,14 @@ export function ProcessSection() {
             }}
           >
             <div className="flex items-center gap-2">
-              <Lightbulb size={16} className="text-cyan-400" />
+              <Lightbulb size={16} className="text-pink-400" />
               <span className="text-xs sm:text-sm font-semibold text-white" style={{ fontFamily: "Inter, sans-serif" }}>
                 Your Vision
               </span>
             </div>
             <ArrowRight size={14} className="text-zinc-500" />
             <div className="flex items-center gap-2">
-              <Settings size={16} className="text-cyan-400" />
+              <Settings size={16} className="text-pink-400" />
               <span className="text-xs sm:text-sm font-semibold text-white" style={{ fontFamily: "Inter, sans-serif" }}>
                 Our Process
               </span>

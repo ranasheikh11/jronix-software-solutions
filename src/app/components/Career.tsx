@@ -23,7 +23,7 @@ export function Career() {
   return (
     <section
       id="career"
-      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-pink-500/20"
       style={{ backgroundColor: "#09090b" }}
     >
       <div
@@ -48,7 +48,7 @@ export function Career() {
           <div>
             <p
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
             >
               Join Our Team
             </p>
@@ -57,7 +57,7 @@ export function Career() {
               className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
-              Build the <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Future</span> With Us
+              Build the <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Future</span> With Us
             </h2>
           </div>
 
@@ -89,7 +89,7 @@ export function Career() {
                 className="p-6 sm:p-7 flex flex-col justify-between transition-colors hover:bg-white/[0.02]"
               >
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/[0.05] border border-white/10">
+                  <div className="w-9 h-9 rounded-lg flex items-center justify-center bg-white/[0.05] border border-pink-500/20">
                     <Icon size={17} className="text-zinc-200" />
                   </div>
                   <span className="text-[11px] font-mono text-zinc-500">0{i + 1}</span>
@@ -115,11 +115,11 @@ export function Career() {
         </div>
 
         {/* Open Positions Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-5 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 pb-5 border-b border-pink-500/20">
           <div>
             <p
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-2"
-              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
             >
               Careers
             </p>

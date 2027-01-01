@@ -201,13 +201,13 @@ export function Footer() {
                     color: "#e8f4ff", 
                     fontFamily: "Inter, sans-serif" 
                   }}
-                  onFocus={(e) => e.target.style.borderColor = "rgba(59,130,246,0.5)"}
+                  onFocus={(e) => e.target.style.borderColor = "rgba(236, 72, 153,0.5)"}
                   onBlur={(e) => e.target.style.borderColor = "rgba(255,255,255,0.08)"}
                 />
                 <button
                   onClick={() => { if (email) setSubscribed(true); }}
                   className="absolute right-1.5 top-1.5 bottom-1.5 w-10 rounded-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
-                  style={{ background: "linear-gradient(135deg, #3b82f6, #06b6d4)", color: "#fff" }}
+                  style={{ background: "linear-gradient(135deg, #ec4899, #ec4899)", color: "#fff" }}
                 >
                   <Send size={14} />
                 </button>
@@ -266,9 +266,9 @@ export function Footer() {
         style={{ 
           background: "rgba(13,31,60,0.8)", 
           backdropFilter: "blur(10px)",
-          border: "1px solid rgba(59,130,246,0.3)", 
+          border: "1px solid rgba(236, 72, 153,0.3)", 
           color: "var(--primary-accent)",
-          boxShadow: "0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(59,130,246,0.1)" 
+          boxShadow: "0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(236, 72, 153,0.1)" 
         }}
       >
         <ArrowUp size={18} />

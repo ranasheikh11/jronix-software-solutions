@@ -59,7 +59,7 @@ const servicesItems = [
     slug: "wordpress-website-development",
     desc: "Bespoke themes, high-speed CMS & WooCommerce stores",
     icon: Globe,
-    color: "#22d3ee",
+    color: "#ff7a00",
     tag: "CMS & E-Com"
   },
   {
@@ -75,7 +75,7 @@ const servicesItems = [
     slug: "backend-api-development",
     desc: "Scalable REST/GraphQL APIs, microservices & databases",
     icon: Server,
-    color: "#22d3ee",
+    color: "#ff7a00",
     tag: "99.9% Uptime"
   },
   {
@@ -83,7 +83,7 @@ const servicesItems = [
     slug: "ui-ux-design",
     desc: "Pixel-perfect Figma designs, user journeys & design systems",
     icon: Palette,
-    color: "#22d3ee",
+    color: "#ff7a00",
     tag: "Figma Pro"
   },
   {
@@ -91,7 +91,7 @@ const servicesItems = [
     slug: "ai-integration",
     desc: "OpenAI, LLMs, smart bots & custom ML automation",
     icon: Brain,
-    color: "#22d3ee",
+    color: "#ff7a00",
     tag: "Next-Gen AI"
   }
 ];
@@ -121,7 +121,7 @@ const workCategories = [
     categoryParam: "WordPress & CMS",
     desc: "Custom WordPress, WooCommerce & corporate websites",
     icon: Layers,
-    color: "#60a5fa",
+    color: "#ec4899",
     count: "30+ Sites",
     tags: ["Custom Theme", "ACF", "SEO"]
   },
@@ -130,7 +130,7 @@ const workCategories = [
     categoryParam: "UI/UX Design",
     desc: "Interactive prototypes, design systems & web mockups",
     icon: Palette,
-    color: "#22d3ee",
+    color: "#ff7a00",
     count: "40+ Concepts",
     tags: ["Figma", "User Flow", "Wireframe"]
   }
@@ -289,7 +289,7 @@ export function Navbar() {
                       isDropdownOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                     }`}
                     style={{
-                      background: isDropdownOpen ? "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)" : "rgba(255, 255, 255, 0.14)",
+                      background: isDropdownOpen ? "linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ff7a00 100%)" : "rgba(255, 255, 255, 0.14)",
                       boxShadow: isDropdownOpen ? "0 0 18px rgba(255, 255, 255, 0.14)" : "inset 0 0 10px rgba(255, 255, 255, 0.14)",
                     }}
                   />
@@ -316,7 +316,7 @@ export function Navbar() {
                             border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
-                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-pink-500/20">
                             <span
                               className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-400"
                               style={{ fontFamily: "Inter, sans-serif" }}
@@ -345,7 +345,7 @@ export function Navbar() {
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center justify-between gap-2 mb-0.5">
                                       <h4
-                                        className="text-sm font-medium text-white group-hover:text-cyan-400 transition-colors leading-tight truncate"
+                                        className="text-sm font-medium text-white group-hover:text-pink-400 transition-colors leading-tight truncate"
                                         style={{ fontFamily: "Inter, sans-serif" }}
                                       >
                                         {srv.title}
@@ -363,14 +363,14 @@ export function Navbar() {
                             })}
                           </div>
 
-                          <div className="px-5 py-3 bg-white/[0.02] border-t border-white/10 flex items-center justify-between">
+                          <div className="px-5 py-3 bg-white/[0.02] border-t border-pink-500/20 flex items-center justify-between">
                             <span className="text-xs text-zinc-400" style={{ fontFamily: "Inter, sans-serif" }}>
                               Need custom cloud or AI architecture?
                             </span>
                             <Link
                               to="/services"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-pink-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Services</span>
@@ -389,7 +389,7 @@ export function Navbar() {
                             border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
-                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-pink-500/20">
                             <span
                               className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-400"
                               style={{ fontFamily: "Inter, sans-serif" }}
@@ -422,7 +422,7 @@ export function Navbar() {
                                     </div>
 
                                     <h4
-                                      className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors mb-1"
+                                      className="text-sm font-semibold text-white group-hover:text-pink-400 transition-colors mb-1"
                                       style={{ fontFamily: "Inter, sans-serif" }}
                                     >
                                       {cat.title}
@@ -444,14 +444,14 @@ export function Navbar() {
                             })}
                           </div>
 
-                          <div className="px-5 py-3 bg-white/[0.02] border-t border-white/10 flex items-center justify-between">
+                          <div className="px-5 py-3 bg-white/[0.02] border-t border-pink-500/20 flex items-center justify-between">
                             <span className="text-xs text-zinc-400" style={{ fontFamily: "Inter, sans-serif" }}>
                               50+ high-impact client systems delivered
                             </span>
                             <Link
                               to="/projects"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-pink-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Works</span>
@@ -470,7 +470,7 @@ export function Navbar() {
                             border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
-                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
+                          <div className="px-5 py-3.5 flex items-center justify-between border-b border-pink-500/20">
                             <span
                               className="text-[11px] font-semibold tracking-[0.16em] uppercase text-zinc-400"
                               style={{ fontFamily: "Inter, sans-serif" }}
@@ -499,7 +499,7 @@ export function Navbar() {
                                   >
                                     <div className="min-w-0 pr-3">
                                       <h4
-                                        className="text-sm font-medium text-white group-hover:text-cyan-400 transition-colors truncate"
+                                        className="text-sm font-medium text-white group-hover:text-pink-400 transition-colors truncate"
                                         style={{ fontFamily: "Inter, sans-serif" }}
                                       >
                                         {job.title}
@@ -519,7 +519,7 @@ export function Navbar() {
                               </div>
                             ) : (
                               <div className="p-4 rounded-xl text-center bg-white/[0.02] border border-white/[0.07]">
-                                <div className="w-10 h-10 rounded-lg mx-auto flex items-center justify-center mb-2.5 bg-white/[0.05] border border-white/10 text-zinc-300">
+                                <div className="w-10 h-10 rounded-lg mx-auto flex items-center justify-center mb-2.5 bg-white/[0.05] border border-pink-500/20 text-zinc-300">
                                   <Briefcase size={18} />
                                 </div>
                                 <h4
@@ -538,7 +538,7 @@ export function Navbar() {
                                   to="/contact"
                                   onClick={closeDropdown}
                                   className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white transition-all hover:scale-105"
-                                  style={{ background: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)", boxShadow: "0 4px 16px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
+                                  style={{ background: "linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ff7a00 100%)", boxShadow: "0 4px 16px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
                                 >
                                   <Send size={12} />
                                   <span>Send Open Application</span>
@@ -547,14 +547,14 @@ export function Navbar() {
                             )}
                           </div>
 
-                          <div className="px-5 py-3 bg-white/[0.02] border-t border-white/10 flex items-center justify-between">
+                          <div className="px-5 py-3 bg-white/[0.02] border-t border-pink-500/20 flex items-center justify-between">
                             <span className="text-xs text-zinc-400" style={{ fontFamily: "Inter, sans-serif" }}>
                               Life at Jronix
                             </span>
                             <Link
                               to="/career"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-pink-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore Career Perks</span>
@@ -610,7 +610,7 @@ export function Navbar() {
               background: "rgba(5, 12, 26, 0.98)",
               backdropFilter: "blur(20px)",
               WebkitBackdropFilter: "blur(20px)",
-              borderBottom: "1px solid rgba(59, 130, 246, 0.2)"
+              borderBottom: "1px solid rgba(236, 72, 153, 0.2)"
             }}
           >
             <div className="px-5 py-4 max-h-[80vh] overflow-y-auto flex flex-col gap-1.5">
@@ -630,10 +630,10 @@ export function Navbar() {
                           scrollTo(link.scrollTarget);
                         }
                       }}
-                      className="w-full text-left py-3 px-3 border-b text-sm font-medium transition-all flex items-center justify-between active:bg-blue-500/15 active:text-white rounded-xl"
+                      className="w-full text-left py-3 px-3 border-b text-sm font-medium transition-all flex items-center justify-between active:bg-violet-500/15 active:text-white rounded-xl"
                       style={{
                         color: "#a8c4dd",
-                        borderColor: "rgba(59, 130, 246, 0.12)",
+                        borderColor: "rgba(236, 72, 153, 0.12)",
                         fontFamily: "Inter, sans-serif"
                       }}
                     >
@@ -644,7 +644,7 @@ export function Navbar() {
                 }
 
                 return (
-                  <div key={link.name} className="border-b border-blue-500/10 rounded-xl overflow-hidden">
+                  <div key={link.name} className="border-b border-violet-500/10 rounded-xl overflow-hidden">
                     <div className="flex items-center justify-between">
                       <Link
                         to={link.path}
@@ -657,12 +657,12 @@ export function Navbar() {
 
                       <button
                         onClick={() => link.dropdownKey && toggleMobileAccordion(link.dropdownKey)}
-                        className="p-3 text-blue-400 hover:text-white focus:outline-none"
+                        className="p-3 text-violet-400 hover:text-white focus:outline-none"
                         aria-label={`Toggle ${link.name} submenu`}
                       >
                         <ChevronDown
                           size={16}
-                          className={`transition-transform duration-300 ${isExpanded ? "rotate-180 text-blue-300" : "text-slate-400"}`}
+                          className={`transition-transform duration-300 ${isExpanded ? "rotate-180 text-violet-300" : "text-slate-400"}`}
                         />
                       </button>
                     </div>
@@ -684,7 +684,7 @@ export function Navbar() {
                                   key={srv.slug}
                                   to={`/service/${srv.slug}`}
                                   onClick={closeMobileMenu}
-                                  className="flex items-center gap-2.5 py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-blue-500/10 transition-colors"
+                                  className="flex items-center gap-2.5 py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-violet-500/10 transition-colors"
                                 >
                                   <span className="w-1.5 h-1.5 rounded-full" style={{ background: srv.color }} />
                                   <span className="flex-1 truncate">{srv.title}</span>
@@ -694,7 +694,7 @@ export function Navbar() {
                               <Link
                                 to="/services"
                                 onClick={closeMobileMenu}
-                                className="block text-center py-2 text-xs font-semibold text-blue-400 hover:text-blue-300"
+                                className="block text-center py-2 text-xs font-semibold text-violet-400 hover:text-violet-300"
                               >
                                 View All Services â†’
                               </Link>
@@ -709,7 +709,7 @@ export function Navbar() {
                                   key={cat.title}
                                   to={`/projects?category=${encodeURIComponent(cat.categoryParam)}`}
                                   onClick={closeMobileMenu}
-                                  className="flex items-center justify-between py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-blue-500/10 transition-colors"
+                                  className="flex items-center justify-between py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-violet-500/10 transition-colors"
                                 >
                                   <div className="flex items-center gap-2">
                                     <span className="w-1.5 h-1.5 rounded-full" style={{ background: cat.color }} />
@@ -721,7 +721,7 @@ export function Navbar() {
                               <Link
                                 to="/projects"
                                 onClick={closeMobileMenu}
-                                className="block text-center py-2 text-xs font-semibold text-blue-400 hover:text-blue-300"
+                                className="block text-center py-2 text-xs font-semibold text-violet-400 hover:text-violet-300"
                               >
                                 View All Projects â†’
                               </Link>
@@ -778,7 +778,7 @@ export function Navbar() {
                 onClick={closeMobileMenu}
                 className="mt-3 block w-full py-3 rounded-xl text-sm font-bold text-center transition-transform active:scale-95 shadow-lg"
                 style={{
-                  background: "linear-gradient(135deg, #3b82f6, #6366f1)",
+                  background: "linear-gradient(135deg, #ec4899, #6366f1)",
                   color: "#fff",
                   fontFamily: "Inter, sans-serif"
                 }}

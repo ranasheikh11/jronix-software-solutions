@@ -66,7 +66,7 @@ export function Stats() {
   return (
         <section
           id="stats"
-          className="py-20 md:py-24 relative overflow-hidden border-b border-white/10"
+          className="py-20 md:py-24 relative overflow-hidden border-b border-pink-500/20"
           style={{ backgroundColor: "#09090b" }}
         >
           <div
@@ -89,7 +89,7 @@ export function Stats() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-                  style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+                  style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
                 >
                   Our Achievements
                 </motion.p>
@@ -102,7 +102,7 @@ export function Stats() {
                   className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
-                  Delivering <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Impact</span> at Scale
+                  Delivering <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Impact</span> at Scale
                 </motion.h2>
               </div>
 
@@ -141,7 +141,7 @@ export function Stats() {
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06 }}
                     className={`p-6 sm:p-8 flex flex-col justify-between transition-colors hover:bg-white/[0.02] ${
-                      index % 2 === 1 ? "border-l border-white/10 lg:border-l-0" : ""
+                      index % 2 === 1 ? "border-l border-pink-500/20 lg:border-l-0" : ""
                     }`}
                   >
                     <div className="flex items-center justify-between mb-6">

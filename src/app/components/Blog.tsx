@@ -91,14 +91,14 @@ function BlogCard({ post, index }: { post: any; index: number }) {
         {post.category && (
           <span
             className="text-[11px] font-semibold uppercase tracking-wider mb-2"
-            style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
           >
             {post.category}
           </span>
         )}
 
         <h3
-          className="font-semibold mb-2 leading-snug line-clamp-2 text-base sm:text-lg text-white group-hover:text-cyan-400 transition-colors"
+          className="font-semibold mb-2 leading-snug line-clamp-2 text-base sm:text-lg text-white group-hover:text-pink-400 transition-colors"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {post.title}
@@ -112,7 +112,7 @@ function BlogCard({ post, index }: { post: any; index: number }) {
         </p>
 
         {/* Footer */}
-        <div className="flex items-center justify-between pt-3.5 border-t border-white/10 gap-2">
+        <div className="flex items-center justify-between pt-3.5 border-t border-pink-500/20 gap-2">
           <div className="flex items-center gap-2.5 min-w-0">
             {post.authorImage && (
               <img
@@ -200,7 +200,7 @@ export function Blog() {
   return (
     <section
       id="blog"
-      className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-pink-500/20"
       style={{ backgroundColor: "transparent" }}
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
@@ -211,7 +211,7 @@ export function Blog() {
               initial={{ opacity: 0, y: 10 }}
               animate={headingInView ? { opacity: 1, y: 0 } : {}}
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#ff7a00", fontFamily: "Inter, sans-serif" }}
             >
               Insights &amp; Ideas
             </motion.p>
@@ -223,7 +223,7 @@ export function Blog() {
               className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
-              From the <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Blog</span>
+              From the <span style={{ background: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Blog</span>
             </motion.h2>
 
             <motion.p

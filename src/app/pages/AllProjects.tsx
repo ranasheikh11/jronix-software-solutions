@@ -98,11 +98,11 @@ export function AllProjects() {
       {/* Background ambient lighting */}
       <div
         className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none opacity-15 rounded-full hidden"
-        style={{ background: "radial-gradient(circle, #06b6d4, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #ec4899, transparent 70%)" }}
       />
       <div
         className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none opacity-12 rounded-full hidden"
-        style={{ background: "radial-gradient(circle, #06b6d4, transparent 70%)" }}
+        style={{ background: "radial-gradient(circle, #ec4899, transparent 70%)" }}
       />
 
       <div className="max-w-[1520px] mx-auto px-6 relative z-10">
@@ -285,7 +285,7 @@ export function AllProjects() {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="px-5 py-2 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-slate-300 hover:text-white"
+                  className="px-5 py-2 rounded-full text-xs font-semibold bg-white/5 border border-pink-500/20 text-slate-300 hover:text-white"
                 >
                   Clear Search
                 </button>

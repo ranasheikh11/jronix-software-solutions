@@ -9,8 +9,8 @@ const techIcons = [
   { name: "Flutter", iconUrl: "https://cdn.simpleicons.org/flutter/38bdf8", color: "#38bdf8" },
   { name: "React", iconUrl: "https://cdn.simpleicons.org/react/61dafb", color: "#61dafb" },
   { name: "Python", iconUrl: "https://cdn.simpleicons.org/python/ffd43b", color: "#ffd43b" },
-  { name: "Figma", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", color: "#22d3ee" },
-  { name: "Firebase", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", color: "#22d3ee" },
+  { name: "Figma", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", color: "#ff7a00" },
+  { name: "Firebase", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", color: "#ff7a00" },
   { name: "Next.js", iconUrl: "https://cdn.simpleicons.org/nextdotjs/ffffff", color: "#e8f4ff" },
   { name: "FastAPI", iconUrl: "https://cdn.simpleicons.org/fastapi/2dd4bf", color: "#2dd4bf" },
 ];
@@ -158,7 +158,7 @@ export function Hero() {
         const grad = ctx.createLinearGradient(startX, height, width, height * 0.55);
         grad.addColorStop(0, "rgba(9, 9, 11, 0)");
         grad.addColorStop(0.5, `rgba(236, 72, 153, ${0.18 - layer * 0.04})`);
-        grad.addColorStop(1, `rgba(6, 182, 212, ${0.32 - layer * 0.07})`);
+        grad.addColorStop(1, `rgba(236, 72, 153, ${0.32 - layer * 0.07})`);
         ctx.fillStyle = grad;
         ctx.fill();
       }
@@ -200,10 +200,10 @@ export function Hero() {
         ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
         ctx.fillStyle =
           p.hue === "amber"
-            ? `rgba(34, 211, 238, ${alpha})`
+            ? `rgba(255, 122, 0, ${alpha})`
             : `rgba(236, 72, 153, ${alpha})`;
         ctx.shadowBlur = 10;
-        ctx.shadowColor = p.hue === "amber" ? "#06b6d4" : "#06b6d4";
+        ctx.shadowColor = p.hue === "amber" ? "#ec4899" : "#ec4899";
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -245,7 +245,7 @@ export function Hero() {
       id="home"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden border-b border-white/10"
+      className="relative lg:min-h-screen lg:flex lg:items-center overflow-hidden border-b border-pink-500/20"
       style={{ backgroundColor: APP_COLORS.bgBase }}
     >
       {/* Interactive Animated Canvas Background */}
@@ -310,14 +310,14 @@ export function Hero() {
                         <rect width="3" height="8" fill="#5b21b6" opacity="0.55" />
                         <path
                           d="M0 0 L3 4 L0 8"
-                          stroke="#22d3ee"
+                          stroke="#ff7a00"
                           strokeWidth="1.1"
                           fill="none"
                           opacity="0.85"
                         />
                         <path
                           d="M3 0 L0 4 L3 8"
-                          stroke="#06b6d4"
+                          stroke="#ec4899"
                           strokeWidth="0.9"
                           fill="none"
                           opacity="0.65"
@@ -348,7 +348,7 @@ export function Hero() {
                   <div
                     className="w-2 h-2 rounded-full relative z-0 -mb-1"
                     style={{
-                      background: "linear-gradient(135deg, #fde047, #0ea5e9)",
+                      background: "linear-gradient(135deg, #fde047, #ec4899)",
                       boxShadow: "0 1px 4px rgba(0,0,0,0.8)",
                     }}
                   />

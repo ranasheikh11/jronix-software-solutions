@@ -8,11 +8,11 @@ import 'react-device-frameset/styles/marvel-devices.min.css';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WebMockupViewer } from "../components/WebMockupViewer";
 
-const accentPalette = ["#06b6d4", "#e4e4e7", "#34d399", "#22d3ee", "#22d3ee", "#f97316"];
+const accentPalette = ["#ec4899", "#e4e4e7", "#34d399", "#ff7a00", "#ff7a00", "#f97316"];
 
 function getAccent(category: string) {
   const map: Record<string, string> = {
-    App: "#06b6d4", "Mobile app": "#e4e4e7", Web: "#34d399", Design: "#22d3ee",
+    App: "#ec4899", "Mobile app": "#e4e4e7", Web: "#34d399", Design: "#ff7a00",
   };
   return map[category] || accentPalette[0];
 }
@@ -23,7 +23,7 @@ function LoadingState() {
       <div className="flex flex-col items-center gap-4">
         <div className="relative w-14 h-14">
           <div className="absolute inset-0 rounded-full border-2 border-[rgba(255, 255, 255, 0.14)]" />
-          <div className="absolute inset-0 rounded-full border-2 border-t-[#06b6d4] border-l-transparent border-r-transparent border-b-transparent animate-spin" />
+          <div className="absolute inset-0 rounded-full border-2 border-t-[#ec4899] border-l-transparent border-r-transparent border-b-transparent animate-spin" />
         </div>
         <p className="text-sm" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Loading project…</p>
       </div>
@@ -55,7 +55,7 @@ function NotFoundState({ onHome }: { onHome: () => void }) {
         <button
           onClick={onHome}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-          style={{ background: "rgba(255, 255, 255, 0.14)", border: "1px solid rgba(255, 255, 255, 0.14)", color: "#06b6d4", fontFamily: "Inter, sans-serif" }}
+          style={{ background: "rgba(255, 255, 255, 0.14)", border: "1px solid rgba(255, 255, 255, 0.14)", color: "#ec4899", fontFamily: "Inter, sans-serif" }}
         >
           <Home size={15} /> Go Home
         </button>
@@ -151,7 +151,7 @@ export function SingleProject() {
               </span>
               {project.isFeatured && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(34, 211, 238,0.12)", border: "1px solid rgba(34, 211, 238,0.3)", color: "#22d3ee", fontFamily: "Inter, sans-serif" }}>
+                  style={{ background: "rgba(255, 122, 0,0.12)", border: "1px solid rgba(255, 122, 0,0.3)", color: "#ff7a00", fontFamily: "Inter, sans-serif" }}>
                   <Star size={10} fill="currentColor" /> Featured
                 </span>
               )}
@@ -349,8 +349,8 @@ export function SingleProject() {
                   )}
                   {project.stats.rating && (
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(34, 211, 238,0.1)", border: "1px solid rgba(34, 211, 238,0.2)" }}>
-                        <Star size={16} style={{ color: "#22d3ee" }} />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(255, 122, 0,0.1)", border: "1px solid rgba(255, 122, 0,0.2)" }}>
+                        <Star size={16} style={{ color: "#ff7a00" }} />
                       </div>
                       <div>
                         <div className="text-white font-bold text-base" style={{ fontFamily: "Rajdhani, sans-serif" }}>{project.stats.rating}</div>
@@ -394,7 +394,7 @@ export function SingleProject() {
               {project.isFeatured && (
                 <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
                   <span className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Status</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: "#22d3ee" }}>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: "#ff7a00" }}>
                     <Star size={10} fill="currentColor" /> Featured
                   </span>
                 </div>

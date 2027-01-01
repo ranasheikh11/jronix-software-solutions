@@ -523,7 +523,7 @@ export function SingleService() {
                   boxShadow: "0 18px 45px rgba(9, 9, 11, 0.65)",
                 }}
               >
-                <div className="flex items-center gap-3 pb-4 mb-5 border-b border-white/10">
+                <div className="flex items-center gap-3 pb-4 mb-5 border-b border-pink-500/20">
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
                     style={{ background: APP_COLORS.primaryGradient }}
@@ -545,7 +545,7 @@ export function SingleService() {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Users size={16} className="text-cyan-400 mt-0.5 shrink-0" />
+                    <Users size={16} className="text-pink-400 mt-0.5 shrink-0" />
                     <div>
                       <p className="text-[11px] uppercase tracking-wider text-slate-400 font-medium">Best Suited For</p>
                       <p className="text-sm font-semibold text-white">{detail.idealFor}</p>
@@ -553,7 +553,7 @@ export function SingleService() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
+                <div className="pt-4 border-t border-pink-500/20">
                   <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">
                     Key Deliverables
                   </p>
@@ -573,7 +573,7 @@ export function SingleService() {
       </section>
 
       {/* ── WHAT'S INCLUDED ── */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-white/10">
+      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-pink-500/20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-300 mb-2">
@@ -619,7 +619,7 @@ export function SingleService() {
       </section>
 
       {/* ── CLEAN STEP-BY-STEP DELIVERY PROCESS ── */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-white/10">
+      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-pink-500/20">
         <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
@@ -675,7 +675,7 @@ export function SingleService() {
       </section>
 
       {/* ── DELIVERABLES & TECH STACK ── */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-white/10">
+      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-pink-500/20">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Deliverables Checklist */}
           <div
@@ -695,7 +695,7 @@ export function SingleService() {
               {detail.deliverables.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#09090b]/70 border border-white/10"
+                  className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#09090b]/70 border border-pink-500/20"
                 >
                   <CheckCircle2 size={16} className="text-emerald-400 shrink-0 mt-0.5" />
                   <span className="text-sm text-slate-200">{item}</span>
@@ -743,7 +743,7 @@ export function SingleService() {
       </section>
 
       {/* ── WHY JRONIX ── */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-white/10">
+      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-pink-500/20">
         <div className="max-w-6xl mx-auto">
           <div className="max-w-2xl mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-300 mb-2">
@@ -780,7 +780,7 @@ export function SingleService() {
       </section>
 
       {/* ── INTERACTIVE ACCORDION FAQS ── */}
-      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-white/10">
+      <section className="py-12 md:py-16 px-4 sm:px-6 border-t border-pink-500/20">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-10">
             <p className="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-300 mb-2">

@@ -4,34 +4,34 @@
  * Change any color or gradient here to update the entire website theme.
  */
 export const APP_COLORS = {
-  // Clean Neon Cyan Studio Palette (No Yellow, No Pink, No Purple, No Heavy Glow)
-  primary: "#06b6d4",       // Neon Cyan Accent
-  secondary: "#22d3ee",     // Bright Cyan
-  tertiary: "#0ea5e9",      // Electric Sky
-  highlight: "#22d3ee",     // Highlight Cyan
+  // Jronix Logo Gradient Palette (Electric Violet -> Magenta -> Sunset Orange, No Blue, No Yellow, No Fuzzy Glow)
+  primary: "#ec4899",       // Logo Magenta
+  secondary: "#8b5cf6",     // Logo Electric Violet
+  tertiary: "#ff7a00",      // Logo Sunset Orange
+  highlight: "#ff7a00",     // Highlight Orange
 
-  // Clean Gradients (Neon Cyan)
-  primaryGradient: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)",
-  primaryGradientHover: "linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%)",
-  textGradient: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)",
+  // Exact Jronix Logo Gradients
+  primaryGradient: "linear-gradient(135deg, #7c3aed 0%, #ec4899 55%, #ff7a00 100%)",
+  primaryGradientHover: "linear-gradient(135deg, #6d28d9 0%, #db2777 55%, #ea580c 100%)",
+  textGradient: "linear-gradient(90deg, #a855f7 0%, #ec4899 55%, #ff7a00 100%)",
 
-  // Clean Matte Borders (No Glow)
+  // Crisp Outlines (No Fuzzy Glow)
   primaryGlow: "rgba(0, 0, 0, 0)",
   secondaryGlow: "rgba(0, 0, 0, 0)",
   tertiaryGlow: "rgba(0, 0, 0, 0)",
-  borderGlow: "rgba(255, 255, 255, 0.22)",
-  borderSubtle: "rgba(255, 255, 255, 0.1)",
+  borderGlow: "rgba(255, 122, 0, 0.48)",
+  borderSubtle: "rgba(236, 72, 153, 0.28)",
 
-  // Backgrounds & Surfaces
+  // Backgrounds & Surfaces (Clean Dark Obsidian matching Logo)
   bgBase: "#09090b",
   bgDeep: "#111114",
   surfaceCard: "#141418",
-  surfaceCardAlt: "#18181b",
+  surfaceCardAlt: "#18181c",
   surfaceGlass: "rgba(17, 17, 20, 0.92)",
 
   // Typography
   textPrimary: "#ffffff",
-  textSecondary: "#e4e4e7",
+  textSecondary: "#f4f4f5",
   textMuted: "#a1a1aa",
 } as const;
 
