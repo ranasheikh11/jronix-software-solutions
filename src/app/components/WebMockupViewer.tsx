@@ -1,5 +1,6 @@
-﻿import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { APP_COLORS } from "../../core/appColor";
 import {
   Laptop,
   Tablet,
@@ -119,7 +120,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
               <motion.div
                 layoutId="device-pill"
                 className="absolute inset-0 rounded-lg"
-                style={{ background: accentColor, opacity: 0.9 }}
+                style={{ background: APP_COLORS.primaryGradient }}
                 transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
               />
             )}
@@ -140,7 +141,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
               <motion.div
                 layoutId="device-pill"
                 className="absolute inset-0 rounded-lg"
-                style={{ background: accentColor, opacity: 0.9 }}
+                style={{ background: APP_COLORS.primaryGradient }}
                 transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
               />
             )}
@@ -161,7 +162,7 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
               <motion.div
                 layoutId="device-pill"
                 className="absolute inset-0 rounded-lg"
-                style={{ background: accentColor, opacity: 0.9 }}
+                style={{ background: APP_COLORS.primaryGradient }}
                 transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
               />
             )}

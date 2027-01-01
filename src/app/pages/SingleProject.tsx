@@ -1,4 +1,4 @@
-﻿import { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { ArrowLeft, ExternalLink, Code2, Star, Calendar, Users, Globe, ChevronRight, Home, Layers, AlertCircle, Smartphone, Apple } from "lucide-react";
@@ -7,12 +7,13 @@ import { DeviceFrameset } from 'react-device-frameset';
 import 'react-device-frameset/styles/marvel-devices.min.css';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WebMockupViewer } from "../components/WebMockupViewer";
+import { APP_COLORS } from "../../core/appColor";
 
-const accentPalette = ["#ec4899", "#e4e4e7", "#34d399", "#ff7a00", "#ff7a00", "#f97316"];
+const accentPalette = ["#ec4899", "#a855f7", "#ff7a00", "#ec4899", "#a855f7", "#ff7a00"];
 
 function getAccent(category: string) {
   const map: Record<string, string> = {
-    App: "#ec4899", "Mobile app": "#e4e4e7", Web: "#34d399", Design: "#ff7a00",
+    App: "#ec4899", "Mobile app": "#a855f7", Web: "#ec4899", Design: "#ff7a00",
   };
   return map[category] || accentPalette[0];
 }
@@ -174,8 +175,8 @@ export function SingleProject() {
                 <>
                   {cleanLiveLink && (
                     <a href={cleanLiveLink} target="_blank" rel="noreferrer"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                      style={{ background: accent, color: "#fff", fontFamily: "Inter, sans-serif", boxShadow: `0 8px 30px ${accent}40` }}>
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 hover:scale-105"
+                      style={{ background: APP_COLORS.primaryGradient, color: "#fff", fontFamily: "Inter, sans-serif" }}>
                       <Smartphone size={15} /> Play Store
                     </a>
                   )}
@@ -190,8 +191,8 @@ export function SingleProject() {
               ) : (
                 cleanLiveLink && (
                   <a href={cleanLiveLink} target="_blank" rel="noreferrer"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all duration-300 hover:scale-105 hover:shadow-2xl"
-                    style={{ background: accent, color: "#fff", fontFamily: "Inter, sans-serif", boxShadow: `0 8px 30px ${accent}40` }}>
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-bold transition-all duration-300 hover:scale-105"
+                    style={{ background: APP_COLORS.primaryGradient, color: "#fff", fontFamily: "Inter, sans-serif" }}>
                     <ExternalLink size={15} /> Live Project
                   </a>
                 )
@@ -361,7 +362,7 @@ export function SingleProject() {
                   {project.stats.year && (
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)" }}>
-                        <Calendar size={16} style={{ color: "#10b981" }} />
+                        <Calendar size={16} style={{ color: APP_COLORS.primary }} />
                       </div>
                       <div>
                         <div className="text-white font-bold text-base" style={{ fontFamily: "Rajdhani, sans-serif" }}>{project.stats.year}</div>
