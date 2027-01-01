@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+﻿import React, { useEffect } from "react";
 
 export function SectionPage({ children, title }: { children: React.ReactNode, title?: string }) {
   useEffect(() => {

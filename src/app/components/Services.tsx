@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState, useCallback } from "react";
+﻿import { useRef, useEffect, useState, useCallback } from "react";
 import { motion, useInView, useScroll, useMotionValueEvent } from "motion/react";
 import {
   Smartphone,
@@ -23,6 +23,7 @@ import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
 import { APP_COLORS } from "../../core/appColor";
 import logoImg from "../../imports/logo_round.jpg";
+import servicesJourneyBg from "../../imports/services_journey_bg.jpg";
 
 const iconMap: Record<string, any> = {
   mobile: Smartphone,
@@ -38,33 +39,33 @@ const iconMap: Record<string, any> = {
 
 const cardAccents = [
   {
-    color: "#a855f7",
-    border: "rgba(168, 85, 247, 0.72)",
-    bg: "linear-gradient(160deg, #1b0f38 0%, #0d071e 55%, #070312 100%)",
-    glow: "rgba(168, 85, 247, 0.34)",
+    color: "#06b6d4",
+    border: "rgba(255, 255, 255, 0.14)",
+    bg: "linear-gradient(160deg, #1b0f38 0%, #0d071e 55%, #09090b 100%)",
+    glow: "rgba(255, 255, 255, 0.14)",
   },
   {
-    color: "#ec4899",
-    border: "rgba(236, 72, 153, 0.72)",
-    bg: "linear-gradient(160deg, #2a0d2d 0%, #12061c 55%, #070312 100%)",
-    glow: "rgba(236, 72, 153, 0.32)",
+    color: "#06b6d4",
+    border: "rgba(255, 255, 255, 0.14)",
+    bg: "linear-gradient(160deg, #2a0d2d 0%, #12061c 55%, #09090b 100%)",
+    glow: "rgba(255, 255, 255, 0.14)",
   },
   {
-    color: "#f59e0b",
-    border: "rgba(245, 158, 11, 0.75)",
-    bg: "linear-gradient(160deg, #29180c 0%, #120a18 55%, #070312 100%)",
-    glow: "rgba(245, 158, 11, 0.32)",
+    color: "#06b6d4",
+    border: "rgba(6, 182, 212, 0.75)",
+    bg: "linear-gradient(160deg, #29180c 0%, #120a18 55%, #09090b 100%)",
+    glow: "rgba(6, 182, 212, 0.32)",
   },
   {
     color: "#38bdf8",
     border: "rgba(56, 189, 248, 0.72)",
-    bg: "linear-gradient(160deg, #0b1f3a 0%, #080d22 55%, #070312 100%)",
+    bg: "linear-gradient(160deg, #0b1f3a 0%, #080d22 55%, #09090b 100%)",
     glow: "rgba(56, 189, 248, 0.30)",
   },
   {
     color: "#2dd4bf",
     border: "rgba(45, 212, 191, 0.72)",
-    bg: "linear-gradient(160deg, #09262a 0%, #07101f 55%, #070312 100%)",
+    bg: "linear-gradient(160deg, #09262a 0%, #07101f 55%, #09090b 100%)",
     glow: "rgba(45, 212, 191, 0.30)",
   },
 ];
@@ -210,8 +211,8 @@ function ServiceCard({
         <div
           className="absolute -top-3.5 right-5 z-20 inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-bold text-slate-950 shadow-lg"
           style={{
-            background: "linear-gradient(90deg, #fbbf24, #f59e0b)",
-            boxShadow: "0 0 18px rgba(245, 158, 11, 0.55)",
+            background: "linear-gradient(90deg, #22d3ee, #06b6d4)",
+            boxShadow: "0 0 18px rgba(6, 182, 212, 0.55)",
           }}
         >
           <Star size={11} fill="currentColor" />
@@ -504,216 +505,228 @@ export function Services() {
       ref={sectionRef}
       id="services"
       className="py-14 md:py-20 relative overflow-hidden border-b border-gray-700/70"
+      style={{ backgroundColor: "#09090b" }}
     >
-      <div>
-      {/* Heading */}
-      <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-8 md:mb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          className="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full mb-4"
-          style={{
-            color: "#ffffff",
-            fontFamily: "Inter, sans-serif",
-            background: APP_COLORS.surfaceCard,
-            border: `1px solid ${APP_COLORS.borderSubtle}`,
-          }}
-        >
-          <Sparkles size={13} style={{ color: APP_COLORS.highlight }} />
-          <span>Our Services</span>
-        </motion.div>
-
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.1 }}
-          style={{
-            fontFamily: "Inter, sans-serif",
-            fontWeight: 700,
-            fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
-            lineHeight: 1.1,
-            letterSpacing: "-0.02em",
-          }}
-        >
-          <span style={{ color: "#ffffff" }}>Everything You Need to </span>
-          <span
-            className="block sm:inline"
+      <div
+        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
+        style={{ backgroundImage: `url(${servicesJourneyBg})` }}
+      />
+      <div
+        className="absolute inset-0 z-0 pointer-events-none"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(9, 9, 11, 0.8) 0%, rgba(9, 9, 11, 0.8) 50%, rgba(9, 9, 11, 0.8) 100%)",
+        }}
+      />
+      <div className="relative z-10">
+        {/* Heading */}
+        <div ref={headingRef} className="max-w-4xl mx-auto px-6 text-center mb-8 md:mb-10">
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={headingInView ? { opacity: 1, y: 0 } : {}}
+            className="inline-flex items-center gap-2 text-xs font-medium px-4 py-1.5 rounded-full mb-4"
             style={{
-              background: APP_COLORS.textGradient,
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
+              color: "#ffffff",
+              fontFamily: "Inter, sans-serif",
+              background: APP_COLORS.surfaceCard,
+              border: `1px solid ${APP_COLORS.borderSubtle}`,
             }}
           >
-            Ship &amp; Scale
-          </span>
-        </motion.h2>
+            <Sparkles size={13} style={{ color: APP_COLORS.highlight }} />
+            <span>Our Services</span>
+          </motion.div>
 
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={headingInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.2 }}
-          className="text-sm leading-relaxed max-w-xl mx-auto mt-4"
-          style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
-        >
-          Scroll or swipe to reveal more services fanned around the Jronix core.
-        </motion.p>
-      </div>
-
-      {/* Full-Width 3-Card Animated Fan around Center Logo */}
-      <div className="w-full px-3 sm:px-5 relative">
-        <div
-          ref={boardRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerLeave={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onWheel={handleWheel}
-          className="relative w-full h-[650px] sm:h-[700px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-hidden"
-        >
-          {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
-          {cards.map((service, i) => {
-            let diff = (((i - pos) % count) + count) % count;
-            if (diff > count / 2) diff -= count;
-
-            const absDiff = Math.abs(diff);
-            const isVisible = absDiff <= 1.38;
-            const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
-
-            const x = Math.round(diff * stepX);
-            const y = Math.round(Math.pow(absDiff, 1.6) * 32) - 82;
-            const tiltDeg = diff * 8;
-            const isCenter = absDiff < 0.35;
-            const zIndex = 30 - Math.round(absDiff * 10);
-
-            return (
-              <div
-                key={`${service.title}-${i}`}
-                style={{
-                  position: "absolute",
-                  transform: `translate3d(${x}px, ${y}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`,
-                  zIndex,
-                  opacity,
-                  pointerEvents: isVisible ? "auto" : "none",
-                  transition: isDraggingRef.current ? "none" : "opacity 0.18s ease",
-                }}
-              >
-                <ServiceCard
-                  service={service}
-                  index={i}
-                  isCenter={isCenter}
-                  cardWidth={cardWidth}
-                  onSelect={() => {
-                    if (dragDistanceRef.current < 8 && isVisible) {
-                      navigate(`/service/${toSlug(service.title)}`);
-                    }
-                  }}
-                />
-              </div>
-            );
-          })}
-
-          {/* Center Jronix Logo Hub anchored below the 3-card fan */}
-          <div
-            className="pointer-events-none absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center"
-            style={{ zIndex: 35 }}
+          <motion.h2
+            initial={{ opacity: 0, y: 24 }}
+            animate={headingInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.1 }}
+            style={{
+              fontFamily: "Inter, sans-serif",
+              fontWeight: 700,
+              fontSize: "clamp(2rem, 4.5vw, 3.35rem)",
+              lineHeight: 1.1,
+              letterSpacing: "-0.02em",
+            }}
           >
-            <div
-              className="absolute w-32 h-32 sm:w-40 sm:h-40 rounded-full blur-2xl opacity-70"
+            <span style={{ color: "#ffffff" }}>Everything You Need to </span>
+            <span
+              className="block sm:inline"
               style={{
-                background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
+                background: APP_COLORS.textGradient,
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
               }}
-            />
-            <img
-              src={logoImg}
-              alt="Jronix Center Core"
-              draggable={false}
-              className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-full object-contain mix-blend-screen"
-            />
-          </div>
+            >
+              Ship &amp; Scale
+            </span>
+          </motion.h2>
 
-          {/* Left / Right Swipe Controls */}
-          <button
-            type="button"
-            onClick={() => stepBy(-1)}
-            aria-label="Previous service"
-            className="flex absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
-            style={{
-              background: APP_COLORS.surfaceCard,
-              border: `1px solid ${APP_COLORS.borderSubtle}`,
-              boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
-            }}
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={headingInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.2 }}
+            className="text-sm leading-relaxed max-w-xl mx-auto mt-4"
+            style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
           >
-            <ChevronLeft size={20} />
-          </button>
-
-          <button
-            type="button"
-            onClick={() => stepBy(1)}
-            aria-label="Next service"
-            className="flex absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
-            style={{
-              background: APP_COLORS.surfaceCard,
-              border: `1px solid ${APP_COLORS.borderSubtle}`,
-              boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
-            }}
-          >
-            <ChevronRight size={20} />
-          </button>
+            Scroll or swipe to reveal more services fanned around the Jronix core.
+          </motion.p>
         </div>
 
-        {/* Helper hint */}
-        <div className="text-center mt-2">
-          <span
-            className="inline-flex items-center gap-2 text-xs px-3.5 py-1 rounded-full"
+        {/* Full-Width 3-Card Animated Fan around Center Logo */}
+        <div className="w-full px-3 sm:px-5 relative">
+          <div
+            ref={boardRef}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerLeave={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onWheel={handleWheel}
+            className="relative w-full h-[690px] sm:h-[760px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none overflow-x-clip"
+          >
+            {/* 3 Visible 4-Corner Cards in a Playing-Card Fan with clean gaps */}
+            {cards.map((service, i) => {
+              let diff = (((i - pos) % count) + count) % count;
+              if (diff > count / 2) diff -= count;
+
+              const absDiff = Math.abs(diff);
+              const isVisible = absDiff <= 1.38;
+              const opacity = isVisible ? Math.min(1, (1.42 - absDiff) / 0.35) : 0;
+
+              const x = Math.round(diff * stepX);
+              const y = Math.round(Math.pow(absDiff, 1.6) * (isMobile ? 22 : 28)) - (isMobile ? 48 : 42);
+              const tiltDeg = diff * 8;
+              const isCenter = absDiff < 0.35;
+              const zIndex = 30 - Math.round(absDiff * 10);
+
+              return (
+                <div
+                  key={`${service.title}-${i}`}
+                  style={{
+                    position: "absolute",
+                    transform: `translate3d(${x}px, ${y}px, 0) rotate(${tiltDeg.toFixed(2)}deg)`,
+                    zIndex,
+                    opacity,
+                    pointerEvents: isVisible ? "auto" : "none",
+                    transition: isDraggingRef.current ? "none" : "opacity 0.18s ease",
+                  }}
+                >
+                  <ServiceCard
+                    service={service}
+                    index={i}
+                    isCenter={isCenter}
+                    cardWidth={cardWidth}
+                    onSelect={() => {
+                      if (dragDistanceRef.current < 8 && isVisible) {
+                        navigate(`/service/${toSlug(service.title)}`);
+                      }
+                    }}
+                  />
+                </div>
+              );
+            })}
+
+            {/* Center Jronix Logo Hub anchored below the 3-card fan */}
+            <div
+              className="pointer-events-none absolute bottom-1 sm:bottom-2 left-1/2 -translate-x-1/2 flex items-center justify-center"
+              style={{ zIndex: 35 }}
+            >
+              <div
+                className="absolute w-32 h-32 sm:w-40 sm:h-40 rounded-full blur-2xl opacity-70"
+                style={{
+                  background: `radial-gradient(circle, ${APP_COLORS.primaryGlow} 0%, ${APP_COLORS.tertiaryGlow} 60%, transparent 80%)`,
+                }}
+              />
+              <img
+                src={logoImg}
+                alt="Jronix Center Core"
+                draggable={false}
+                className="relative w-20 h-20 sm:w-28 sm:h-28 rounded-full object-contain mix-blend-screen"
+              />
+            </div>
+
+            {/* Left / Right Swipe Controls */}
+            <button
+              type="button"
+              onClick={() => stepBy(-1)}
+              aria-label="Previous service"
+              className="flex absolute left-2 sm:left-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+              style={{
+                background: APP_COLORS.surfaceCard,
+                border: `1px solid ${APP_COLORS.borderSubtle}`,
+                boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
+              }}
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => stepBy(1)}
+              aria-label="Next service"
+              className="flex absolute right-2 sm:right-4 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full items-center justify-center text-white transition-all duration-200 hover:scale-110"
+              style={{
+                background: APP_COLORS.surfaceCard,
+                border: `1px solid ${APP_COLORS.borderSubtle}`,
+                boxShadow: `0 8px 24px rgba(0,0,0,0.6)`,
+              }}
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+
+          {/* Helper hint */}
+          <div className="text-center mt-2">
+            <span
+              className="inline-flex items-center gap-2 text-xs px-3.5 py-1 rounded-full"
+              style={{
+                color: APP_COLORS.textSecondary,
+                background: APP_COLORS.surfaceCard,
+                border: `1px solid ${APP_COLORS.borderSubtle}`,
+                fontFamily: "Inter, sans-serif",
+              }}
+            >
+              <span>Drag Left / Right or Scroll to Animate Services</span>
+            </span>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.25 }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 md:mt-12 px-6"
+        >
+          <button
+            onClick={() => {
+              const el = document.getElementById("contact");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
             style={{
-              color: APP_COLORS.textSecondary,
+              background: APP_COLORS.primaryGradient,
+              boxShadow: `0 8px 28px ${APP_COLORS.primaryGlow}`,
+              fontFamily: "Inter, sans-serif",
+            }}
+          >
+            <span>Start a Project</span>
+            <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+          <Link
+            to="/services"
+            className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
+            style={{
               background: APP_COLORS.surfaceCard,
               border: `1px solid ${APP_COLORS.borderSubtle}`,
               fontFamily: "Inter, sans-serif",
             }}
           >
-            <span>Drag Left / Right or Scroll to Animate Services</span>
-          </span>
-        </div>
-      </div>
-
-      {/* CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: 0.25 }}
-        className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10 md:mt-12 px-6"
-      >
-        <button
-          onClick={() => {
-            const el = document.getElementById("contact");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-          }}
-          className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
-          style={{
-            background: APP_COLORS.primaryGradient,
-            boxShadow: `0 8px 28px ${APP_COLORS.primaryGlow}`,
-            fontFamily: "Inter, sans-serif",
-          }}
-        >
-          <span>Start a Project</span>
-          <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
-        <Link
-          to="/services"
-          className="flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:bg-white/10"
-          style={{
-            background: APP_COLORS.surfaceCard,
-            border: `1px solid ${APP_COLORS.borderSubtle}`,
-            fontFamily: "Inter, sans-serif",
-          }}
-        >
-          <LayoutGrid size={15} style={{ color: APP_COLORS.highlight }} />
-          <span>View All Services</span>
-        </Link>
-      </motion.div>
+            <LayoutGrid size={15} style={{ color: APP_COLORS.highlight }} />
+            <span>View All Services</span>
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

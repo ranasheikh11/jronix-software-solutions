@@ -1,4 +1,4 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { Routes, Route } from "react-router";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
@@ -41,18 +41,12 @@ export default function App() {
   return (
     <div className="overflow-x-clip" style={{ minHeight: "100vh", backgroundColor: APP_COLORS.bgBase, position: "relative" }}>
       
-      {/* Global Brand-Matched Atmospheric Mesh & Precision Dot Matrix */}
+      {/* Clean Matte Studio Dot Matrix (No Glow) */}
       <div 
         className="fixed inset-0 z-0 pointer-events-none" 
         style={{
-          backgroundImage: `
-            radial-gradient(ellipse 65% 50% at 15% 12%, ${APP_COLORS.primaryGlow} 0%, transparent 65%),
-            radial-gradient(ellipse 55% 45% at 88% 22%, ${APP_COLORS.secondaryGlow} 0%, transparent 60%),
-            radial-gradient(ellipse 60% 50% at 22% 85%, ${APP_COLORS.primaryGlow} 0%, transparent 65%),
-            radial-gradient(ellipse 50% 40% at 85% 88%, ${APP_COLORS.tertiaryGlow} 0%, transparent 60%),
-            radial-gradient(rgba(236, 72, 153, 0.08) 1px, transparent 1px)
-          `,
-          backgroundSize: "100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px",
+          backgroundImage: "radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)",
+          backgroundSize: "28px 28px",
           backgroundColor: APP_COLORS.bgBase
         }} 
       />

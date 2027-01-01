@@ -4,35 +4,35 @@
  * Change any color or gradient here to update the entire website theme.
  */
 export const APP_COLORS = {
-  // Brand Palette (matched to Jronix Purple-Magenta-Gold logo)
-  primary: "#a855f7",       // Vibrant Purple
-  secondary: "#ec4899",     // Neon Magenta / Pink
-  tertiary: "#f59e0b",      // Warm Amber / Gold
-  highlight: "#fbbf24",     // Bright Gold
+  // Clean Neon Cyan Studio Palette (No Yellow, No Pink, No Purple, No Heavy Glow)
+  primary: "#06b6d4",       // Neon Cyan Accent
+  secondary: "#22d3ee",     // Bright Cyan
+  tertiary: "#0ea5e9",      // Electric Sky
+  highlight: "#22d3ee",     // Highlight Cyan
 
-  // Gradients
-  primaryGradient: "linear-gradient(135deg, #9333ea 0%, #ec4899 52%, #f59e0b 100%)",
-  primaryGradientHover: "linear-gradient(135deg, #7e22ce 0%, #db2777 52%, #d97706 100%)",
-  textGradient: "linear-gradient(90deg, #c084fc 0%, #ec4899 52%, #fbbf24 100%)",
+  // Clean Gradients (Neon Cyan)
+  primaryGradient: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)",
+  primaryGradientHover: "linear-gradient(135deg, #22d3ee 0%, #06b6d4 100%)",
+  textGradient: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)",
 
-  // Glows & Borders
-  primaryGlow: "rgba(168, 85, 247, 0.36)",
-  secondaryGlow: "rgba(236, 72, 153, 0.30)",
-  tertiaryGlow: "rgba(245, 158, 11, 0.28)",
-  borderGlow: "rgba(236, 72, 153, 0.50)",
-  borderSubtle: "rgba(168, 85, 247, 0.25)",
+  // Clean Matte Borders (No Glow)
+  primaryGlow: "rgba(0, 0, 0, 0)",
+  secondaryGlow: "rgba(0, 0, 0, 0)",
+  tertiaryGlow: "rgba(0, 0, 0, 0)",
+  borderGlow: "rgba(255, 255, 255, 0.22)",
+  borderSubtle: "rgba(255, 255, 255, 0.1)",
 
   // Backgrounds & Surfaces
-  bgBase: "#070312",
-  bgDeep: "#0e0620",
-  surfaceCard: "rgba(17, 9, 34, 0.88)",
-  surfaceCardAlt: "rgba(24, 12, 46, 0.82)",
-  surfaceGlass: "rgba(13, 7, 26, 0.85)",
+  bgBase: "#09090b",
+  bgDeep: "#111114",
+  surfaceCard: "#141418",
+  surfaceCardAlt: "#18181b",
+  surfaceGlass: "rgba(17, 17, 20, 0.92)",
 
   // Typography
   textPrimary: "#ffffff",
-  textSecondary: "#e9d8fd",
-  textMuted: "#b9a4d3",
+  textSecondary: "#e4e4e7",
+  textMuted: "#a1a1aa",
 } as const;
 
 /**

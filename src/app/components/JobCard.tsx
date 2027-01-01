@@ -1,4 +1,4 @@
-import { motion } from "motion/react";
+﻿import { motion } from "motion/react";
 import { MapPin, Clock, ArrowRight } from "lucide-react";
 
 export function JobCard({ job, index, onApply }: { job: any; index: number; onApply: (job: any) => void }) {

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router";
 import { motion, useInView } from "motion/react";
 import { Clock, ArrowRight, Play, Video, Calendar, ChevronLeft, ChevronRight } from "lucide-react";
@@ -41,8 +41,8 @@ function BlogCard({ post, index }: { post: any; index: number }) {
       transition={{ duration: 0.45, delay: (index % 3) * 0.08, ease: [0.22, 1, 0.36, 1] }}
       className="group relative rounded-2xl overflow-hidden cursor-pointer flex flex-col transition-colors duration-200 hover:border-white/25"
       style={{
-        background: "#111114",
-        border: "1px solid rgba(255, 255, 255, 0.09)",
+        background: "#141418",
+        border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
       }}
       onClick={() => navigate(`/blog/${post._id}`)}
     >
@@ -91,14 +91,14 @@ function BlogCard({ post, index }: { post: any; index: number }) {
         {post.category && (
           <span
             className="text-[11px] font-semibold uppercase tracking-wider mb-2"
-            style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
           >
             {post.category}
           </span>
         )}
 
         <h3
-          className="font-semibold mb-2 leading-snug line-clamp-2 text-base sm:text-lg text-white group-hover:text-amber-400 transition-colors"
+          className="font-semibold mb-2 leading-snug line-clamp-2 text-base sm:text-lg text-white group-hover:text-cyan-400 transition-colors"
           style={{ fontFamily: "Inter, sans-serif" }}
         >
           {post.title}
@@ -146,7 +146,7 @@ function BlogSkeleton() {
   return (
     <div
       className="rounded-2xl overflow-hidden animate-pulse"
-      style={{ background: "#111114", border: "1px solid rgba(255,255,255,0.08)" }}
+      style={{ background: "#141418", border: "1px solid rgba(255,255,255,0.08)" }}
     >
       <div className="h-40 sm:h-52 bg-white/[0.04]" />
       <div className="p-5 space-y-3">
@@ -201,7 +201,7 @@ export function Blog() {
     <section
       id="blog"
       className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
-      style={{ backgroundColor: "#09090b" }}
+      style={{ backgroundColor: "transparent" }}
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
         {/* Clean Editorial Header */}
@@ -211,7 +211,7 @@ export function Blog() {
               initial={{ opacity: 0, y: 10 }}
               animate={headingInView ? { opacity: 1, y: 0 } : {}}
               className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-              style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+              style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
             >
               Insights &amp; Ideas
             </motion.p>
@@ -223,7 +223,7 @@ export function Blog() {
               className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
-              From the <span style={{ color: "#f59e0b" }}>Blog</span>
+              From the <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Blog</span>
             </motion.h2>
 
             <motion.p
@@ -245,7 +245,7 @@ export function Blog() {
                   aria-label="Previous blogs"
                   className="w-10 h-10 rounded-lg flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
                   style={{
-                    background: "#111114",
+                    background: "#141418",
                     border: "1px solid rgba(255, 255, 255, 0.1)",
                   }}
                 >
@@ -256,7 +256,7 @@ export function Blog() {
                   aria-label="Next blogs"
                   className="w-10 h-10 rounded-lg flex items-center justify-center text-zinc-300 hover:text-white transition-colors"
                   style={{
-                    background: "#111114",
+                    background: "#141418",
                     border: "1px solid rgba(255, 255, 255, 0.1)",
                   }}
                 >
@@ -269,7 +269,7 @@ export function Blog() {
               onClick={() => navigate("/blog")}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-medium text-white transition-colors hover:bg-white/[0.06]"
               style={{
-                background: "#111114",
+                background: "#141418",
                 border: "1px solid rgba(255, 255, 255, 0.12)",
                 fontFamily: "Inter, sans-serif",
               }}

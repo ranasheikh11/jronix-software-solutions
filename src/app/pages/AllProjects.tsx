@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+﻿import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { useNavigate, useSearchParams } from "react-router";
 import { ArrowLeft, Sparkles, Search, SlidersHorizontal, X } from "lucide-react";
@@ -94,15 +94,15 @@ export function AllProjects() {
   }, [projectsData, active, searchQuery]);
 
   return (
-    <div className="pt-28 sm:pt-32 pb-24 min-h-screen relative overflow-hidden" style={{ background: "#050b14" }}>
+    <div className="pt-28 sm:pt-32 pb-24 min-h-screen relative overflow-hidden" style={{ background: "transparent" }}>
       {/* Background ambient lighting */}
       <div
-        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none opacity-15 rounded-full blur-[160px]"
-        style={{ background: "radial-gradient(circle, #3b82f6, transparent 70%)" }}
+        className="absolute top-0 right-0 w-[600px] h-[600px] pointer-events-none opacity-15 rounded-full hidden"
+        style={{ background: "radial-gradient(circle, #06b6d4, transparent 70%)" }}
       />
       <div
-        className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none opacity-12 rounded-full blur-[140px]"
-        style={{ background: "radial-gradient(circle, #8b5cf6, transparent 70%)" }}
+        className="absolute bottom-0 left-0 w-[500px] h-[500px] pointer-events-none opacity-12 rounded-full hidden"
+        style={{ background: "radial-gradient(circle, #06b6d4, transparent 70%)" }}
       />
 
       <div className="max-w-[1520px] mx-auto px-6 relative z-10">
@@ -116,7 +116,7 @@ export function AllProjects() {
           style={{
             background: "rgba(255,255,255,0.04)",
             border: "1px solid rgba(255,255,255,0.08)",
-            color: "#7aa8cc",
+            color: "#cbd5e1",
             fontFamily: "Inter, sans-serif"
           }}
         >
@@ -130,9 +130,9 @@ export function AllProjects() {
             animate={{ opacity: 1, x: 0 }}
             className="flex items-center gap-3 mb-4"
           >
-            <div className="h-[1px] w-8 bg-blue-500" />
+            <div className="h-[1px] w-8 bg-zinc-500" />
             <span
-              className="text-[11px] font-bold tracking-[0.2em] uppercase text-blue-400"
+              className="text-[11px] font-bold tracking-[0.2em] uppercase text-zinc-400"
               style={{ fontFamily: "Inter, sans-serif" }}
             >
               Enterprise Work Archive
@@ -152,7 +152,7 @@ export function AllProjects() {
               letterSpacing: "-0.02em"
             }}
           >
-            All <span style={{ color: "var(--primary-accent)", textShadow: "0 0 35px rgba(59,130,246,0.4)" }}>Projects & Solutions</span>
+            All <span style={{ color: "var(--primary-accent)", textShadow: "0 0 35px rgba(255, 255, 255, 0.14)" }}>Projects & Solutions</span>
           </motion.h1>
 
           <motion.p
@@ -197,7 +197,7 @@ export function AllProjects() {
                   style={{
                     background: isSelected ? `${meta.color}25` : "rgba(255,255,255,0.03)",
                     border: `1px solid ${isSelected ? meta.color + "60" : "rgba(255,255,255,0.08)"}`,
-                    color: isSelected ? "#ffffff" : "#7aa8cc",
+                    color: isSelected ? "#ffffff" : "#cbd5e1",
                     fontFamily: "Inter, sans-serif",
                     boxShadow: isSelected ? `0 0 20px ${meta.glow}` : "none",
                   }}
@@ -250,8 +250,8 @@ export function AllProjects() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 flex items-center justify-between">
             <p className="text-xs sm:text-sm text-slate-400" style={{ fontFamily: "Inter, sans-serif" }}>
               Showing <strong className="text-white">{filtered.length}</strong> of {projectsData.length} engineering case studies
-              {active !== "All" && <> in <strong className="text-blue-400">{active}</strong></>}
-              {searchQuery && <> matching "<strong className="text-blue-400">{searchQuery}</strong>"</>}
+              {active !== "All" && <> in <strong className="text-zinc-400">{active}</strong></>}
+              {searchQuery && <> matching "<strong className="text-zinc-400">{searchQuery}</strong>"</>}
             </p>
           </motion.div>
         )}
@@ -269,7 +269,7 @@ export function AllProjects() {
           >
             <div
               className="w-20 h-20 rounded-2xl flex items-center justify-center mb-5"
-              style={{ background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)" }}
+              style={{ background: "rgba(255, 255, 255, 0.14)", border: "1px solid rgba(255, 255, 255, 0.14)" }}
             >
               <Sparkles size={32} style={{ color: "var(--primary-accent)" }} />
             </div>
@@ -292,7 +292,7 @@ export function AllProjects() {
               )}
               <button
                 onClick={() => { setActive("All"); setSearchQuery(""); }}
-                className="px-5 py-2 rounded-full text-xs font-semibold bg-blue-600/30 border border-blue-500/50 text-blue-300 hover:bg-blue-600/50"
+                className="px-5 py-2 rounded-full text-xs font-semibold bg-zinc-600/30 border border-zinc-500/50 text-zinc-200 hover:bg-zinc-600/50"
               >
                 Show All Projects
               </button>

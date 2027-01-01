@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { CheckCircle, Users, Smartphone, Calendar, Star } from "lucide-react";
 import apiClient from "../../api/client";
+import sectionNeonBg from "../../imports/section_neon_bg.jpg";
 
 const iconMap: Record<string, any> = {
   "check-circle": CheckCircle,
@@ -68,6 +69,17 @@ export function Stats() {
           className="py-20 md:py-24 relative overflow-hidden border-b border-white/10"
           style={{ backgroundColor: "#09090b" }}
         >
+          <div
+            className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat pointer-events-none"
+            style={{ backgroundImage: `url(${sectionNeonBg})` }}
+          />
+          <div
+            className="absolute inset-0 z-0 pointer-events-none"
+            style={{
+              background:
+                "linear-gradient(180deg, rgba(9, 9, 11, 0.8) 0%, rgba(9, 9, 11, 0.8) 50%, rgba(9, 9, 11, 0.8) 100%)",
+            }}
+          />
           <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
             {/* Clean Editorial Header */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 md:mb-12">
@@ -77,7 +89,7 @@ export function Stats() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-                  style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+                  style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
                 >
                   Our Achievements
                 </motion.p>
@@ -90,7 +102,7 @@ export function Stats() {
                   className="text-3xl sm:text-5xl font-bold text-white tracking-tight"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
-                  Delivering <span style={{ color: "#f59e0b" }}>Impact</span> at Scale
+                  Delivering <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Impact</span> at Scale
                 </motion.h2>
               </div>
 
@@ -110,8 +122,8 @@ export function Stats() {
             <div
               className="grid grid-cols-2 lg:grid-cols-4 rounded-2xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/10"
               style={{
-                background: "#111114",
-                border: "1px solid rgba(255, 255, 255, 0.09)",
+                background: "#141418",
+                border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
               }}
             >
               {statsData.slice(0, 4).map((stat, index) => {

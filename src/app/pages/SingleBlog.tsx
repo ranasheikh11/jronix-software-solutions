@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { Clock, ArrowLeft, Video, ExternalLink } from "lucide-react";
 import { motion } from "motion/react";
@@ -82,7 +82,7 @@ export function SingleBlog() {
     >
       <button 
         onClick={() => navigate(-1)}
-        className="inline-flex items-center gap-2 text-sm font-medium text-[#7aa8cc] hover:text-white transition-colors mb-8"
+        className="inline-flex items-center gap-2 text-sm font-medium text-[#cbd5e1] hover:text-white transition-colors mb-8"
       >
         <ArrowLeft size={16} /> Back
       </button>
@@ -90,7 +90,7 @@ export function SingleBlog() {
       {/* Header Info */}
       <div className="mb-8">
         <div className="flex flex-wrap gap-2 items-center mb-6">
-          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase" style={{ background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.4)", color: "var(--primary-accent)" }}>
+          <span className="px-3 py-1 rounded-full text-xs font-mono font-bold tracking-wider uppercase" style={{ background: "rgba(255, 255, 255, 0.14)", border: "1px solid rgba(255, 255, 255, 0.14)", color: "var(--primary-accent)" }}>
             {blog.category}
           </span>
           {youtubeId && (
@@ -104,7 +104,7 @@ export function SingleBlog() {
           {blog.title}
         </h1>
         
-        <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-white/10 text-sm" style={{ color: "#7aa8cc" }}>
+        <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-white/10 text-sm" style={{ color: "#cbd5e1" }}>
           <div className="flex items-center gap-3">
             {blog.authorImage && (
               <img src={blog.authorImage} alt={blog.authorName} className="w-10 h-10 rounded-full object-cover border border-[var(--primary-accent)]/30" />

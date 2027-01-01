@@ -1,20 +1,20 @@
-import { useState, useRef, useEffect, useMemo } from "react";
-import { motion, AnimatePresence, useInView } from "motion/react";
-import { 
-  ArrowRight, 
-  ArrowUpRight, 
-  Star, 
-  Layers, 
-  Box, 
-  Smartphone, 
-  Globe, 
-  Code2, 
-  Sparkles, 
-  ExternalLink, 
-  Eye, 
-  LayoutGrid, 
-  Monitor, 
-  CheckCircle2, 
+﻿import { useState, useRef, useEffect, useMemo } from "react";
+import { motion, AnimatePresence, useInView, useScroll, useTransform, useMotionValue, useSpring } from "motion/react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Star,
+  Layers,
+  Box,
+  Smartphone,
+  Globe,
+  Code2,
+  Sparkles,
+  ExternalLink,
+  Eye,
+  LayoutGrid,
+  Monitor,
+  CheckCircle2,
   X,
   ChevronRight,
   ShieldCheck,
@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import { useNavigate } from "react-router";
 import apiClient from "../../api/client";
-import ourStoryBg from "../../imports/our_story_bg.jpg";
 import { APP_COLORS } from "../../core/appColor";
 
 // Normalize category names so variations like "WEB" and "Web" or "wordpress" merge seamlessly
@@ -39,8 +38,8 @@ export function normalizeCategory(cat?: string): string {
 
 export const categoryMeta: Record<string, { color: string; glow: string; icon: any; label: string }> = {
   All: {
-    color: "#38bdf8",
-    glow: "rgba(56, 189, 248, 0.25)",
+    color: "#22d3ee",
+    glow: "rgba(255, 255, 255, 0.14)",
     icon: Sparkles,
     label: "All Works",
   },
@@ -51,7 +50,7 @@ export const categoryMeta: Record<string, { color: string; glow: string; icon: a
     label: "Web Platforms",
   },
   "Mobile App": {
-    color: "#a78bfa",
+    color: "#e4e4e7",
     glow: "rgba(167, 139, 250, 0.25)",
     icon: Smartphone,
     label: "Mobile Apps",
@@ -63,14 +62,14 @@ export const categoryMeta: Record<string, { color: string; glow: string; icon: a
     label: "WordPress & CMS",
   },
   "UI/UX Design": {
-    color: "#f472b6",
+    color: "#22d3ee",
     glow: "rgba(244, 114, 182, 0.25)",
     icon: Box,
     label: "UI/UX Design",
   },
   default: {
-    color: "#38bdf8",
-    glow: "rgba(56, 189, 248, 0.25)",
+    color: "#22d3ee",
+    glow: "rgba(255, 255, 255, 0.14)",
     icon: Code2,
     label: "Custom Software",
   },
@@ -162,7 +161,7 @@ export function ProjectQuickViewModal({
               {normalizeCategory(project.category)}
             </span>
             {project.isFeatured && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400">
+              <span className="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-cyan-300">
                 <Star size={10} fill="currentColor" /> Featured
               </span>
             )}
@@ -191,7 +190,7 @@ export function ProjectQuickViewModal({
             <div className="flex items-center justify-between px-4 py-2.5 bg-black/40 border-b border-white/5">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.05] text-[11px] text-slate-400 font-mono">
@@ -226,9 +225,8 @@ export function ProjectQuickViewModal({
                   <button
                     key={idx}
                     onClick={() => setSelectedImg(img)}
-                    className={`shrink-0 w-16 h-10 rounded-lg overflow-hidden border transition-all ${
-                      selectedImg === img ? "border-sky-400 scale-105" : "border-white/10 opacity-60 hover:opacity-100"
-                    }`}
+                    className={`shrink-0 w-16 h-10 rounded-lg overflow-hidden border transition-all ${selectedImg === img ? "border-zinc-400 scale-105" : "border-white/10 opacity-60 hover:opacity-100"
+                      }`}
                   >
                     <img src={img} alt={`Thumb ${idx}`} className="w-full h-full object-cover" />
                   </button>
@@ -287,7 +285,7 @@ export function ProjectQuickViewModal({
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all hover:scale-[1.02] shadow-lg"
                   style={{
-                    background: "linear-gradient(135deg, #2563eb, #3b82f6)",
+                    background: APP_COLORS.primaryGradient,
                     color: "#ffffff",
                     fontFamily: "Inter, sans-serif"
                   }}
@@ -318,14 +316,14 @@ export function ProjectQuickViewModal({
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/[0.1] text-white border border-white/10 transition-all"
                   style={{ fontFamily: "Inter, sans-serif" }}
                 >
-                  <Smartphone size={15} className="text-sky-400" />
+                  <Smartphone size={15} className="text-zinc-400" />
                   <span>Apple App Store</span>
                 </a>
               )}
 
               <button
                 onClick={() => onViewCaseStudy(project._id || project.id)}
-                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-sky-500/10 hover:bg-sky-500/20 text-zinc-300 border border-sky-500/30 transition-all"
                 style={{ fontFamily: "Inter, sans-serif" }}
               >
                 <span>Full Case Study</span>
@@ -356,7 +354,7 @@ export function ProjectCard({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-40px" });
   const [hovered, setHovered] = useState(false);
-  
+
   const meta = getCategoryMeta(project.category);
   const color = meta.color;
   const liveUrl = cleanLiveUrl(project.link);
@@ -377,8 +375,8 @@ export function ProjectCard({
       style={{
         background: "linear-gradient(180deg, rgba(10, 22, 44, 0.75) 0%, rgba(6, 14, 28, 0.85) 100%)",
         border: `1px solid ${hovered ? color + "60" : "rgba(255,255,255,0.07)"}`,
-        boxShadow: hovered 
-          ? `0 24px 60px -12px ${color}30, 0 0 0 1px ${color}30` 
+        boxShadow: hovered
+          ? `0 24px 60px -12px ${color}30, 0 0 0 1px ${color}30`
           : "0 6px 24px rgba(0,0,0,0.45)",
         backdropFilter: "blur(14px)",
         transform: hovered ? "translateY(-6px)" : "translateY(0)",
@@ -405,7 +403,7 @@ export function ProjectCard({
       />
 
       {/* â”€â”€ Mockup Chrome Header â”€â”€ */}
-      <div 
+      <div
         className="flex items-center justify-between px-3.5 py-2.5 select-none border-b"
         style={{
           background: "rgba(5, 11, 22, 0.95)",
@@ -414,7 +412,7 @@ export function ProjectCard({
       >
         <div className="flex items-center gap-1.5">
           <div className="w-2.5 h-2.5 rounded-full bg-rose-500/70" />
-          <div className="w-2.5 h-2.5 rounded-full bg-amber-500/70" />
+          <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/70" />
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/70" />
         </div>
 
@@ -483,17 +481,16 @@ export function ProjectCard({
             {normalizedCat}
           </span>
           {project.isFeatured && (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md bg-amber-500/20 border border-amber-500/40 text-amber-300">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full backdrop-blur-md bg-zinc-500/20 border border-zinc-400/40 text-cyan-300">
               <Star size={9} fill="currentColor" /> Featured
             </span>
           )}
         </div>
 
         {/* Hover Quick Action Buttons (bottom overlay) */}
-        <div 
-          className={`absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 transition-all duration-300 ${
-            hovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
-          }`}
+        <div
+          className={`absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 transition-all duration-300 ${hovered ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3 pointer-events-none"
+            }`}
         >
           {liveUrl ? (
             <a
@@ -531,8 +528,8 @@ export function ProjectCard({
       <div className="flex flex-col flex-1 p-5">
         <h3
           className="text-lg font-bold text-white mb-2 leading-snug line-clamp-1 transition-colors duration-300"
-          style={{ 
-            fontFamily: "Rajdhani, sans-serif", 
+          style={{
+            fontFamily: "Rajdhani, sans-serif",
             fontSize: "21px",
             color: hovered ? "#ffffff" : "#e8f4ff"
           }}
@@ -641,7 +638,7 @@ function ProjectSpotlightCard({
             <div className="flex items-center justify-between px-4 py-2.5 bg-black/40 border-b border-white/5">
               <div className="flex items-center gap-1.5">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500/80" />
-                <div className="w-2.5 h-2.5 rounded-full bg-amber-500/80" />
+                <div className="w-2.5 h-2.5 rounded-full bg-cyan-500/80" />
                 <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
               </div>
               <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/[0.04] text-[11px] text-slate-300 font-mono">
@@ -689,9 +686,9 @@ function ProjectSpotlightCard({
             <span
               className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider"
               style={{
-                background: "rgba(245, 158, 11, 0.15)",
-                border: "1px solid rgba(245, 158, 11, 0.4)",
-                color: "#f59e0b",
+                background: "rgba(6, 182, 212, 0.15)",
+                border: "1px solid rgba(6, 182, 212, 0.4)",
+                color: "#06b6d4",
                 fontFamily: "Inter, sans-serif"
               }}
             >
@@ -746,10 +743,10 @@ function ProjectSpotlightCard({
               onClick={onClick}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-bold transition-all hover:scale-105 shadow-lg"
               style={{
-                background: "linear-gradient(135deg, #2563eb, #3b82f6)",
+                background: APP_COLORS.primaryGradient,
                 color: "#ffffff",
                 fontFamily: "Inter, sans-serif",
-                boxShadow: "0 8px 24px -4px rgba(59, 130, 246, 0.4)",
+                boxShadow: `0 8px 24px -4px ${APP_COLORS.primaryGlow}`,
               }}
             >
               <span>Explore Case Study</span>
@@ -820,6 +817,383 @@ function ProjectSkeleton() {
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 // MAIN PORTFOLIO COMPONENT
 // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+// ── 1-Per-Line Sticky Parallax Stacking Project Card ──
+function ParallaxProjectCard({
+  project,
+  index,
+  total,
+  onNavigate,
+}: {
+  project: any;
+  index: number;
+  total: number;
+  onNavigate: () => void;
+}) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Subtle parallax depth & scale as each card glides up and stacks over the previous one
+  const targetScale = 1 - Math.max(0, total - 1 - index) * 0.03;
+  const scale = useTransform(scrollYProgress, [0.4, 0.92], [1, targetScale]);
+  const imageY = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
+  const techs = Array.isArray(project.technologies)
+    ? project.technologies
+    : Array.isArray(project.tags)
+      ? project.tags
+      : [];
+
+  return (
+    <div
+      ref={cardRef}
+      className="sticky w-full"
+      style={{
+        top: `calc(88px + ${index * 24}px)`,
+        zIndex: index + 1,
+      }}
+    >
+      <motion.div
+        style={{
+          scale,
+          background: "#141418",
+          border: `1px solid ${APP_COLORS.borderSubtle}`,
+          boxShadow: `0 28px 70px rgba(9, 9, 11, 0.95), 0 0 38px rgba(255, 255, 255, 0.14)`,
+        }}
+        initial={{ opacity: 0, y: 48 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        onClick={onNavigate}
+        className="group relative rounded-3xl overflow-hidden cursor-pointer transition-colors duration-300 hover:border-zinc-400/50"
+      >
+        {/* Top Neon Hairline */}
+        <div
+          className="h-[2px] w-full opacity-90"
+          style={{ background: APP_COLORS.primaryGradient }}
+        />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Left: Parallax Image Showcase */}
+          <div className="lg:col-span-7 relative h-64 sm:h-80 lg:h-[460px] overflow-hidden bg-[#111114]">
+            <motion.img
+              style={{ y: imageY }}
+              src={
+                project.image ||
+                "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
+              }
+              alt={project.title}
+              className="w-full h-[115%] -mt-[7%] object-cover transition-transform duration-700 group-hover:scale-105"
+            />
+            <div
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(9, 9, 11, 0.2) 0%, rgba(20, 20, 24, 0.65) 100%)",
+              }}
+            />
+
+            {/* Index + Category Overlay */}
+            <div className="absolute top-4 left-4 flex items-center gap-2.5">
+              <span
+                className="text-xs font-bold px-3 py-1 rounded-full text-white"
+                style={{
+                  background: "rgba(9, 9, 11, 0.78)",
+                  border: `1px solid ${APP_COLORS.borderSubtle}`,
+                  backdropFilter: "blur(8px)",
+                }}
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span
+                className="text-[11px] font-semibold px-3 py-1 rounded-full text-white"
+                style={{ background: APP_COLORS.primaryGradient }}
+              >
+                {normalizeCategory(project.category)}
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Editorial Details */}
+          <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-5">
+            <div>
+              <div className="flex items-center justify-between gap-3 mb-3">
+                <span
+                  className="text-[11px] font-semibold uppercase tracking-[0.18em]"
+                  style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
+                >
+                  Featured Case Study
+                </span>
+                {project.isFeatured && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-500/15 border border-zinc-400/35 text-cyan-300">
+                    <Star size={10} fill="currentColor" /> Featured
+                  </span>
+                )}
+              </div>
+
+              <h4
+                className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-snug mb-3 group-hover:text-zinc-200 transition-colors"
+                style={{ fontFamily: "Inter, sans-serif" }}
+              >
+                {project.title}
+              </h4>
+
+              <p
+                className="text-xs sm:text-sm leading-relaxed line-clamp-3"
+                style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
+              >
+                {project.description ||
+                  project.summary ||
+                  "Engineered with modern architecture, scalable performance, and seamless user experience."}
+              </p>
+
+              {techs.length > 0 && (
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {techs.slice(0, 4).map((tech: string, idx: number) => (
+                    <span
+                      key={idx}
+                      className="text-[11px] px-2.5 py-1 rounded-md text-slate-200"
+                      style={{
+                        background: "rgba(255, 255, 255, 0.14)",
+                        border: `1px solid ${APP_COLORS.borderSubtle}`,
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between pt-4 border-t border-white/10">
+              <span
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-transform duration-300 group-hover:scale-105"
+                style={{
+                  background: APP_COLORS.primaryGradient,
+                  boxShadow: `0 6px 22px ${APP_COLORS.primaryGlow}`,
+                  fontFamily: "Inter, sans-serif",
+                }}
+              >
+                <span>Explore Project</span>
+                <ArrowRight size={15} />
+              </span>
+
+              <span
+                className="w-10 h-10 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                style={{
+                  background: "rgba(255, 255, 255, 0.14)",
+                  border: `1px solid ${APP_COLORS.borderSubtle}`,
+                }}
+              >
+                <ArrowUpRight size={17} />
+              </span>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  );
+}
+
+// ── Interactive 3D Layered Showcase Stage ──
+function Interactive3DShowcase({
+  flagshipProject,
+  onClick,
+}: {
+  flagshipProject: any;
+  onClick: () => void;
+}) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-10, 18]), {
+    stiffness: 180,
+    damping: 22,
+  });
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [10, -8]), {
+    stiffness: 180,
+    damping: 22,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = stageRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.18);
+    mouseY.set(-0.1);
+  };
+
+  return (
+    <motion.div
+      ref={stageRef}
+      initial={{ opacity: 0, x: -30 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={onClick}
+      className="lg:col-span-5 relative cursor-pointer group py-3"
+      style={{ perspective: "1200px" }}
+    >
+      {/* 3D Floor Ambient Shadow */}
+      <div
+        className="absolute -bottom-3 left-8 right-8 h-10 rounded-full blur-2xl pointer-events-none opacity-65 transition-opacity duration-500 group-hover:opacity-90"
+        style={{
+          background: `linear-gradient(90deg, ${APP_COLORS.primaryGlow}, ${APP_COLORS.secondaryGlow}, ${APP_COLORS.tertiaryGlow})`,
+        }}
+      />
+
+      <motion.div
+        style={{
+          rotateY,
+          rotateX,
+          transformStyle: "preserve-3d",
+        }}
+        className="relative rounded-2xl"
+      >
+        {/* Layer 1: Base 3D Glass Browser */}
+        <div
+          className="rounded-2xl overflow-hidden relative"
+          style={{
+            background: "linear-gradient(145deg, #141418 0%, #09090b 58%, #141418 100%)",
+            border: "1.5px solid rgba(255, 255, 255, 0.14)",
+            boxShadow: `0 25px 60px rgba(9, 9, 11, 0.9), 0 0 40px rgba(255, 255, 255, 0.14)`,
+          }}
+        >
+          {/* Neon Top Hairline */}
+          <div className="h-[2px] w-full" style={{ background: APP_COLORS.primaryGradient }} />
+
+          {/* Browser Top Chrome */}
+          <div className="px-4 py-2.5 flex items-center justify-between bg-[#111114]/90 border-b border-zinc-400/20">
+            <div className="flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
+              <span className="w-2.5 h-2.5 rounded-full bg-cyan-400" />
+            </div>
+            <div className="text-[10px] font-mono text-zinc-200/80 bg-zinc-500/10 px-2.5 py-0.5 rounded-full border border-zinc-400/20">
+              jronix.agency
+            </div>
+            <div className="flex gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-zinc-400/70" />
+              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400/70" />
+            </div>
+          </div>
+
+          {/* Mini Mockup Body */}
+          <div className="p-4 sm:p-5 text-white relative">
+            <div className="flex items-center justify-between text-[10px] text-slate-300 mb-4 pb-2 border-b border-white/10">
+              <span className="font-bold text-white flex items-center gap-1.5">
+                <span
+                  className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[9px] text-white font-bold"
+                  style={{ background: APP_COLORS.primaryGradient }}
+                >
+                  J
+                </span>
+                JRonix
+              </span>
+              <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-300">
+                <span>Home</span>
+                <span>About</span>
+                <span>Services</span>
+                <span>Portfolio</span>
+              </div>
+              <span
+                className="px-2.5 py-0.5 rounded-full text-white text-[9px] font-semibold"
+                style={{ background: APP_COLORS.primaryGradient }}
+              >
+                Get Started
+              </span>
+            </div>
+
+            <div className="grid grid-cols-12 gap-3 items-center py-2">
+              <div className="col-span-7">
+                <h4 className="text-lg sm:text-xl font-bold leading-tight mb-1.5">
+                  Build Your{" "}
+                  <span
+                    className="block"
+                    style={{
+                      background: APP_COLORS.textGradient,
+                      WebkitBackgroundClip: "text",
+                      WebkitTextFillColor: "transparent",
+                    }}
+                  >
+                    Dream Project
+                  </span>
+                </h4>
+                <p className="text-[10px] sm:text-[11px] text-slate-300 mb-3 leading-relaxed">
+                  We turn ideas into powerful digital solutions.
+                </p>
+                <span
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[10px] font-semibold text-white transition-transform duration-300 group-hover:scale-105"
+                  style={{
+                    background: APP_COLORS.primaryGradient,
+                    boxShadow: `0 4px 16px ${APP_COLORS.primaryGlow}`,
+                  }}
+                >
+                  Explore Our Work <ArrowRight size={11} />
+                </span>
+              </div>
+
+              {/* Layer 2: Floating 3D Project Preview Card */}
+              <div
+                className="col-span-5 relative"
+                style={{ transform: "translateZ(36px)", transformStyle: "preserve-3d" }}
+              >
+                {flagshipProject?.image ? (
+                  <img
+                    src={flagshipProject.image}
+                    alt={flagshipProject.title || "Featured Project"}
+                    className="w-full h-24 sm:h-28 object-cover rounded-xl border border-zinc-400/45 shadow-2xl"
+                    style={{ boxShadow: "0 16px 30px rgba(9, 9, 11, 0.85), 0 0 18px rgba(255, 255, 255, 0.14)" }}
+                  />
+                ) : (
+                  <div className="w-full h-24 sm:h-28 rounded-xl bg-zinc-500/15 border border-zinc-400/35 flex items-center justify-center">
+                    <Monitor size={28} className="text-zinc-400" />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Layer 3: Floating 3D Live Status Pill (Top-Right) */}
+        <div
+          className="hidden sm:flex items-center gap-1.5 absolute -top-3 right-5 px-3 py-1 rounded-full text-[10px] font-semibold text-white shadow-xl"
+          style={{
+            transform: "translateZ(52px)",
+            background: "rgba(20, 20, 24, 0.92)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
+            boxShadow: "0 10px 25px rgba(9, 9, 11, 0.85), 0 0 16px rgba(255, 255, 255, 0.14)",
+          }}
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <span>50+ Shipped</span>
+        </div>
+
+        {/* Layer 4: Floating 3D </> Neon Cube Badge (Bottom-Right) */}
+        <div
+          className="hidden sm:flex absolute -bottom-3 -right-2 w-12 h-12 rounded-xl items-center justify-center text-white font-bold shadow-2xl"
+          style={{
+            transform: "translateZ(64px)",
+            background: APP_COLORS.primaryGradient,
+            border: `1px solid ${APP_COLORS.borderGlow}`,
+            boxShadow: `0 14px 30px rgba(9, 9, 11, 0.9), 0 0 24px ${APP_COLORS.primaryGlow}`,
+          }}
+        >
+          <Code2 size={20} />
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
 export function Portfolio() {
   const [active, setActive] = useState("All");
   const [projectsData, setProjectsData] = useState<any[]>([]);
@@ -880,25 +1254,7 @@ export function Portfolio() {
   }, [projectsData, active]);
 
   return (
-    <section id="work" className="py-14 md:py-24 relative overflow-hidden border-t border-b border-gray-700/70">
-      {/* Background Image matching 2nd section */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          backgroundImage: `url(${ourStoryBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
-      />
-      {/* Overlay matching 2nd section */}
-      <div
-        className="absolute inset-0 z-0 pointer-events-none"
-        style={{
-          background: "linear-gradient(180deg, rgba(2, 8, 26, 0.65) 0%, rgba(3, 12, 34, 0.52) 50%, rgba(2, 8, 26, 0.72) 100%)",
-        }}
-      />
-
+    <section id="work" className="py-16 md:py-24 relative overflow-x-clip border-t border-b border-white/10" style={{ backgroundColor: "transparent" }}>
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
 
         {/* â”€â”€ Section Header â”€â”€ */}
@@ -910,8 +1266,8 @@ export function Portfolio() {
             style={{
               color: "#e2e8f0",
               fontFamily: "Inter, sans-serif",
-              background: "rgba(6, 20, 51, 0.85)",
-              border: "1px solid rgba(56, 189, 248, 0.35)",
+              background: "rgba(20, 20, 24, 0.88)",
+              border: "1px solid rgba(255, 255, 255, 0.14)",
             }}
           >
             <Star size={13} className="text-white" fill="currentColor" />
@@ -957,106 +1313,19 @@ export function Portfolio() {
           <div
             className="mx-auto mt-4 h-[2px] w-16 rounded-full"
             style={{
-              background: "linear-gradient(90deg, transparent, #38bdf8, transparent)",
-              boxShadow: "0 0 12px rgba(56, 189, 248, 0.7)",
+              background: "linear-gradient(90deg, transparent, #22d3ee, transparent)",
+              boxShadow: "0 0 12px rgba(255, 255, 255, 0.14)",
             }}
           />
         </div>
 
         {/* â”€â”€ Top 3-Column Showcase Row â”€â”€ */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center mb-12 md:mb-14">
-          {/* Left: Glowing Browser Showcase Mockup (3D Angled) */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+          {/* Left: Interactive 3D Layered Showcase */}
+          <Interactive3DShowcase
+            flagshipProject={flagshipProject}
             onClick={() => navigate("/projects")}
-            className="lg:col-span-5 relative cursor-pointer group"
-            style={{ perspective: "1100px" }}
-          >
-            <motion.div
-              className="rounded-2xl overflow-hidden relative transition-transform duration-500 lg:[transform:rotateY(14deg)_rotateX(4deg)] group-hover:lg:[transform:rotateY(4deg)_rotateX(1deg)_scale(1.02)]"
-              style={{
-                background: "linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%)",
-                border: "2px solid rgba(56, 189, 248, 0.75)",
-                boxShadow: "-18px 20px 50px rgba(2, 8, 23, 0.85), 0 0 42px rgba(56, 189, 248, 0.35)",
-                transformStyle: "preserve-3d",
-              }}
-            >
-              {/* Browser Top Bar */}
-              <div className="px-4 py-2.5 flex items-center justify-between bg-[#061330] border-b border-sky-400/25">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-                </div>
-                <div className="text-[10px] font-mono text-sky-300/80">jronix.agency</div>
-                <div className="flex gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400/60" />
-                  <span className="w-1.5 h-1.5 rounded-full bg-sky-400/60" />
-                </div>
-              </div>
-
-              {/* Mini Mockup Body */}
-              <div className="p-4 sm:p-5 bg-gradient-to-br from-[#071636] via-[#0a214f] to-[#05102b] text-white">
-                <div className="flex items-center justify-between text-[10px] text-slate-300 mb-4 pb-2 border-b border-white/10">
-                  <span className="font-bold text-white flex items-center gap-1.5">
-                    <span className="w-4 h-4 rounded-full bg-sky-500 inline-flex items-center justify-center text-[9px]">J</span>
-                    JRonix
-                  </span>
-                  <div className="hidden sm:flex items-center gap-3 text-[10px] text-slate-300">
-                    <span>Home</span>
-                    <span>About</span>
-                    <span>Services</span>
-                    <span>Portfolio</span>
-                  </div>
-                  <span className="px-2.5 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-semibold">
-                    Get Started
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-12 gap-3 items-center py-2">
-                  <div className="col-span-7">
-                    <h4 className="text-lg sm:text-xl font-bold leading-tight mb-1.5">
-                      Build Your <span className="text-sky-400 block">Dream Project</span>
-                    </h4>
-                    <p className="text-[10px] sm:text-[11px] text-slate-300 mb-3 leading-relaxed">
-                      We turn ideas into powerful digital solutions.
-                    </p>
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-blue-600 text-[10px] font-semibold text-white group-hover:bg-sky-500 transition-colors">
-                      Explore Our Work <ArrowRight size={11} />
-                    </span>
-                  </div>
-                  <div className="col-span-5">
-                    {flagshipProject?.image ? (
-                      <img
-                        src={flagshipProject.image}
-                        alt={flagshipProject.title || "Featured Project"}
-                        className="w-full h-24 sm:h-28 object-cover rounded-xl border border-sky-400/30 shadow-md"
-                      />
-                    ) : (
-                      <div className="w-full h-24 sm:h-28 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center">
-                        <Monitor size={28} className="text-sky-400" />
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Floating </> Badge */}
-            <div
-              className="hidden sm:flex absolute -bottom-3 -right-2 w-12 h-12 rounded-xl items-center justify-center text-white font-bold shadow-xl"
-              style={{
-                background: "linear-gradient(135deg, #2563eb, #0ea5e9)",
-                border: "1px solid rgba(125, 211, 252, 0.7)",
-                boxShadow: "0 0 22px rgba(56, 189, 248, 0.55)",
-              }}
-            >
-              <Code2 size={20} />
-            </div>
-          </motion.div>
+          />
 
           {/* Middle: Discover Our Amazing Projects */}
           <motion.div
@@ -1069,13 +1338,13 @@ export function Portfolio() {
             <div
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs mb-4"
               style={{
-                background: "rgba(6, 20, 51, 0.85)",
-                border: "1px solid rgba(56, 189, 248, 0.35)",
-                color: "#7dd3fc",
+                background: "rgba(20, 20, 24, 0.88)",
+                border: "1px solid rgba(255, 255, 255, 0.14)",
+                color: "#e4e4e7",
                 fontFamily: "Inter, sans-serif",
               }}
             >
-              <Rocket size={13} className="text-sky-400" />
+              <Rocket size={13} className="text-zinc-400" />
               <span>Our Latest Projects</span>
             </div>
 
@@ -1084,7 +1353,16 @@ export function Portfolio() {
               style={{ fontFamily: "Inter, sans-serif" }}
             >
               Discover Our{" "}
-              <span className="text-sky-400">Amazing</span> Projects
+              <span
+                style={{
+                  background: APP_COLORS.textGradient,
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                }}
+              >
+                Amazing
+              </span>{" "}
+              Projects
             </h3>
 
             <p
@@ -1117,9 +1395,9 @@ export function Portfolio() {
             className="lg:col-span-3 flex flex-col gap-3"
           >
             {[
-              { title: "Mobile Apps", sub: "iOS & Android", filterKey: "Mobile App", icon: Smartphone, color: "#38bdf8" },
+              { title: "Mobile Apps", sub: "iOS & Android", filterKey: "Mobile App", icon: Smartphone, color: "#22d3ee" },
               { title: "Web Platforms", sub: "Modern & Scalable", filterKey: "Web", icon: Globe, color: "#60a5fa" },
-              { title: "WordPress", sub: "Custom Solutions", filterKey: "WordPress & CMS", icon: Layers, color: "#38bdf8" },
+              { title: "WordPress", sub: "Custom Solutions", filterKey: "WordPress & CMS", icon: Layers, color: "#22d3ee" },
               { title: "Web Development", sub: "Full Stack Expertise", filterKey: "All", icon: Code2, color: "#818cf8" },
             ].map((pill) => {
               const PillIcon = pill.icon;
@@ -1131,10 +1409,10 @@ export function Portfolio() {
                   className="flex items-center gap-3.5 px-4 py-3 rounded-2xl text-left transition-all duration-300 hover:-translate-x-0.5"
                   style={{
                     background: isSelected
-                      ? "linear-gradient(135deg, rgba(14, 165, 233, 0.28) 0%, rgba(6, 20, 52, 0.92) 100%)"
-                      : "rgba(6, 20, 52, 0.82)",
-                    border: `1px solid ${isSelected ? "rgba(56, 189, 248, 0.65)" : "rgba(56, 189, 248, 0.25)"}`,
-                    boxShadow: isSelected ? "0 0 22px rgba(56, 189, 248, 0.25)" : "0 4px 16px rgba(2, 8, 23, 0.45)",
+                      ? "linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(20, 20, 24, 0.94) 100%)"
+                      : "rgba(20, 20, 24, 0.86)",
+                    border: `1px solid ${isSelected ? "rgba(255, 255, 255, 0.14)" : APP_COLORS.borderSubtle}`,
+                    boxShadow: isSelected ? `0 0 24px ${APP_COLORS.primaryGlow}` : "0 8px 20px rgba(9, 9, 11, 0.55)",
                     backdropFilter: "blur(12px)",
                   }}
                 >
@@ -1161,9 +1439,9 @@ export function Portfolio() {
           </motion.div>
         </div>
 
-        {/* â”€â”€ Bottom Project Cards Grid â”€â”€ */}
+        {/* ── 1-Per-Line Sticky Parallax Stacking Project Cards ── */}
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="flex flex-col gap-6">
             {[1, 2, 3].map((i) => (
               <ProjectSkeleton key={i} />
             ))}
@@ -1172,83 +1450,30 @@ export function Portfolio() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col items-center justify-center py-16 text-center rounded-3xl border border-sky-400/20 bg-[#05122e]/80"
+            className="flex flex-col items-center justify-center py-16 text-center rounded-3xl border border-zinc-400/20 bg-[#141418]/85"
           >
-            <Sparkles size={32} className="text-sky-400 mb-3" />
+            <Sparkles size={32} className="text-zinc-400 mb-3" />
             <h3 className="text-xl font-bold text-white mb-2">No Projects in {active}</h3>
             <button
               onClick={() => setActive("All")}
-              className="mt-2 px-6 py-2 rounded-full text-xs font-semibold bg-blue-600 text-white"
+              className="mt-2 px-6 py-2 rounded-full text-xs font-semibold text-white"
+              style={{ background: APP_COLORS.primaryGradient }}
             >
               Show All Works
             </button>
           </motion.div>
         ) : (
-          <motion.div layout className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
-            <AnimatePresence mode="popLayout">
-              {filteredProjects.slice(0, 6).map((project, i) => {
-                const meta = getCategoryMeta(project.category);
-                return (
-                  <motion.div
-                    key={project._id || project.id || i}
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.35, delay: i * 0.05 }}
-                    onClick={() => navigate(`/project/${project._id || project.id}`)}
-                    className="group rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 relative"
-                    style={{
-                      background: "rgba(5, 18, 46, 0.92)",
-                      border: "1px solid rgba(56, 189, 248, 0.45)",
-                      boxShadow: "0 12px 32px rgba(2, 8, 23, 0.7), 0 0 22px rgba(37, 99, 235, 0.2)",
-                    }}
-                  >
-                    {/* Preview Image */}
-                    <div className="relative h-32 sm:h-52 w-full overflow-hidden bg-[#061433]">
-                      <img
-                        src={project.image || "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
-                      <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{ background: "linear-gradient(to top, rgba(4, 14, 36, 0.75) 0%, transparent 45%)" }}
-                      />
-                      <span
-                        className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110"
-                        style={{
-                          background: "rgba(4, 14, 36, 0.75)",
-                          border: "1px solid rgba(255, 255, 255, 0.35)",
-                          backdropFilter: "blur(8px)",
-                        }}
-                      >
-                        <ArrowUpRight size={14} className="sm:w-4 sm:h-4" />
-                      </span>
-                    </div>
-
-                    {/* Bottom Info Bar */}
-                    <div className="px-2.5 py-2.5 sm:px-4 sm:py-3.5 flex flex-col sm:flex-row items-start sm:items-center gap-1.5 sm:gap-3 border-t border-sky-400/20 bg-[#040e24]/95">
-                      <span
-                        className="text-[10px] sm:text-[11px] font-semibold px-2 sm:px-3 py-0.5 sm:py-1 rounded-full text-white shrink-0"
-                        style={{
-                          background: `linear-gradient(90deg, ${meta.color}cc, #2563ebcc)`,
-                        }}
-                      >
-                        {normalizeCategory(project.category)}
-                      </span>
-                      <h4
-                        className="text-xs sm:text-base font-bold text-white truncate w-full group-hover:text-sky-300 transition-colors"
-                        style={{ fontFamily: "Inter, sans-serif" }}
-                      >
-                        {project.title}
-                      </h4>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+          <div className="relative flex flex-col gap-16 md:gap-24 pb-12">
+            {filteredProjects.slice(0, 6).map((project, i, arr) => (
+              <ParallaxProjectCard
+                key={project._id || project.id || i}
+                project={project}
+                index={i}
+                total={arr.length}
+                onNavigate={() => navigate(`/project/${project._id || project.id}`)}
+              />
+            ))}
+          </div>
         )}
       </div>
 

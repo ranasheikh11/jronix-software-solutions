@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+﻿import { useEffect } from "react";
 import { motion } from "motion/react";
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router";
@@ -11,7 +11,7 @@ export function TermsConditions() {
   }, []);
 
   return (
-    <div className="pt-32 pb-24 min-h-screen relative z-10" style={{ background: "#010515", color: "#e2e8f0" }}>
+    <div className="pt-32 pb-24 min-h-screen relative z-10" style={{ background: "transparent", color: "#e2e8f0" }}>
       <div className="max-w-4xl mx-auto px-6">
         
         <button 

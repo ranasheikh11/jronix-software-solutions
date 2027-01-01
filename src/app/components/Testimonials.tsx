@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Star, Quote, ShieldCheck, CheckCircle2, Plus, X, Upload, User, Briefcase, MessageSquare } from "lucide-react";
 import apiClient from "../../api/client";
@@ -8,15 +8,15 @@ function ReviewCard({ review }: { review: any }) {
     <div
       className="relative flex flex-col justify-between p-6 rounded-2xl w-full h-full transition-colors duration-200 hover:border-white/20"
       style={{
-        background: "#111114",
-        border: "1px solid rgba(255, 255, 255, 0.09)",
+        background: "#141418",
+        border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
       }}
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-4">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={13} fill="#f59e0b" style={{ color: "#f59e0b" }} />
+              <Star key={j} size={13} fill="#06b6d4" style={{ color: "#06b6d4" }} />
             ))}
           </div>
           <Quote size={16} className="text-zinc-600" />
@@ -63,7 +63,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
         background: "linear-gradient(135deg, rgba(8, 20, 52, 0.88) 0%, rgba(5, 12, 34, 0.94) 100%)",
         border: "1.5px solid rgba(139, 92, 246, 0.65)",
         backdropFilter: "blur(20px)",
-        boxShadow: "0 20px 60px rgba(2, 8, 23, 0.75), 0 0 38px rgba(139, 92, 246, 0.28), inset 0 0 24px rgba(56, 189, 248, 0.08)",
+        boxShadow: "0 20px 60px rgba(2, 8, 23, 0.75), 0 0 38px rgba(139, 92, 246, 0.28), inset 0 0 24px rgba(255, 255, 255, 0.14)",
       }}
     >
       {/* Top & Bottom subtle light flares */}
@@ -73,15 +73,15 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
       />
       <div
         className="pointer-events-none absolute bottom-0 left-1/4 right-1/4 h-[2px]"
-        style={{ background: "linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.9), transparent)" }}
+        style={{ background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent)" }}
       />
 
       {/* Floating Purple Quote Icon on top-right */}
       <div
         className="hidden sm:flex absolute -top-5 -right-3 w-12 h-12 rounded-2xl items-center justify-center shadow-xl z-20"
         style={{
-          background: "linear-gradient(135deg, #a855f7, #6366f1)",
-          boxShadow: "0 0 24px rgba(168, 85, 247, 0.55)",
+          background: "linear-gradient(135deg, #06b6d4, #6366f1)",
+          boxShadow: "0 0 24px rgba(255, 255, 255, 0.14)",
         }}
       >
         <Quote size={22} className="text-white fill-white" />
@@ -91,7 +91,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
         <div className="flex items-center gap-2">
           <div className="flex gap-1">
             {Array.from({ length: review.rating || 5 }).map((_, j) => (
-              <Star key={j} size={18} fill="#fbbf24" style={{ color: "#fbbf24" }} />
+              <Star key={j} size={18} fill="#22d3ee" style={{ color: "#22d3ee" }} />
             ))}
           </div>
           <span className="text-xs sm:text-sm font-semibold text-white ml-2" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -131,7 +131,7 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
               `https://ui-avatars.com/api/?name=${encodeURIComponent(review.clientName || review.name || "Client")}&background=0d1f3c&color=38bdf8`
             }
             alt={review.clientName || review.name}
-            className="w-12 h-12 rounded-full object-cover ring-2 ring-sky-400/60"
+            className="w-12 h-12 rounded-full object-cover ring-2 ring-cyan-400/40"
           />
           <div>
             <h4
@@ -152,8 +152,8 @@ function ExecutiveSpotlightReview({ review }: { review: any }) {
             <CheckCircle2 size={14} /> High Reliability
           </span>
           <span className="text-white/20">|</span>
-          <span className="flex items-center gap-1.5 text-purple-300">
-            <ShieldCheck size={14} className="text-purple-400" /> Top Reviewer
+          <span className="flex items-center gap-1.5 text-zinc-300">
+            <ShieldCheck size={14} className="text-zinc-400" /> Top Reviewer
           </span>
         </div>
       </div>
@@ -271,7 +271,7 @@ export function Testimonials() {
     <section
       id="testimonials"
       className="py-20 md:py-28 relative overflow-hidden border-t border-white/10"
-      style={{ backgroundColor: "#09090b" }}
+      style={{ backgroundColor: "transparent" }}
     >
       <div className="max-w-[1520px] mx-auto px-4 sm:px-6 relative z-10">
         {/* Clean Editorial Heading */}
@@ -283,7 +283,7 @@ export function Testimonials() {
         >
           <p
             className="text-xs font-semibold tracking-[0.2em] uppercase mb-3"
-            style={{ color: "#f59e0b", fontFamily: "Inter, sans-serif" }}
+            style={{ color: "#22d3ee", fontFamily: "Inter, sans-serif" }}
           >
             Client Reviews
           </p>
@@ -298,7 +298,7 @@ export function Testimonials() {
               color: "#ffffff",
             }}
           >
-            What Our <span style={{ color: "#f59e0b" }}>Clients Say</span>
+            What Our <span style={{ background: "linear-gradient(90deg, #ffffff 0%, #22d3ee 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Clients Say</span>
           </h2>
 
           <p className="mt-3 text-sm max-w-lg mx-auto text-zinc-400 leading-relaxed" style={{ fontFamily: "Inter, sans-serif" }}>
@@ -311,8 +311,8 @@ export function Testimonials() {
                 setSubmitSuccess(false);
                 setModalOpen(true);
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-xs sm:text-sm font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
-              style={{ fontFamily: "Inter, sans-serif" }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-300 hover:scale-105"
+              style={{ background: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)", boxShadow: "0 10px 30px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
             >
               <Plus size={16} />
               <span>Submit Your Review</span>
@@ -352,8 +352,8 @@ export function Testimonials() {
               className="w-full max-w-lg rounded-3xl p-6 sm:p-7 relative overflow-hidden"
               style={{
                 background: "linear-gradient(145deg, rgba(8, 22, 58, 0.96) 0%, rgba(5, 14, 38, 0.98) 100%)",
-                border: "1.5px solid rgba(56, 189, 248, 0.5)",
-                boxShadow: "0 24px 60px rgba(2, 8, 23, 0.85), 0 0 38px rgba(56, 189, 248, 0.25)",
+                border: "1.5px solid rgba(255, 255, 255, 0.14)",
+                boxShadow: "0 24px 60px rgba(2, 8, 23, 0.85), 0 0 38px rgba(255, 255, 255, 0.14)",
               }}
             >
               <button
@@ -400,8 +400,8 @@ export function Testimonials() {
                         >
                           <Star
                             size={22}
-                            fill={star <= form.rating ? "#fbbf24" : "transparent"}
-                            style={{ color: star <= form.rating ? "#fbbf24" : "#475569" }}
+                            fill={star <= form.rating ? "#22d3ee" : "transparent"}
+                            style={{ color: star <= form.rating ? "#22d3ee" : "#475569" }}
                           />
                         </button>
                       ))}
@@ -417,7 +417,7 @@ export function Testimonials() {
                         placeholder="Your Name *"
                         value={form.clientName}
                         onChange={(e) => setForm((prev) => ({ ...prev, clientName: e.target.value }))}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-sky-400/25 focus:border-sky-400 focus:outline-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-zinc-400/25 focus:border-zinc-400 focus:outline-none"
                       />
                     </div>
                     <div className="relative">
@@ -426,7 +426,7 @@ export function Testimonials() {
                         placeholder="Role / Company (optional)"
                         value={form.clientRole}
                         onChange={(e) => setForm((prev) => ({ ...prev, clientRole: e.target.value }))}
-                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-sky-400/25 focus:border-sky-400 focus:outline-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-zinc-400/25 focus:border-zinc-400 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -439,10 +439,10 @@ export function Testimonials() {
                         <img
                           src={form.clientImage}
                           alt="Preview"
-                          className="w-10 h-10 rounded-full object-cover border border-sky-400/50 shrink-0"
+                          className="w-10 h-10 rounded-full object-cover border border-zinc-400/50 shrink-0"
                         />
                       )}
-                      <label className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-sky-300 bg-sky-500/15 border border-sky-400/35 hover:bg-sky-500/25 cursor-pointer transition-colors">
+                      <label className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-medium text-zinc-300 bg-sky-500/15 border border-zinc-400/35 hover:bg-sky-500/25 cursor-pointer transition-colors">
                         <Upload size={14} />
                         <span>{uploading ? "Uploading..." : "Upload Photo"}</span>
                         <input
@@ -474,7 +474,7 @@ export function Testimonials() {
                       placeholder="Write your review... *"
                       value={form.reviewText}
                       onChange={(e) => setForm((prev) => ({ ...prev, reviewText: e.target.value }))}
-                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-sky-400/25 focus:border-sky-400 focus:outline-none resize-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 rounded-xl text-xs sm:text-sm text-white placeholder:text-slate-400 bg-[#040d24]/85 border border-zinc-400/25 focus:border-zinc-400 focus:outline-none resize-none"
                     />
                   </div>
 

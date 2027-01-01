@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+﻿import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
   Laptop,
@@ -326,9 +326,9 @@ export const WebMockupViewer: React.FC<WebMockupViewerProps> = ({
 
                     {/* WAF Anti-bot notice prompt */}
                     {showWafHint && viewMode === "live" && (
-                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-lg w-[92%] p-3 rounded-xl bg-[#091122]/95 border border-amber-500/40 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-3 text-xs text-slate-200">
+                      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 max-w-lg w-[92%] p-3 rounded-xl bg-[#091122]/95 border border-cyan-500/40 backdrop-blur-xl shadow-2xl flex items-center justify-between gap-3 text-xs text-slate-200">
                         <div className="flex items-center gap-2">
-                          <ShieldAlert size={16} className="text-amber-400 shrink-0" />
+                          <ShieldAlert size={16} className="text-cyan-400 shrink-0" />
                           <span className="text-[11px] leading-tight">
                             Website has Bot/DDoS Protection.
                           </span>

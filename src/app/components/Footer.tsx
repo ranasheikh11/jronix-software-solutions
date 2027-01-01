@@ -1,10 +1,9 @@
-import { Github, Twitter, Linkedin, Instagram, ArrowUp, Send, Facebook, Mail, MapPin } from "lucide-react";
+﻿import { Github, Twitter, Linkedin, Instagram, ArrowUp, Send, Facebook, Mail, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/logo_header_footer.jpg";
-import footerBg from "../../imports/footer_bg.png";
+import logoImg from "../../imports/logo_header_footer_transparent.png";
 import apiClient from "../../api/client";
 import { toSlug } from "../pages/SingleService";
 import { APP_COLORS } from "../../core/appColor";
@@ -67,21 +66,18 @@ export function Footer() {
   const copyrightText = footerData?.copyrightText || `Â© ${new Date().getFullYear()} Jronix Software Solutions. All rights reserved.`;
 
   return (
-    <footer className="relative overflow-hidden" style={{ backgroundColor: APP_COLORS.bgBase, borderTop: `1px solid ${APP_COLORS.borderSubtle}` }}>
-      {/* Background Image with Low Opacity */}
-      <div 
-        className="absolute inset-0 z-0 opacity-[0.07] mix-blend-screen"
+    <footer className="relative overflow-hidden" style={{ backgroundColor: "transparent", borderTop: `1px solid ${APP_COLORS.borderSubtle}` }}>
+      {/* Neon Ambient Glow */}
+      <div
+        className="absolute inset-0 z-0 pointer-events-none opacity-30"
         style={{
-          backgroundImage: `url(${footerBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat"
+          background: `radial-gradient(ellipse 60% 50% at 20% 100%, ${APP_COLORS.primaryGlow} 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 85% 90%, ${APP_COLORS.tertiaryGlow} 0%, transparent 70%)`,
         }}
       />
       
       {/* Gradients */}
       <div className="absolute top-0 left-0 w-full h-[1px] opacity-50" style={{ background: APP_COLORS.primaryGradient }} />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-[0.08] rounded-full blur-[120px] z-0" style={{ background: APP_COLORS.primaryGradient }} />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] pointer-events-none opacity-[0.08] rounded-full hidden z-0" style={{ background: APP_COLORS.primaryGradient }} />
 
       <div className="max-w-[1520px] mx-auto px-6 pt-16 pb-6 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 mb-12">
@@ -92,7 +88,7 @@ export function Footer() {
               <ImageWithFallback
                 src={logoImg}
                 alt="Jronix Software Solutions logo"
-                className="h-14 sm:h-16 w-auto object-contain mix-blend-screen"
+                className="h-14 sm:h-16 w-auto object-contain"
               />
             </div>
             
@@ -211,7 +207,7 @@ export function Footer() {
                 <button
                   onClick={() => { if (email) setSubscribed(true); }}
                   className="absolute right-1.5 top-1.5 bottom-1.5 w-10 rounded-lg flex items-center justify-center transition-transform hover:scale-105 active:scale-95"
-                  style={{ background: "linear-gradient(135deg, #3b82f6, #8b5cf6)", color: "#fff" }}
+                  style={{ background: "linear-gradient(135deg, #3b82f6, #06b6d4)", color: "#fff" }}
                 >
                   <Send size={14} />
                 </button>

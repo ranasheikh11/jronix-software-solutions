@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { Play, ArrowRight } from "lucide-react";
 import logoImg from "../../imports/logo_round.jpg";
@@ -9,8 +9,8 @@ const techIcons = [
   { name: "Flutter", iconUrl: "https://cdn.simpleicons.org/flutter/38bdf8", color: "#38bdf8" },
   { name: "React", iconUrl: "https://cdn.simpleicons.org/react/61dafb", color: "#61dafb" },
   { name: "Python", iconUrl: "https://cdn.simpleicons.org/python/ffd43b", color: "#ffd43b" },
-  { name: "Figma", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", color: "#f472b6" },
-  { name: "Firebase", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", color: "#fbbf24" },
+  { name: "Figma", iconUrl: "https://cdn.simpleicons.org/figma/f472b6", color: "#22d3ee" },
+  { name: "Firebase", iconUrl: "https://cdn.simpleicons.org/firebase/fbbf24", color: "#22d3ee" },
   { name: "Next.js", iconUrl: "https://cdn.simpleicons.org/nextdotjs/ffffff", color: "#e8f4ff" },
   { name: "FastAPI", iconUrl: "https://cdn.simpleicons.org/fastapi/2dd4bf", color: "#2dd4bf" },
 ];
@@ -134,7 +134,7 @@ export function Hero() {
         const grad = ctx.createLinearGradient(0, baseY - 120, width * 0.65, height);
         grad.addColorStop(0, `rgba(147, 51, 234, ${0.28 - layer * 0.06})`);
         grad.addColorStop(0.55, `rgba(236, 72, 153, ${0.22 - layer * 0.05})`);
-        grad.addColorStop(1, "rgba(7, 3, 18, 0)");
+        grad.addColorStop(1, "rgba(9, 9, 11, 0)");
         ctx.fillStyle = grad;
         ctx.fill();
       }
@@ -156,9 +156,9 @@ export function Hero() {
         ctx.closePath();
 
         const grad = ctx.createLinearGradient(startX, height, width, height * 0.55);
-        grad.addColorStop(0, "rgba(7, 3, 18, 0)");
+        grad.addColorStop(0, "rgba(9, 9, 11, 0)");
         grad.addColorStop(0.5, `rgba(236, 72, 153, ${0.18 - layer * 0.04})`);
-        grad.addColorStop(1, `rgba(245, 158, 11, ${0.32 - layer * 0.07})`);
+        grad.addColorStop(1, `rgba(6, 182, 212, ${0.32 - layer * 0.07})`);
         ctx.fillStyle = grad;
         ctx.fill();
       }
@@ -200,10 +200,10 @@ export function Hero() {
         ctx.arc(drawX, drawY, radius, 0, Math.PI * 2);
         ctx.fillStyle =
           p.hue === "amber"
-            ? `rgba(251, 191, 36, ${alpha})`
+            ? `rgba(34, 211, 238, ${alpha})`
             : `rgba(236, 72, 153, ${alpha})`;
         ctx.shadowBlur = 10;
-        ctx.shadowColor = p.hue === "amber" ? "#f59e0b" : "#ec4899";
+        ctx.shadowColor = p.hue === "amber" ? "#06b6d4" : "#06b6d4";
         ctx.fill();
         ctx.shadowBlur = 0;
       }
@@ -310,14 +310,14 @@ export function Hero() {
                         <rect width="3" height="8" fill="#5b21b6" opacity="0.55" />
                         <path
                           d="M0 0 L3 4 L0 8"
-                          stroke="#fbbf24"
+                          stroke="#22d3ee"
                           strokeWidth="1.1"
                           fill="none"
                           opacity="0.85"
                         />
                         <path
                           d="M3 0 L0 4 L3 8"
-                          stroke="#ec4899"
+                          stroke="#06b6d4"
                           strokeWidth="0.9"
                           fill="none"
                           opacity="0.65"
@@ -348,7 +348,7 @@ export function Hero() {
                   <div
                     className="w-2 h-2 rounded-full relative z-0 -mb-1"
                     style={{
-                      background: "linear-gradient(135deg, #fde047, #d97706)",
+                      background: "linear-gradient(135deg, #fde047, #0ea5e9)",
                       boxShadow: "0 1px 4px rgba(0,0,0,0.8)",
                     }}
                   />

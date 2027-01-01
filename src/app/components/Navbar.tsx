@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+﻿import { useState, useEffect, useRef } from "react";
 import { useNavigate, useLocation, Link } from "react-router";
 import {
   Menu,
@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
-import logoImg from "../../imports/logo_header_footer.jpg";
+import logoImg from "../../imports/logo_header_footer_transparent.png";
 import { useJobs } from "../hooks/useJobs";
 import { APP_COLORS } from "../../core/appColor";
 
@@ -51,7 +51,7 @@ const servicesItems = [
     slug: "flutter-app-development",
     desc: "Cross-platform iOS & Android mobile apps with native speed",
     icon: Smartphone,
-    color: "#a78bfa",
+    color: "#e4e4e7",
     tag: "Cross-Platform"
   },
   {
@@ -59,7 +59,7 @@ const servicesItems = [
     slug: "wordpress-website-development",
     desc: "Bespoke themes, high-speed CMS & WooCommerce stores",
     icon: Globe,
-    color: "#38bdf8",
+    color: "#22d3ee",
     tag: "CMS & E-Com"
   },
   {
@@ -75,7 +75,7 @@ const servicesItems = [
     slug: "backend-api-development",
     desc: "Scalable REST/GraphQL APIs, microservices & databases",
     icon: Server,
-    color: "#fbbf24",
+    color: "#22d3ee",
     tag: "99.9% Uptime"
   },
   {
@@ -83,7 +83,7 @@ const servicesItems = [
     slug: "ui-ux-design",
     desc: "Pixel-perfect Figma designs, user journeys & design systems",
     icon: Palette,
-    color: "#f472b6",
+    color: "#22d3ee",
     tag: "Figma Pro"
   },
   {
@@ -103,7 +103,7 @@ const workCategories = [
     categoryParam: "Mobile App",
     desc: "Flutter, iOS & Android applications built for scale",
     icon: Smartphone,
-    color: "#a78bfa",
+    color: "#e4e4e7",
     count: "15+ Apps",
     tags: ["iOS", "Android", "Flutter"]
   },
@@ -130,7 +130,7 @@ const workCategories = [
     categoryParam: "UI/UX Design",
     desc: "Interactive prototypes, design systems & web mockups",
     icon: Palette,
-    color: "#f472b6",
+    color: "#22d3ee",
     count: "40+ Concepts",
     tags: ["Figma", "User Flow", "Wireframe"]
   }
@@ -231,7 +231,7 @@ export function Navbar() {
           <ImageWithFallback
             src={logoImg}
             alt="Jronix Software Solutions logo"
-            className="h-10 sm:h-12 w-auto object-contain mix-blend-screen"
+            className="h-10 sm:h-12 w-auto object-contain"
           />
         </div>
 
@@ -285,11 +285,13 @@ export function Navbar() {
                   )}
 
                   <span
-                    className={`absolute inset-0 rounded-full transition-colors duration-200 ${
-                      isDropdownOpen
-                        ? "bg-white/[0.10] opacity-100"
-                        : "bg-white/[0.06] opacity-0 group-hover:opacity-100"
+                    className={`absolute inset-0 rounded-full transition-all duration-200 ${
+                      isDropdownOpen ? "opacity-100" : "opacity-0 group-hover:opacity-100"
                     }`}
+                    style={{
+                      background: isDropdownOpen ? "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)" : "rgba(255, 255, 255, 0.14)",
+                      boxShadow: isDropdownOpen ? "0 0 18px rgba(255, 255, 255, 0.14)" : "inset 0 0 10px rgba(255, 255, 255, 0.14)",
+                    }}
                   />
                 </Link>
 
@@ -310,8 +312,8 @@ export function Navbar() {
                         <div
                           className="w-[620px] rounded-2xl overflow-hidden shadow-2xl"
                           style={{
-                            background: "#111114",
-                            border: "1px solid rgba(255, 255, 255, 0.10)",
+                            background: "#141418",
+                            border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
                           <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
@@ -343,7 +345,7 @@ export function Navbar() {
                                   <div className="flex-1 min-w-0">
                                     <div className="flex items-center justify-between gap-2 mb-0.5">
                                       <h4
-                                        className="text-sm font-medium text-white group-hover:text-amber-400 transition-colors leading-tight truncate"
+                                        className="text-sm font-medium text-white group-hover:text-cyan-400 transition-colors leading-tight truncate"
                                         style={{ fontFamily: "Inter, sans-serif" }}
                                       >
                                         {srv.title}
@@ -368,7 +370,7 @@ export function Navbar() {
                             <Link
                               to="/services"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Services</span>
@@ -383,8 +385,8 @@ export function Navbar() {
                         <div
                           className="w-[580px] rounded-2xl overflow-hidden shadow-2xl"
                           style={{
-                            background: "#111114",
-                            border: "1px solid rgba(255, 255, 255, 0.10)",
+                            background: "#141418",
+                            border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
                           <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
@@ -420,7 +422,7 @@ export function Navbar() {
                                     </div>
 
                                     <h4
-                                      className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors mb-1"
+                                      className="text-sm font-semibold text-white group-hover:text-cyan-400 transition-colors mb-1"
                                       style={{ fontFamily: "Inter, sans-serif" }}
                                     >
                                       {cat.title}
@@ -449,7 +451,7 @@ export function Navbar() {
                             <Link
                               to="/projects"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore All Works</span>
@@ -464,8 +466,8 @@ export function Navbar() {
                         <div
                           className="w-[420px] rounded-2xl overflow-hidden shadow-2xl"
                           style={{
-                            background: "#111114",
-                            border: "1px solid rgba(255, 255, 255, 0.10)",
+                            background: "#141418",
+                            border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
                           }}
                         >
                           <div className="px-5 py-3.5 flex items-center justify-between border-b border-white/10">
@@ -497,7 +499,7 @@ export function Navbar() {
                                   >
                                     <div className="min-w-0 pr-3">
                                       <h4
-                                        className="text-sm font-medium text-white group-hover:text-amber-400 transition-colors truncate"
+                                        className="text-sm font-medium text-white group-hover:text-cyan-400 transition-colors truncate"
                                         style={{ fontFamily: "Inter, sans-serif" }}
                                       >
                                         {job.title}
@@ -535,8 +537,8 @@ export function Navbar() {
                                 <Link
                                   to="/contact"
                                   onClick={closeDropdown}
-                                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
-                                  style={{ fontFamily: "Inter, sans-serif" }}
+                                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold text-white transition-all hover:scale-105"
+                                  style={{ background: "linear-gradient(135deg, #06b6d4 0%, #0ea5e9 55%, #22d3ee 100%)", boxShadow: "0 4px 16px rgba(255, 255, 255, 0.14)", fontFamily: "Inter, sans-serif" }}
                                 >
                                   <Send size={12} />
                                   <span>Send Open Application</span>
@@ -552,7 +554,7 @@ export function Navbar() {
                             <Link
                               to="/career"
                               onClick={closeDropdown}
-                              className="text-xs font-medium text-white hover:text-amber-400 flex items-center gap-1.5 transition-colors"
+                              className="text-xs font-medium text-white hover:text-cyan-400 flex items-center gap-1.5 transition-colors"
                               style={{ fontFamily: "Inter, sans-serif" }}
                             >
                               <span>Explore Career Perks</span>
@@ -735,21 +737,21 @@ export function Navbar() {
                                     key={job._id || job.title}
                                     to="/open-positions"
                                     onClick={closeMobileMenu}
-                                    className="flex items-center justify-between py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-purple-500/10 transition-colors"
+                                    className="flex items-center justify-between py-2 px-2.5 rounded-lg text-xs text-[#8cb0ce] hover:text-white hover:bg-zinc-500/10 transition-colors"
                                   >
                                     <span className="truncate">{job.title}</span>
-                                    <span className="text-[10px] text-purple-400 font-medium shrink-0">
+                                    <span className="text-[10px] text-zinc-400 font-medium shrink-0">
                                       {job.location || "Remote"}
                                     </span>
                                   </Link>
                                 ))
                               ) : (
-                                <div className="p-2.5 rounded-lg bg-purple-500/5 border border-purple-500/15 text-center">
+                                <div className="p-2.5 rounded-lg bg-zinc-500/5 border border-zinc-500/15 text-center">
                                   <p className="text-xs text-slate-300 mb-2">No active openings right now</p>
                                   <Link
                                     to="/contact"
                                     onClick={closeMobileMenu}
-                                    className="inline-block px-3 py-1.5 rounded-md text-[11px] font-semibold text-white bg-purple-600 hover:bg-purple-500"
+                                    className="inline-block px-3 py-1.5 rounded-md text-[11px] font-semibold text-white bg-zinc-600 hover:bg-zinc-500"
                                   >
                                     Submit Open CV
                                   </Link>
@@ -758,7 +760,7 @@ export function Navbar() {
                               <Link
                                 to="/career"
                                 onClick={closeMobileMenu}
-                                className="block text-center py-2 text-xs font-semibold text-purple-400 hover:text-purple-300"
+                                className="block text-center py-2 text-xs font-semibold text-zinc-400 hover:text-zinc-300"
                               >
                                 Explore Career Perks â†’
                               </Link>

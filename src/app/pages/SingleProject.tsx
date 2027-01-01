@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
 import { motion } from "motion/react";
 import { ArrowLeft, ExternalLink, Code2, Star, Calendar, Users, Globe, ChevronRight, Home, Layers, AlertCircle, Smartphone, Apple } from "lucide-react";
@@ -8,24 +8,24 @@ import 'react-device-frameset/styles/marvel-devices.min.css';
 import useEmblaCarousel from 'embla-carousel-react';
 import { WebMockupViewer } from "../components/WebMockupViewer";
 
-const accentPalette = ["#3b82f6", "#a78bfa", "#34d399", "#f472b6", "#fbbf24", "#f97316"];
+const accentPalette = ["#06b6d4", "#e4e4e7", "#34d399", "#22d3ee", "#22d3ee", "#f97316"];
 
 function getAccent(category: string) {
   const map: Record<string, string> = {
-    App: "#3b82f6", "Mobile app": "#a78bfa", Web: "#34d399", Design: "#f472b6",
+    App: "#06b6d4", "Mobile app": "#e4e4e7", Web: "#34d399", Design: "#22d3ee",
   };
   return map[category] || accentPalette[0];
 }
 
 function LoadingState() {
   return (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: "#050b14" }}>
+    <div className="min-h-screen flex items-center justify-center" style={{ background: "transparent" }}>
       <div className="flex flex-col items-center gap-4">
         <div className="relative w-14 h-14">
-          <div className="absolute inset-0 rounded-full border-2 border-[rgba(59,130,246,0.1)]" />
-          <div className="absolute inset-0 rounded-full border-2 border-t-[#3b82f6] border-l-transparent border-r-transparent border-b-transparent animate-spin" />
+          <div className="absolute inset-0 rounded-full border-2 border-[rgba(255, 255, 255, 0.14)]" />
+          <div className="absolute inset-0 rounded-full border-2 border-t-[#06b6d4] border-l-transparent border-r-transparent border-b-transparent animate-spin" />
         </div>
-        <p className="text-sm" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Loading project…</p>
+        <p className="text-sm" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Loading project…</p>
       </div>
     </div>
   );
@@ -33,14 +33,14 @@ function LoadingState() {
 
 function NotFoundState({ onHome }: { onHome: () => void }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-6 px-6 text-center" style={{ background: "#050b14" }}>
+    <div className="min-h-screen flex flex-col items-center justify-center gap-6 px-6 text-center" style={{ background: "transparent" }}>
       <div className="w-24 h-24 rounded-3xl flex items-center justify-center mb-2"
         style={{ background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.15)" }}>
         <AlertCircle size={40} style={{ color: "#ef4444" }} />
       </div>
       <div>
         <h1 className="text-3xl font-bold text-white mb-2" style={{ fontFamily: "Rajdhani, sans-serif" }}>Project Not Found</h1>
-        <p className="text-base max-w-xs" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+        <p className="text-base max-w-xs" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
           The project you're looking for doesn't exist or may have been removed.
         </p>
       </div>
@@ -48,14 +48,14 @@ function NotFoundState({ onHome }: { onHome: () => void }) {
         <button
           onClick={() => window.history.back()}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}
+          style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)", color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
         >
           <ArrowLeft size={15} /> Go Back
         </button>
         <button
           onClick={onHome}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold transition-all hover:scale-105"
-          style={{ background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.3)", color: "#3b82f6", fontFamily: "Inter, sans-serif" }}
+          style={{ background: "rgba(255, 255, 255, 0.14)", border: "1px solid rgba(255, 255, 255, 0.14)", color: "#06b6d4", fontFamily: "Inter, sans-serif" }}
         >
           <Home size={15} /> Go Home
         </button>
@@ -97,7 +97,7 @@ export function SingleProject() {
   const isWeb = project.category?.toLowerCase().includes('web') || (!isApp && Boolean(cleanLiveLink));
 
   return (
-    <div className="min-h-screen" style={{ background: "#050b14" }}>
+    <div className="min-h-screen" style={{ background: "transparent" }}>
 
       {/* Hero Section */}
       <div className="relative w-full" style={{ minHeight: 480 }}>
@@ -106,27 +106,27 @@ export function SingleProject() {
           <>
             <div className="absolute inset-0 overflow-hidden">
               <img src={project.image} alt={project.title} className="w-full h-full object-cover opacity-30" />
-              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(5,11,20,0.4) 0%, rgba(5,11,20,0.7) 60%, #050b14 100%)" }} />
+              <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, rgba(9, 9, 11,0.4) 0%, rgba(9, 9, 11,0.7) 60%, #09090b 100%)" }} />
               <div className="absolute inset-0" style={{ background: `radial-gradient(ellipse at top, ${accent}15 0%, transparent 60%)` }} />
             </div>
           </>
         ) : (
-          <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${accent}08 0%, rgba(5,11,20,0) 60%, rgba(5,11,20,0) 100%)` }} />
+          <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${accent}08 0%, rgba(9, 9, 11,0) 60%, rgba(9, 9, 11,0) 100%)` }} />
         )}
 
         {/* Top nav bar */}
         <div className="relative z-20 max-w-6xl mx-auto px-6 pt-32">
           {/* Breadcrumb */}
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-center gap-2 mb-16">
-            <button onClick={() => navigate("/")} className="text-xs font-medium hover:text-white transition-colors" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>
+            <button onClick={() => navigate("/")} className="text-xs font-medium hover:text-white transition-colors" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>
               Home
             </button>
             <ChevronRight size={12} style={{ color: "#2a3a50" }} />
-            <button onClick={() => navigate("/projects")} className="text-xs font-medium hover:text-white transition-colors" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>
+            <button onClick={() => navigate("/projects")} className="text-xs font-medium hover:text-white transition-colors" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>
               Projects
             </button>
             <ChevronRight size={12} style={{ color: "#2a3a50" }} />
-            <span className="text-xs font-medium" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+            <span className="text-xs font-medium" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
               {project.title}
             </span>
           </motion.div>
@@ -136,7 +136,7 @@ export function SingleProject() {
             initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 }}
             onClick={() => navigate(-1)}
             className="mb-8 inline-flex items-center gap-2 text-sm font-medium px-4 py-2 rounded-xl transition-all duration-200 hover:bg-white/10"
-            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}
+            style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}
           >
             <ArrowLeft size={15} /> Back to Projects
           </motion.button>
@@ -151,7 +151,7 @@ export function SingleProject() {
               </span>
               {project.isFeatured && (
                 <span className="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full"
-                  style={{ background: "rgba(251,191,36,0.12)", border: "1px solid rgba(251,191,36,0.3)", color: "#fbbf24", fontFamily: "Inter, sans-serif" }}>
+                  style={{ background: "rgba(34, 211, 238,0.12)", border: "1px solid rgba(34, 211, 238,0.3)", color: "#22d3ee", fontFamily: "Inter, sans-serif" }}>
                   <Star size={10} fill="currentColor" /> Featured
                 </span>
               )}
@@ -163,7 +163,7 @@ export function SingleProject() {
 
             {/* Short description if available */}
             {project.shortDescription && (
-              <p className="mt-4 text-base leading-relaxed max-w-2xl" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+              <p className="mt-4 text-base leading-relaxed max-w-2xl" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
                 {project.shortDescription}
               </p>
             )}
@@ -269,7 +269,7 @@ export function SingleProject() {
             >
               <div className="flex items-center gap-2 mb-5">
                 <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>About this Project</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>About this Project</h2>
               </div>
               <p className="leading-relaxed whitespace-pre-wrap" style={{ color: "#a8c4dd", fontFamily: "Inter, sans-serif", fontSize: "15px", lineHeight: 1.8 }}>
                 {project.description || "No description provided."}
@@ -285,7 +285,7 @@ export function SingleProject() {
               >
                 <div className="flex items-center gap-2 mb-5">
                   <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Technologies Used</h2>
+                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Technologies Used</h2>
                 </div>
                 <div className="flex flex-wrap gap-2.5">
                   {tech.map((tag: string) => (
@@ -309,7 +309,7 @@ export function SingleProject() {
               >
                 <div className="flex items-center gap-2 mb-5">
                   <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Gallery</h2>
+                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Gallery</h2>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   {project.gallery.map((img: string, i: number) => (
@@ -333,7 +333,7 @@ export function SingleProject() {
               >
                 <div className="flex items-center gap-2 mb-5">
                   <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Key Metrics</h2>
+                  <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Key Metrics</h2>
                 </div>
                 <div className="space-y-4">
                   {project.stats.users && (
@@ -343,18 +343,18 @@ export function SingleProject() {
                       </div>
                       <div>
                         <div className="text-white font-bold text-base" style={{ fontFamily: "Rajdhani, sans-serif" }}>{project.stats.users}</div>
-                        <div className="text-xs" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Users</div>
+                        <div className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Users</div>
                       </div>
                     </div>
                   )}
                   {project.stats.rating && (
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.2)" }}>
-                        <Star size={16} style={{ color: "#fbbf24" }} />
+                      <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ background: "rgba(34, 211, 238,0.1)", border: "1px solid rgba(34, 211, 238,0.2)" }}>
+                        <Star size={16} style={{ color: "#22d3ee" }} />
                       </div>
                       <div>
                         <div className="text-white font-bold text-base" style={{ fontFamily: "Rajdhani, sans-serif" }}>{project.stats.rating}</div>
-                        <div className="text-xs" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Rating</div>
+                        <div className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Rating</div>
                       </div>
                     </div>
                   )}
@@ -365,7 +365,7 @@ export function SingleProject() {
                       </div>
                       <div>
                         <div className="text-white font-bold text-base" style={{ fontFamily: "Rajdhani, sans-serif" }}>{project.stats.year}</div>
-                        <div className="text-xs" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Year</div>
+                        <div className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Year</div>
                       </div>
                     </div>
                   )}
@@ -381,11 +381,11 @@ export function SingleProject() {
             >
               <div className="flex items-center gap-2 mb-5">
                 <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Project Info</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Project Info</h2>
               </div>
 
               <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                <span className="text-xs" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Category</span>
+                <span className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Category</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-full" style={{ background: `${accent}15`, color: accent, fontFamily: "Inter, sans-serif" }}>
                   {project.category || "Project"}
                 </span>
@@ -393,8 +393,8 @@ export function SingleProject() {
 
               {project.isFeatured && (
                 <div className="flex items-center justify-between py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                  <span className="text-xs" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Status</span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: "#fbbf24" }}>
+                  <span className="text-xs" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Status</span>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold" style={{ color: "#22d3ee" }}>
                     <Star size={10} fill="currentColor" /> Featured
                   </span>
                 </div>
@@ -402,8 +402,8 @@ export function SingleProject() {
 
               {tech.length > 0 && (
                 <div className="flex items-start justify-between py-3" style={{ borderBottom: "1px solid rgba(255,255,255,0.05)" }}>
-                  <span className="text-xs shrink-0" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Tech Stack</span>
-                  <span className="text-xs text-right ml-3" style={{ color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+                  <span className="text-xs shrink-0" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Tech Stack</span>
+                  <span className="text-xs text-right ml-3" style={{ color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
                     {tech.slice(0, 3).join(", ")}{tech.length > 3 ? ` +${tech.length - 3}` : ""}
                   </span>
                 </div>
@@ -418,7 +418,7 @@ export function SingleProject() {
             >
               <div className="flex items-center gap-2 mb-5">
                 <div className="w-1 h-5 rounded-full" style={{ background: accent }} />
-                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#4a6080", fontFamily: "Inter, sans-serif" }}>Links</h2>
+                <h2 className="text-xs font-bold uppercase tracking-widest" style={{ color: "#94a3b8", fontFamily: "Inter, sans-serif" }}>Links</h2>
               </div>
 
               {isApp ? (
@@ -426,7 +426,7 @@ export function SingleProject() {
                   {cleanLiveLink && (
                     <a href={cleanLiveLink} target="_blank" rel="noreferrer"
                       className="flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 hover:bg-white/5 group"
-                      style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+                      style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
                       <span className="flex items-center gap-2">
                         <Smartphone size={14} style={{ color: accent }} />
                         Play Store
@@ -437,7 +437,7 @@ export function SingleProject() {
                   {project.appStoreLink && project.appStoreLink !== "#" && (
                     <a href={project.appStoreLink} target="_blank" rel="noreferrer"
                       className="flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 hover:bg-white/5 group"
-                      style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+                      style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
                       <span className="flex items-center gap-2">
                         <Apple size={14} style={{ color: "#fff" }} />
                         App Store
@@ -456,7 +456,7 @@ export function SingleProject() {
                 cleanLiveLink ? (
                   <a href={cleanLiveLink} target="_blank" rel="noreferrer"
                     className="flex items-center justify-between w-full px-4 py-3 rounded-xl text-sm transition-all duration-200 hover:bg-white/5 group"
-                    style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#7aa8cc", fontFamily: "Inter, sans-serif" }}>
+                    style={{ border: "1px solid rgba(255,255,255,0.07)", color: "#cbd5e1", fontFamily: "Inter, sans-serif" }}>
                     <span className="flex items-center gap-2">
                       <Globe size={14} style={{ color: accent }} />
                       Live Project
