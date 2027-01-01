@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { Play, ArrowRight } from "lucide-react";
 import logoImg from "../../imports/logo_round.jpg";
@@ -115,50 +115,53 @@ export function Hero() {
       const px = (pointerRef.current.x - 0.5) * 45;
       const py = (pointerRef.current.y - 0.5) * 35;
 
-      // Left / bottom-left flowing purple-magenta wave ribbons
+      // Left / bottom-left flowing wave ribbons (extend beyond edges so cursor parallax never exposes a gap)
       for (let layer = 0; layer < 3; layer++) {
         ctx.beginPath();
         const baseY = height * (0.78 + layer * 0.07);
-        ctx.moveTo(0, height);
-        for (let x = 0; x <= width * 0.72; x += 24) {
-          const norm = x / (width * 0.72);
+        const endX = width * 0.75 + 50;
+        ctx.moveTo(-50, height);
+        for (let x = -50; x <= endX; x += 24) {
+          const norm = Math.max(0, Math.min(1, x / (width * 0.72)));
           const wave =
             Math.sin(norm * 4.5 + t * (1.1 + layer * 0.25) + layer) * (24 + layer * 10) +
             Math.cos(norm * 2.5 - t * 0.7) * 14;
           const y = baseY - (1 - norm) * height * 0.22 + wave + py * 0.35;
           ctx.lineTo(x + px * 0.25, y);
         }
-        ctx.lineTo(width * 0.72, height);
+        ctx.lineTo(endX, height);
         ctx.closePath();
 
         const grad = ctx.createLinearGradient(0, baseY - 120, width * 0.65, height);
-        grad.addColorStop(0, `rgba(147, 51, 234, ${0.28 - layer * 0.06})`);
-        grad.addColorStop(0.55, `rgba(236, 72, 153, ${0.22 - layer * 0.05})`);
+        grad.addColorStop(0, `rgba(124, 58, 237, ${0.26 - layer * 0.06})`);
+        grad.addColorStop(0.55, `rgba(236, 72, 153, ${0.2 - layer * 0.05})`);
         grad.addColorStop(1, "rgba(9, 9, 11, 0)");
         ctx.fillStyle = grad;
         ctx.fill();
       }
 
-      // Bottom-right / right flowing fiery orange-gold wave ribbons
+      // Bottom-right / right flowing wave ribbons (extend past width + 50 so right edge never clips)
       for (let layer = 0; layer < 3; layer++) {
         ctx.beginPath();
-        const startX = width * 0.3;
-        ctx.moveTo(width, height);
-        ctx.lineTo(startX, height);
-        for (let x = startX; x <= width; x += 24) {
-          const norm = (x - startX) / (width - startX);
+        const startX = width * 0.28;
+        const rightEdge = width + 50;
+        ctx.moveTo(rightEdge, height);
+        ctx.lineTo(startX - 50, height);
+        for (let x = startX - 50; x <= rightEdge; x += 24) {
+          const norm = Math.max(0, Math.min(1, (x - startX) / Math.max(1, width - startX)));
           const wave =
             Math.sin(norm * 5 - t * (1.2 + layer * 0.2) + layer) * (22 + layer * 9) +
             Math.cos(norm * 3 + t * 0.8) * 12;
           const y = height * (0.94 - norm * 0.32) + wave - py * 0.35;
           ctx.lineTo(x - px * 0.25, y);
         }
+        ctx.lineTo(rightEdge, height);
         ctx.closePath();
 
         const grad = ctx.createLinearGradient(startX, height, width, height * 0.55);
         grad.addColorStop(0, "rgba(9, 9, 11, 0)");
         grad.addColorStop(0.5, `rgba(236, 72, 153, ${0.18 - layer * 0.04})`);
-        grad.addColorStop(1, `rgba(236, 72, 153, ${0.32 - layer * 0.07})`);
+        grad.addColorStop(1, `rgba(255, 122, 0, ${0.24 - layer * 0.05})`);
         ctx.fillStyle = grad;
         ctx.fill();
       }
@@ -371,12 +374,9 @@ export function Hero() {
                     />
                     <img
                       src={logoImg}
-                      alt="Jronix Emblem â€” Pull down for a Quote"
+                      alt="Jronix Emblem — Pull down for a Quote"
                       draggable={false}
                       className="relative z-10 w-60 h-60 xl:w-68 xl:h-68 rounded-full object-contain mix-blend-screen select-none pointer-events-none"
-                      style={{
-                        filter: `drop-shadow(0 16px 32px ${APP_COLORS.primaryGlow})`,
-                      }}
                     />
                   </div>
 
@@ -389,7 +389,7 @@ export function Hero() {
                       fontFamily: "Inter, sans-serif",
                     }}
                   >
-                    Pull down for Quote â†“
+                    Pull down for Quote ↓
                   </span>
                 </motion.div>
               </motion.div>
@@ -398,14 +398,79 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="max-w-[1520px] mx-auto px-6 pt-24 sm:pt-28 pb-14 md:pb-16 w-full relative z-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+      <div className="max-w-[1520px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 md:pb-16 w-full relative z-10">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+          {/* Mobile Hanging Logo with Twisted Thread (matching Desktop) */}
+          <div className="lg:hidden flex justify-center -mt-2 mb-2">
+            <motion.div
+              animate={{ rotate: [-1.4, 1.4, -1.4] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              style={{ transformOrigin: "top center" }}
+              className="relative flex flex-col items-center"
+            >
+              {/* Twisted Thread */}
+              <div className="w-[3px] h-14 overflow-hidden pointer-events-none">
+                <svg width="3" height="100%" preserveAspectRatio="none" className="w-full h-full block">
+                  <defs>
+                    <pattern id="twistedCordMobile" width="3" height="8" patternUnits="userSpaceOnUse">
+                      <rect width="3" height="8" fill="#5b21b6" opacity="0.55" />
+                      <path d="M0 0 L3 4 L0 8" stroke="#ff7a00" strokeWidth="1.1" fill="none" opacity="0.85" />
+                      <path d="M3 0 L0 4 L3 8" stroke="#ec4899" strokeWidth="0.9" fill="none" opacity="0.65" />
+                    </pattern>
+                  </defs>
+                  <rect width="3" height="100%" fill="url(#twistedCordMobile)" />
+                </svg>
+              </div>
+
+              {/* Draggable Ring + Logo */}
+              <motion.div
+                drag="y"
+                dragConstraints={{ top: 0, bottom: 70 }}
+                dragElastic={0.18}
+                dragSnapToOrigin
+                onDragEnd={(_, info) => {
+                  if (info.offset.y > 35) {
+                    scrollTo("contact");
+                  }
+                }}
+                className="relative flex flex-col items-center cursor-grab active:cursor-grabbing -mt-1"
+              >
+                <div
+                  className="w-2 h-2 rounded-full relative z-0 -mb-1"
+                  style={{
+                    background: "linear-gradient(135deg, #fde047, #ec4899)",
+                    boxShadow: "0 1px 4px rgba(0,0,0,0.8)",
+                  }}
+                />
+                <div
+                  className="w-5 h-5 rounded-full -mb-2 relative z-0"
+                  style={{
+                    border: `2px solid ${APP_COLORS.tertiary}`,
+                    background: "transparent",
+                  }}
+                />
+                <div className="relative z-10 flex items-center justify-center">
+                  <div
+                    className="absolute w-[92%] h-[92%] rounded-full"
+                    style={{ backgroundColor: APP_COLORS.bgBase }}
+                  />
+                  <img
+                    src={logoImg}
+                    alt="Jronix Emblem — Pull down for a Quote"
+                    draggable={false}
+                    className="relative z-10 w-28 h-28 sm:w-36 sm:h-36 rounded-full object-contain mix-blend-screen select-none pointer-events-none"
+                  />
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
+
           {/* Left: Text & Tech Stack */}
           <motion.div
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.75, ease: "easeOut" }}
-            className="lg:col-span-7"
+            className="lg:col-span-7 text-center sm:text-left"
           >
             <h1
               style={{
@@ -439,21 +504,20 @@ export function Hero() {
             </h1>
 
             <p
-              className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed max-w-md"
+              className="mt-3 sm:mt-4 text-xs sm:text-sm leading-relaxed max-w-md mx-auto sm:mx-0"
               style={{ color: APP_COLORS.textMuted, fontFamily: "Inter, sans-serif" }}
             >
               {heroData?.description ||
-                "From idea to launch â€” we craft high-performance apps, platforms, and AI systems that drive real business impact."}
+                "From idea to launch — we craft high-performance apps, platforms, and AI systems that drive real business impact."}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap gap-3.5 sm:gap-4 mt-6 sm:mt-8">
+            <div className="flex flex-wrap justify-center sm:justify-start gap-3 sm:gap-4 mt-6 sm:mt-8">
               <button
                 onClick={() => scrollTo(heroData?.primaryButtonLink || "work")}
                 className="group inline-flex items-center gap-2 px-6 sm:px-7 py-3 sm:py-3.5 rounded-full text-xs sm:text-sm font-semibold text-white transition-all duration-200 hover:scale-105 active:scale-95"
                 style={{
                   background: APP_COLORS.primaryGradient,
-                  boxShadow: `0 10px 28px ${APP_COLORS.primaryGlow}`,
                   fontFamily: "Inter, sans-serif",
                 }}
               >
@@ -477,7 +541,7 @@ export function Hero() {
             </div>
 
             {/* Tech Stack Pills */}
-            <div className="mt-8 sm:mt-11 flex flex-wrap gap-2.5">
+            <div className="mt-7 sm:mt-11 flex flex-wrap justify-center sm:justify-start gap-2 sm:gap-2.5">
               {techIcons.map((t) => (
                 <div
                   key={t.name}

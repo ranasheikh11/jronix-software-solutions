@@ -1,4 +1,4 @@
-﻿import { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "motion/react";
 import { Target, Zap, Users, Globe2, Award, Github, Linkedin, Twitter, Lightbulb, Cpu, Rocket, ArrowRight, Gem, Crown, BadgeCheck, Code2, Handshake, Calendar, ShieldCheck, ChevronLeft, ChevronRight, Briefcase, Mail } from "lucide-react";
 import apiClient from "../../api/client";
@@ -545,16 +545,15 @@ export function About() {
               className="lg:col-span-6 flex flex-col gap-4"
             >
               <div
-                className="relative rounded-2xl overflow-hidden"
+                className="relative rounded-2xl overflow-hidden h-[240px] sm:h-[340px] lg:h-[390px]"
                 style={{
-                  height: 390,
                   background: "#09090b",
-                  border: "1px solid rgba(255, 255, 255, 0.14)", boxShadow: "0 12px 34px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 255, 255, 0.14)",
+                  border: `1px solid ${APP_COLORS.borderSubtle}`,
                 }}
               >
                 <video
                   ref={videoRef}
-                  src={`${import.meta.env.BASE_URL}jronix_brand_loop.mp4`}
+                  src={`${import.meta.env.BASE_URL}about-us-video.mp4`}
                   autoPlay
                   loop
                   muted
