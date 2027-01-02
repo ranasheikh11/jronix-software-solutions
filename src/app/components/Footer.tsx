@@ -1,4 +1,4 @@
-﻿import { Github, Twitter, Linkedin, Instagram, ArrowUp, Send, Facebook, Mail, MapPin } from "lucide-react";
+import { Github, Twitter, Linkedin, Instagram, ArrowUp, Send, Facebook, Mail, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
 import { motion } from "motion/react";
@@ -44,11 +44,8 @@ export function Footer() {
 
   const description = footerData?.description || "Building digital products that matter. We transform ideas into scalable, beautiful, and high-performance software.";
   
-  const socialLinks = footerData?.socialLinks || [
-    { platform: "github", url: "#" },
-    { platform: "twitter", url: "#" },
-    { platform: "linkedin", url: "#" },
-    { platform: "instagram", url: "#" }
+  const socialLinks = [
+    { platform: "facebook", url: "https://www.facebook.com/profile.php?id=61581168572296" },
   ];
   
   const quickLinks = footerData?.quickLinks?.length > 0 
@@ -63,7 +60,10 @@ export function Footer() {
     ? footerData.bottomLinks 
     : ["Privacy Policy", "Terms of Service", "Cookie Policy"].map(name => ({ name }));
     
-  const copyrightText = footerData?.copyrightText || `Â© ${new Date().getFullYear()} Jronix Software Solutions. All rights reserved.`;
+  const currentYear = new Date().getFullYear();
+  const copyrightText = footerData?.copyrightText
+    ? footerData.copyrightText.replace(/\b20\d{2}\b/, String(currentYear))
+    : `© ${currentYear} Jronix Software Solutions. All rights reserved.`;
 
   return (
     <footer className="relative overflow-hidden" style={{ backgroundColor: "transparent", borderTop: `1px solid ${APP_COLORS.borderSubtle}` }}>

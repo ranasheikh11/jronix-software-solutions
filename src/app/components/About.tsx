@@ -589,7 +589,7 @@ export function About() {
                 <div className="px-4 py-3.5 flex items-center gap-2">
                   <Award size={16} className="shrink-0" style={{ color: "#ec4899" }} />
                   <p className="text-[11px] font-medium text-white/90 leading-tight" style={{ fontFamily: "Inter, sans-serif" }}>
-                    Trusted Agency 2026
+                    Trusted Agency {new Date().getFullYear()}
                   </p>
                 </div>
               </div>
@@ -707,7 +707,7 @@ export function About() {
                 {journeyData.map((m, i) => {
                   const icons = [Rocket, Users, Award, Gem, Crown];
                   const Icon = icons[i % icons.length];
-                  const isLatest = m.year === "2026" || i === journeyData.length - 1;
+                  const isLatest = m.year === String(new Date().getFullYear()) || i === journeyData.length - 1;
                   const threadHeights = [36, 56, 40, 62, 36];
                   const threadH = threadHeights[i % threadHeights.length];
 
@@ -832,7 +832,7 @@ export function About() {
               <div className="absolute top-0 bottom-0 left-[31px] w-[1px] bg-white/15" />
               <div className="space-y-5 relative z-10">
                 {journeyData.map((m, i) => {
-                  const isLatest = m.year === "2026" || i === journeyData.length - 1;
+                  const isLatest = m.year === String(new Date().getFullYear()) || i === journeyData.length - 1;
                   return (
                     <motion.div
                       key={`${m.year}-${i}`}
